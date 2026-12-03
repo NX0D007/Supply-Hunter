@@ -59,10 +59,12 @@ export function buildQuery({
     if (commune) queryParts.push(commune);
   } else if (selectedLocations.size > 0) {
     // Utiliser régions/départements sélectionnés
-    Array.from(selectedLocations).forEach(location => {
-      const cleanLocation = currentLocationType === 'department' ? cleanDepartmentName(location) : location;
-      queryParts.push(cleanLocation);
+    const locations = Array.from(selectedLocations).map(location => {
+      const clean = currentLocationType === 'department' ? cleanDepartmentName(location) : location;
+      return `"${clean}"`;
     });
+    // Plusieurs lieux = "A" OR "B" (sinon Google exige tous les lieux en même temps)
+    queryParts.push(locations.length > 1 ? `(${locations.join(' OR ')})` : locations[0]);
   } else {
     // Fallback: utiliser le pays
     queryParts.push(country);
