@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🎯 SupplyHunter
+<img src="icons/logo.svg" width="96" alt="SupplyHunter logo">
+
+# SupplyHunter
 
 ### Find suppliers faster, smarter.
 
@@ -30,13 +32,15 @@ A Chrome extension that turns a few clicks into **sharp Google searches** to fin
 
 | | Feature | Details |
 |---|---|---|
+| 🧭 | **Side panel** | Opens on the right of Chrome and stays open while you browse |
+| 🙋 | **Easy to use** | 3 simple steps, short hints and clear error messages |
 | 🏭 | **Company type** | Fabricant, producteur, grossiste, distributeur, importateur, détaillant, négociant |
 | 🔁 | **Product synonyms** | `tournevis, visseuse, embout` → searches all of them at once |
 | 🎯 | **Precision** | *Souple* (one company type) or *Large* (all supplier types) |
 | 📍 | **Location filters** | Region, department / province, or a specific commune |
 | 🏷️ | **Tag selection** | Search & pick several locations, remove them in one click |
 | 🌐 | **Platforms** | Business registries + B2B directories, or your own site |
-| 📋 | **Copy** | Share the generated search with your team |
+| 📋 | **Copy** | Edit the search if needed, then open it or copy the link |
 | 💾 | **Memory** | Reopen the popup, your last search is still there (+ reset) |
 | 🌙 | **Dark / Light** | Follows your system theme, with a manual toggle |
 
@@ -59,16 +63,15 @@ A Chrome extension that turns a few clicks into **sharp Google searches** to fin
 You fill in the form:
 
 ```
-Produit     : tournevis, visseuse
-Type        : Grossiste
-Pays        : France  →  Départements : Rhône, Isère
-Plateforme  : Societe.com
+1. Que cherchez-vous ?  emballage, carton  ·  Grossiste
+2. Où ?                 France  →  Rhône, Isère
+3. Sur quel site ?      Societe.com
 ```
 
 SupplyHunter generates:
 
 ```
-site:societe.com grossiste (tournevis OR visseuse) ("Rhône" OR "Isère")
+site:societe.com grossiste (emballage OR carton) ("Rhône" OR "Isère")
 ```
 
 Then **Open** it in a new tab or **Copy** it to share. ⚡
@@ -80,7 +83,8 @@ Then **Open** it in a new tab or **Copy** it to share. ⚡
 1. **Download** this repo (`Code` → `Download ZIP`) and unzip it
 2. Go to `chrome://extensions` and turn on **Developer mode**
 3. Click **Load unpacked** and select the folder
-4. Pin **SupplyHunter** to your toolbar, and you're ready 🎯
+4. Pin **SupplyHunter** to your toolbar (puzzle icon → 📌)
+5. Click the SupplyHunter icon: the panel opens on the right 🎯
 
 ---
 
@@ -106,8 +110,10 @@ Modular by design: **data**, **logic** and **UI** live in separate files.
 ```
 Supply-Hunter/
 ├── manifest.json            # Chrome extension config (Manifest V3)
+├── background.js            # Opens the side panel on icon click
 ├── popup.html / popup.js    # Popup UI + entry point
 ├── style.css                # Main styles
+├── icons/                   # Logo (toolbar icons + logo.svg)
 ├── data/
 │   ├── countries/           # One file per country (regions, platforms…)
 │   └── keywords/            # Company type keywords
