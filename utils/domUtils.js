@@ -7,7 +7,7 @@ import {
   updateTags,
   initSearch,
   state
-} from '../modules/locationSelector/index.js';
+} from '../modules/LocationSelector/index.js';
 
 // Fonction pour peupler les plateformes en fonction du pays
 function populatePlatforms(platformSelect, customPlatformInput, country) {
