@@ -22,7 +22,7 @@
 /* ===== BASE ===== */
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  width: 380px;
+  width: auto; /* s'adapte à la largeur du side panel */
   padding: 15px;
   margin: 0;
   background: var(--background);
@@ -282,6 +282,11 @@ select:hover {
   cursor: pointer;
   transition: all 0.2s ease;
   font-size: 13px;
+  /* Ces <label> ne doivent pas prendre le style des titres de champs */
+  margin: 0;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .region-item:hover {
@@ -374,7 +379,7 @@ textarea {
 @media (max-width: 400px) {
   body {
     padding: 12px;
-    width: 360px;
+    width: auto;
   }
 
   #supplyhunter-popup {
