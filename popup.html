@@ -16,7 +16,8 @@
     <div id="supplyhunter-popup">
       <!-- Produit -->
       <label for="product">Produit / Catégorie :</label>
-      <input type="text" id="product" placeholder="Ex : Tournevis, accessoires, plante..">
+      <input type="text" id="product" placeholder="Ex : tournevis, visseuse, embout">
+      <p class="field-hint">Plusieurs mots ? Séparez-les par des virgules (synonymes).</p>
 
       <!-- Type d'entreprise -->
       <label for="companyType">Type d'entreprise :</label>
@@ -86,11 +87,15 @@
 
       <!-- Bouton générer -->
       <button id="generateBtn">Générer la recherche</button>
+      <button id="resetBtn" type="button">Réinitialiser le formulaire</button>
 
       <div id="searchUrlContainer" style="display: none; margin-top: 15px;">
         <label>URL de recherche générée :</label>
         <textarea id="searchUrl" readonly rows="3" style="width: 100%; padding: 8px; font-size: 12px;"></textarea>
-        <button id="openSearchBtn" style="margin-top: 8px; width: 100%; padding: 8px;">Ouvrir la recherche</button>
+        <div class="search-actions">
+          <button id="copySearchBtn" type="button">Copier</button>
+          <button id="openSearchBtn">Ouvrir la recherche</button>
+        </div>
       </div>
 
       <!-- SIGNATURE N.A.L -->
