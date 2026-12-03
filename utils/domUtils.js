@@ -74,9 +74,13 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
   const showError = (message, field) => {
     formError.textContent = '⚠️ ' + message;
     formError.style.display = 'block';
+    // Le message s'affiche juste sous le champ concerné (sinon au-dessus du bouton)
     if (field) {
+      field.insertAdjacentElement('afterend', formError);
       field.classList.add('input-error');
       field.focus();
+    } else {
+      generateBtn.insertAdjacentElement('beforebegin', formError);
     }
   };
 
