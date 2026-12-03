@@ -18,9 +18,9 @@ const Belgique = {
         "Namur"
     ],
     locationTypes: [
-        { value: 'region', label: 'Region' },
+        { value: 'region', label: 'Région' },
         { value: 'province', label: 'Province' },
-        { value: 'commune', label: 'Commune' }
+        { value: 'commune', label: 'Ville / commune' }
     ],
     platforms: [
         { value: 'kbopub.economie.fgov.be', label: 'KBO (Banque-Carrefour des Entreprises)' },
