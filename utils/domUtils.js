@@ -65,6 +65,26 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
   const copySearchBtn = document.getElementById('copySearchBtn');
   const resetBtn = document.getElementById('resetBtn');
   const popupContainer = document.getElementById('supplyhunter-popup');
+  const formError = document.getElementById('formError');
+
+  // Lien Google à partir de la recherche affichée (elle peut être modifiée à la main)
+  const toGoogleUrl = (query) => `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+
+  // ERREURS : message clair sous le formulaire au lieu d'une alerte
+  const showError = (message, field) => {
+    formError.textContent = '⚠️ ' + message;
+    formError.style.display = 'block';
+    if (field) {
+      field.classList.add('input-error');
+      field.focus();
+    }
+  };
+
+  const hideError = () => {
+    formError.style.display = 'none';
+    productInput.classList.remove('input-error');
+    customPlatformInput.classList.remove('input-error');
+  };
 
   // tags container pour région
   const regionTagsContainer = document.createElement('div');
@@ -144,6 +164,17 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
     const country = countrySelect.value;
     const commune = communeInput.value.trim();
 
+    // VÉRIFICATIONS : on guide l'utilisateur au lieu de bloquer
+    hideError();
+    if (!product) {
+      showError("Écrivez d'abord un produit (ex : emballage).", productInput);
+      return;
+    }
+    if (platform === 'custom' && !customPlatform) {
+      showError("Entrez le site où chercher (ex : alibaba.com).", customPlatformInput);
+      return;
+    }
+
     let finalQuery;
     try {
       finalQuery = buildQuery({
@@ -160,17 +191,18 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
         cleanDepartmentName
       });
     } catch (e) {
-      alert(e.message);
+      showError(e.message);
       return;
     }
-    const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(finalQuery)}`;
-    searchUrlTextarea.value = searchUrl;
+    // On affiche la recherche lisible (le lien Google est créé à l'ouverture / la copie)
+    searchUrlTextarea.value = finalQuery;
     searchUrlContainer.style.display = 'block';
     searchUrlContainer.scrollIntoView({ behavior: 'smooth' });
   });
 
   openSearchBtn.addEventListener('click', function () {
-    const url = searchUrlTextarea.value;
+    const query = searchUrlTextarea.value.trim();
+    const url = query ? toGoogleUrl(query) : '';
     if (url && window.chrome && window.chrome.tabs) window.chrome.tabs.create({ url });
   });
 
@@ -248,6 +280,7 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
 
   // Sauvegarde à chaque modif du formulaire
   popupContainer.addEventListener('input', saveSoon);
+  popupContainer.addEventListener('input', hideError);
   popupContainer.addEventListener('change', saveSoon);
 
   // Le × des tags bloque la propagation du clic -> on l'écoute en phase de capture
@@ -257,7 +290,8 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
 
   // ===== COPIER L'URL =====
   copySearchBtn.addEventListener('click', async function () {
-    const url = searchUrlTextarea.value;
+    const query = searchUrlTextarea.value.trim();
+    const url = query ? toGoogleUrl(query) : '';
     if (!url) return;
 
     try {
@@ -271,7 +305,7 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
     }
 
     setTimeout(() => {
-      copySearchBtn.textContent = 'Copier';
+      copySearchBtn.textContent = 'Copier le lien';
       copySearchBtn.classList.remove('copied');
     }, 1500);
   });
