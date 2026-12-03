@@ -27,6 +27,9 @@ const Belgique = {
         { value: 'Pappers.be', label: 'Pappers' },
         { value: 'companyweb.be', label: 'Companyweb' },
         { value: 'infobel.be', label: 'Infobel' },
+        // Annuaires B2B (europages.fr et kompass.com listent aussi les entreprises belges)
+        { value: 'europages.fr', label: 'Europages' },
+        { value: 'kompass.com', label: 'Kompass' },
         { value: 'custom', label: 'Autre (personnalisé)' }
     ]
 };
