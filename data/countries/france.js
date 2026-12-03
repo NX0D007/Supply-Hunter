@@ -38,9 +38,9 @@ const France = {
         "Val-de-Marne (94)", "Val-d'Oise (95)"
     ],
     locationTypes: [
-        { value: 'region', label: 'Region' },
-        { value: 'department', label: 'Departement' },
-        { value: 'commune', label: 'Commune' }
+        { value: 'region', label: 'Région' },
+        { value: 'department', label: 'Département' },
+        { value: 'commune', label: 'Ville / commune' }
     ],
     platforms: [
         { value: 'societe.com', label: 'Societe.com' },
