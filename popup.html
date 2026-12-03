@@ -1,113 +1,127 @@
-  <!DOCTYPE html>
-  <html lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
 
-  <head>
-    <meta charset="UTF-8">
-    <title>SupplyHunter</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <title>SupplyHunter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 
-  <body>
-    <button id="themeToggle">🌙</button>
+<body>
+  <button id="themeToggle" title="Mode sombre / clair">🌙</button>
 
+  <!-- EN-TÊTE : logo + nom -->
+  <header class="brand">
+    <img src="icons/logo.svg" alt="" class="brand-logo">
     <h2>SupplyHunter</h2>
-    <p class="slogan">Find suppliers faster, smarter.</p>
+  </header>
+  <p class="slogan">Find suppliers faster, smarter.</p>
 
-    <div id="supplyhunter-popup">
-      <!-- Produit -->
-      <label for="product">Produit / Catégorie :</label>
-      <input type="text" id="product" placeholder="Ex : tournevis, visseuse, embout">
-      <p class="field-hint">Plusieurs mots ? Séparez-les par des virgules (synonymes).</p>
+  <div id="supplyhunter-popup">
 
-      <!-- Type d'entreprise -->
-      <label for="companyType">Type d'entreprise :</label>
-      <select id="companyType">
-        <option value="Fabricant">Fabricant</option>
-        <option value="Producteur">Producteur</option>
-        <option value="Grossiste">Grossiste</option>
-        <option value="Distributeur">Distributeur</option>
-        <option value="Importateur">Importateur</option>
-        <option value="Détaillant">Détaillant</option>
-        <option value="Négociant">Négociant</option>
-      </select>
+    <!-- ===== ÉTAPE 1 : QUOI ? ===== -->
+    <div class="step-title"><span class="step-num">1</span>Que cherchez-vous ?</div>
 
-      <!-- Précision -->
-      <label for="precision">Précision :</label>
-      <select id="precision">
-        <option value="souple" selected>Souple</option>
-        <option value="large">Large</option>
-      </select>
+    <label for="product">Produit</label>
+    <input type="text" id="product" placeholder="Ex : emballage, carton">
+    <p class="field-hint">Plusieurs mots ? Séparez-les par des virgules.</p>
 
-      <!-- Localisation -->
-      <label for="country">Pays :</label>
-      <select id="country">
-        <option value="France" selected>France</option>
-        <option value="Belgique">Belgique</option>
-      </select>
+    <label for="companyType">Type de fournisseur</label>
+    <select id="companyType">
+      <option value="Fabricant">Fabricant</option>
+      <option value="Producteur">Producteur</option>
+      <option value="Grossiste">Grossiste</option>
+      <option value="Distributeur">Distributeur</option>
+      <option value="Importateur">Importateur</option>
+      <option value="Détaillant">Détaillant</option>
+      <option value="Négociant">Négociant</option>
+    </select>
 
-      <!-- Type de localisation -->
-      <label for="locationType">Type de localisation :</label>
-      <select id="locationType">
-        <option value="" selected disabled>Choisir l'emplacement...</option>
-        <option value="region">Region</option>
-        <option value="department">Département</option>
-        <option value="commune">Commune</option>
-      </select>
+    <label for="precision">Portée</label>
+    <select id="precision">
+      <option value="souple" selected>Ciblée : ce type seulement</option>
+      <option value="large">Élargie : tous les types de fournisseurs</option>
+    </select>
 
-      <!-- Container pour Région (caché par défaut) -->
-      <div id="regionContainer" style="display: none;">
-        <label>Région :</label>
-        <div class="region-selector">
-          <input type="text" class="search-input" placeholder="Rechercher une région..." id="regionSearch">
-          <div id="regionCheckboxes" class="checkbox-container"></div>
-        </div>
-      </div>
+    <!-- ===== ÉTAPE 2 : OÙ ? ===== -->
+    <div class="step-title"><span class="step-num">2</span>Où ?</div>
 
-      <!-- Container pour Département (caché par défaut) -->
-      <div id="departmentContainer" style="display: none;">
-        <label>Département :</label>
-        <div class="region-selector">
-          <input type="text" class="search-input" placeholder="Rechercher un département..." id="departmentSearch">
-          <div id="departmentCheckboxes" class="checkbox-container"></div>
-        </div>
-      </div>
+    <label for="country">Pays</label>
+    <select id="country">
+      <option value="France" selected>France</option>
+      <option value="Belgique">Belgique</option>
+    </select>
 
-      <!-- Container pour Commune (caché par défaut) -->
-      <div id="communeContainer" style="display: none;">
-        <label for="communeInput">Nom de la commune :</label>
-        <input type="text" id="communeInput" placeholder="Ex : Paris, Lyon, Marseille...">
-      </div>
+    <label for="locationType">Chercher par</label>
+    <select id="locationType">
+      <option value="" selected disabled>Choisir l'emplacement...</option>
+      <option value="region">Région</option>
+      <option value="department">Département</option>
+      <option value="commune">Ville / commune</option>
+    </select>
+    <p class="field-hint">Laissez vide pour chercher dans tout le pays.</p>
 
-      <!-- Plateforme -->
-      <label for="platform">Plateforme :</label>
-      <select id="platform">
-        <!-- Rempli dynamiquement -->
-      </select>
-      <input type="text" id="customPlatform" placeholder="Entrez votre site (ex: alibaba.com)" style="display: none;">
-
-      <!-- Bouton générer -->
-      <button id="generateBtn">Générer la recherche</button>
-      <button id="resetBtn" type="button">Réinitialiser le formulaire</button>
-
-      <div id="searchUrlContainer" style="display: none; margin-top: 15px;">
-        <label>URL de recherche générée :</label>
-        <textarea id="searchUrl" readonly rows="3" style="width: 100%; padding: 8px; font-size: 12px;"></textarea>
-        <div class="search-actions">
-          <button id="copySearchBtn" type="button">Copier</button>
-          <button id="openSearchBtn">Ouvrir la recherche</button>
-        </div>
-      </div>
-
-      <!-- SIGNATURE N.A.L -->
-      <div class="signature">
-        <div class="signature-text">N.A.L</div>
-        <div class="signature-subtitle">SupplyHunter Creator</div>
+    <!-- Régions (caché par défaut) -->
+    <div id="regionContainer" style="display: none;">
+      <label>Régions</label>
+      <div class="region-selector">
+        <input type="text" class="search-input" placeholder="Tapez pour chercher une région..." id="regionSearch">
+        <div id="regionCheckboxes" class="checkbox-container"></div>
       </div>
     </div>
 
-    <link rel="stylesheet" href="modules/theme/darkmode.css">
-    <script src="modules/theme/darkmode.js"></script>
-    <script src="popup.js" type="module"></script>
-  </body>
+    <!-- Départements / provinces (caché par défaut) -->
+    <div id="departmentContainer" style="display: none;">
+      <label>Départements</label>
+      <div class="region-selector">
+        <input type="text" class="search-input" placeholder="Tapez pour chercher un département..." id="departmentSearch">
+        <div id="departmentCheckboxes" class="checkbox-container"></div>
+      </div>
+    </div>
 
-  </html>
+    <!-- Ville / commune (caché par défaut) -->
+    <div id="communeContainer" style="display: none;">
+      <label for="communeInput">Ville / commune</label>
+      <input type="text" id="communeInput" placeholder="Ex : Lyon">
+    </div>
+
+    <!-- ===== ÉTAPE 3 : SUR QUEL SITE ? ===== -->
+    <div class="step-title"><span class="step-num">3</span>Sur quel site ?</div>
+
+    <label for="platform">Plateforme</label>
+    <select id="platform">
+      <!-- Rempli selon le pays -->
+    </select>
+    <input type="text" id="customPlatform" placeholder="Entrez votre site (ex : alibaba.com)" style="display: none;">
+
+    <!-- Message d'erreur (remplace les alert) -->
+    <p id="formError" class="form-error" style="display: none;"></p>
+
+    <!-- Bouton générer -->
+    <button id="generateBtn">🔍 Générer la recherche</button>
+    <button id="resetBtn" type="button">Réinitialiser le formulaire</button>
+
+    <!-- Résultat : la recherche lisible + actions -->
+    <div id="searchUrlContainer" style="display: none; margin-top: 15px;">
+      <label for="searchUrl">Votre recherche Google</label>
+      <textarea id="searchUrl" rows="3"></textarea>
+      <p class="field-hint">Vous pouvez la modifier avant de l'ouvrir.</p>
+      <div class="search-actions">
+        <button id="copySearchBtn" type="button">Copier le lien</button>
+        <button id="openSearchBtn">Ouvrir sur Google</button>
+      </div>
+    </div>
+
+    <!-- SIGNATURE N.A.L -->
+    <div class="signature">
+      <div class="signature-text">N.A.L</div>
+      <div class="signature-subtitle">SupplyHunter Creator</div>
+    </div>
+  </div>
+
+  <link rel="stylesheet" href="modules/theme/darkmode.css">
+  <script src="modules/theme/darkmode.js"></script>
+  <script src="popup.js" type="module"></script>
+</body>
+
+</html>
