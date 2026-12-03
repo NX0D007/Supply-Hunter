@@ -50,8 +50,8 @@ export function buildQuery({
     }
   }
   
-  // PRODUIT
-  queryParts.push(product);
+  // PRODUIT (+ synonymes séparés par des virgules)
+  queryParts.push(buildProductPart(product));
 
   // LOCALISATION - Gérer les 3 cas
   if (currentLocationType === 'commune') {
@@ -71,4 +71,21 @@ export function buildQuery({
   }
 
   return queryParts.join(' ');
+}
+
+// SYNONYMES PRODUIT
+// "tournevis, visseuse, embout" -> (tournevis OR visseuse OR embout)
+// Un seul produit = comportement d'origine, rien ne change.
+// Un terme à plusieurs mots passe entre guillemets pour rester groupé.
+function buildProductPart(product) {
+  const terms = product
+    .split(',')
+    .map(term => term.trim())
+    .filter(Boolean);
+
+  if (terms.length === 0) throw new Error("Produit obligatoire");
+  if (terms.length === 1) return terms[0];
+
+  const quoted = terms.map(term => term.includes(' ') ? `"${term}"` : term);
+  return `(${quoted.join(' OR ')})`;
 }
