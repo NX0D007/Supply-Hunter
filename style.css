@@ -142,12 +142,65 @@ select:hover {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  width: 100%;
-  margin-top: 8px;
+  flex: 1;
 }
 
 #openSearchBtn:hover {
   background: #0D9669;
+}
+
+/* ===== COPIER / OUVRIR (même ligne) ===== */
+.search-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#copySearchBtn {
+  padding: 10px 14px;
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#copySearchBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Petit retour visuel après la copie */
+#copySearchBtn.copied {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* ===== RÉINITIALISER (lien discret sous Générer) ===== */
+#resetBtn {
+  display: block;
+  margin: 8px auto 0 auto;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#resetBtn:hover {
+  color: var(--accent);
+}
+
+/* ===== AIDE SOUS UN CHAMP ===== */
+.field-hint {
+  margin: -4px 0 8px 0;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-style: italic;
 }
 
 /* ===== CONTAINERS ===== */
