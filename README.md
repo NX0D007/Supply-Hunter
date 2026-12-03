@@ -24,7 +24,9 @@ A Chrome extension that turns a few clicks into **sharp Google searches** to fin
 
 ## 📸 Preview
 
-> _Coming soon: GIF demo showing supplier search generation_
+<p align="center">
+  <img src="supplyhunter-demo-v3.gif" alt="SupplyHunter demo" width="700">
+</p>
 
 ---
 
