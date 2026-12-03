@@ -3,13 +3,23 @@
   "name": "SupplyHunter",
   "version": "1.0",
   "description": "Find suppliers faster, smarter. Générateur de recherches avancées pour sourcing",
-  "permissions": ["activeTab", "tabs", "storage"],
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "sidePanel"
+  ],
   "action": {
-    "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon128.png",
       "48": "icons/icon128.png",
       "128": "icons/icon128.png"
     }
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
   }
 }
