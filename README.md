@@ -9,8 +9,8 @@ A smart Chrome extension that helps sourcing professionals generate optimized Go
 - 🛠 Filter by **product / category**
 - 🏭 Choose **company type** (fabricant, producteur, grossiste, distributeur, importateur, détaillant, négociant)
 - 🌐 Select country-specific **platforms**:
-  - **France**: Societe.com, Pappers, PagesJaunes, Infogreffe
-  - **Belgique**: KBO (Banque-Carrefour des Entreprises), Pappers.be, Companyweb, Infobel
+  - **France**: Societe.com, Pappers, PagesJaunes, Infogreffe, Europages, Kompass
+  - **Belgique**: KBO (Banque-Carrefour des Entreprises), Pappers.be, Companyweb, Infobel, Europages, Kompass
   - Custom platform support
 - 🎯 Adjust **search precision** (souple, large)
 - 📍 Advanced location filtering:
@@ -20,6 +20,9 @@ A smart Chrome extension that helps sourcing professionals generate optimized Go
   - **Commune/City input**
 - 🏷️ Interactive tag-based location selection with search functionality
 - ⚡ One-click **Google search opening** (new tab)
+- 🔁 **Product synonyms**: `tournevis, visseuse, embout` → searches all of them at once
+- 📋 **Copy button** to share the generated search
+- 💾 **Remembers your last search** when you reopen the popup (+ reset button)
 - 🌙 **Dark & Light Mode**:  
   - Adapts automatically to your system theme  
   - Includes a manual toggle button for instant switching  
@@ -57,9 +60,9 @@ A smart Chrome extension that helps sourcing professionals generate optimized Go
 2. Go to `chrome://extensions` and enable **Developer Mode**.  
 3. Click **Load unpacked** and select the extension folder.  
 4. Open the extension popup from Chrome's toolbar.  
-5. Fill in product, company type, precision, country, location type, and platform.  
+5. Fill in product (add synonyms separated by commas), company type, precision, country, location type, and platform.  
 6. Select locations using the interactive search and tag system.  
-7. Click **Generate Search** → then **Open Search** to launch results in a new tab.  
+7. Click **Generate Search** → then **Open Search** to launch results in a new tab (or **Copy** to share it).  
 
 ---
 
