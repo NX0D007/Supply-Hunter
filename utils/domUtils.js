@@ -1,4 +1,5 @@
 import { getCountryData } from '../data/countries/index.js';
+import { loadForm, saveForm, clearForm } from '../modules/storage/formMemory.js';
 import {
   populateCountries,
   populateLocationTypes,
@@ -61,6 +62,9 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
   const productInput = document.getElementById('product');
   const companyTypeSelect = document.getElementById('companyType');
   const precisionSelect = document.getElementById('precision');
+  const copySearchBtn = document.getElementById('copySearchBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const popupContainer = document.getElementById('supplyhunter-popup');
 
   // tags container pour région
   const regionTagsContainer = document.createElement('div');
@@ -170,6 +174,115 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
     if (url && window.chrome && window.chrome.tabs) window.chrome.tabs.create({ url });
   });
 
+  // ===== MÉMOIRE DU FORMULAIRE =====
+
+  // Pendant la restauration, on ne sauvegarde pas (sinon on écrase la mémoire à moitié remplie)
+  let isRestoring = false;
+
+  // Photo de l'état actuel du formulaire
+  const getFormSnapshot = () => ({
+    product: productInput.value,
+    companyType: companyTypeSelect.value,
+    precision: precisionSelect.value,
+    country: countrySelect.value,
+    locationType: locationTypeSelect.value,
+    selectedLocations: Array.from(state.selectedLocations),
+    commune: communeInput.value,
+    platform: platformSelect.value,
+    customPlatform: customPlatformInput.value
+  });
+
+  // setTimeout 0 : on laisse les autres handlers mettre le state à jour avant de sauvegarder
+  const saveSoon = () => {
+    if (isRestoring) return;
+    setTimeout(() => saveForm(getFormSnapshot()), 0);
+  };
+
+  // Ne met la valeur que si l'option existe encore (ex : plateforme supprimée entre-temps)
+  const setSelectValue = (select, value) => {
+    if (value && Array.from(select.options).some(opt => opt.value === value)) {
+      select.value = value;
+      return true;
+    }
+    return false;
+  };
+
+  // Remplit le formulaire avec la dernière recherche.
+  // On déclenche "change" sur les selects pour réutiliser la logique existante
+  // (plateformes du pays, affichage de la bonne section de localisation...)
+  const restoreForm = (saved) => {
+    if (!saved) return;
+    isRestoring = true;
+
+    productInput.value = saved.product || '';
+    setSelectValue(companyTypeSelect, saved.companyType);
+    setSelectValue(precisionSelect, saved.precision);
+
+    // PAYS -> recharge plateformes + types de localisation
+    if (saved.country !== countrySelect.value && setSelectValue(countrySelect, saved.country)) {
+      countrySelect.dispatchEvent(new Event('change'));
+    }
+
+    // TYPE DE LOCALISATION -> affiche la bonne section
+    if (setSelectValue(locationTypeSelect, saved.locationType)) {
+      locationTypeSelect.dispatchEvent(new Event('change'));
+    }
+
+    // LIEUX SÉLECTIONNÉS -> remis dans le state puis affichés en tags
+    (saved.selectedLocations || []).forEach(location => state.selectedLocations.add(location));
+    if (saved.locationType === 'region') {
+      updateTags(regionTagsContainer, state.selectedLocations, renderCheckboxes, regionSearch);
+    } else if (saved.locationType === 'department' || saved.locationType === 'province') {
+      updateTags(departmentTagsContainer, state.selectedLocations, renderCheckboxes, departmentSearch);
+    }
+
+    communeInput.value = saved.commune || '';
+
+    // PLATEFORME (+ champ perso si besoin)
+    setSelectValue(platformSelect, saved.platform);
+    handlePlatformChange(platformSelect, customPlatformInput);
+    customPlatformInput.value = saved.customPlatform || '';
+
+    isRestoring = false;
+  };
+
+  // Sauvegarde à chaque modif du formulaire
+  popupContainer.addEventListener('input', saveSoon);
+  popupContainer.addEventListener('change', saveSoon);
+
+  // Le × des tags bloque la propagation du clic -> on l'écoute en phase de capture
+  popupContainer.addEventListener('click', (e) => {
+    if (e.target.classList.contains('tag-close')) saveSoon();
+  }, true);
+
+  // ===== COPIER L'URL =====
+  copySearchBtn.addEventListener('click', async function () {
+    const url = searchUrlTextarea.value;
+    if (!url) return;
+
+    try {
+      await navigator.clipboard.writeText(url);
+      copySearchBtn.textContent = 'Copié ✓';
+      copySearchBtn.classList.add('copied');
+    } catch (e) {
+      // Plan B : on sélectionne le texte, l'utilisateur fait Ctrl+C
+      searchUrlTextarea.select();
+      copySearchBtn.textContent = 'Ctrl+C';
+    }
+
+    setTimeout(() => {
+      copySearchBtn.textContent = 'Copier';
+      copySearchBtn.classList.remove('copied');
+    }, 1500);
+  });
+
+  // ===== RÉINITIALISER =====
+  // Vide la mémoire puis recharge le popup -> formulaire vierge comme à l'origine
+  resetBtn.addEventListener('click', async function () {
+    await clearForm();
+    window.location.reload();
+  });
+
   // ✅ INIT COUNTRIES
   populateCountries(countrySelect, locationTypeSelect);
   
@@ -181,5 +294,8 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
         () => updateTags(regionTagsContainer, state.selectedLocations, renderCheckboxes, regionSearch), 
         regionSearch)
     );
+
+    // RESTAURER LA DERNIÈRE RECHERCHE (après l'init, sinon elle serait effacée)
+    loadForm().then(restoreForm);
   }, 100);
 }
