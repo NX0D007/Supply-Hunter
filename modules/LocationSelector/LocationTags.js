@@ -11,13 +11,13 @@ export function updateTags(tagsContainer, selectedLocations, renderCheckboxes, s
       tagsContainer.appendChild(tag);
     });
 
-    document.querySelectorAll('.tag-close').forEach(btn => {
+    tagsContainer.querySelectorAll('.tag-close').forEach(btn => {
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         const location = this.getAttribute('data-location');
         selectedLocations.delete(location);
         updateTags(tagsContainer, selectedLocations, renderCheckboxes, searchInput);
-        renderCheckboxes(document.getElementById('regionCheckboxes'), searchInput.value, selectedLocations, l => updateTags(tagsContainer, selectedLocations, renderCheckboxes, searchInput), searchInput);
+        renderCheckboxes(searchInput.parentNode.querySelector('.checkbox-container'), searchInput.value, selectedLocations, l => updateTags(tagsContainer, selectedLocations, renderCheckboxes, searchInput), searchInput);
       });
     });
   }
