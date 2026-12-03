@@ -47,6 +47,9 @@ const France = {
         { value: 'pappers.fr', label: 'Pappers' },
         { value: 'pagesjaunes.fr', label: 'PagesJaunes' },
         { value: 'infogreffe.fr', label: 'Infogreffe' },
+        // Annuaires B2B
+        { value: 'europages.fr', label: 'Europages' },
+        { value: 'kompass.com', label: 'Kompass' },
         { value: 'custom', label: 'Autre (personnalisé)' }
     ]
 };
