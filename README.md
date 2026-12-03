@@ -14,20 +14,15 @@ A Chrome extension that turns a few clicks into **sharp Google searches** to fin
 ![JavaScript](https://img.shields.io/badge/Vanilla-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Markets](https://img.shields.io/badge/Markets-FR%20%7C%20BE-10B981?style=for-the-badge)
 
-[Features](#-features) • [How it works](#-how-it-works) • [Install](#-installation) • [Structure](#-project-structure) • [Roadmap](#-roadmap) • [Contact](#-credits)
+[Features](#-features) • [How it works](#-how-it-works) • [Install](#-installation) • [Structure](#-project-structure) • [Contact](#-credits)
 
 </div>
 
 ---
 
-## 💡 Why SupplyHunter?
+## 📸 Preview
 
-Sourcing on Google means typing the same long queries over and over:
-platform, company type, product, region… and hoping you didn't forget a filter.
-
-**SupplyHunter builds the query for you.** Pick what you need, click once, get targeted results.
-
-> _📸 GIF demo coming soon_
+> _Coming soon: GIF demo showing supplier search generation_
 
 ---
 
@@ -124,22 +119,6 @@ Supply-Hunter/
     ├── queryBuilder.js      # Builds the Google query
     └── domUtils.js          # Connects the UI to the logic
 ```
-
-🌍 **Adding a country** = one new file in `data/countries/`, nothing else to rewrite.
-
----
-
-## 🧭 Roadmap
-
-- [x] France & Belgium support
-- [x] Product synonyms
-- [x] Copy button & search memory
-- [x] Europages & Kompass
-- [ ] Supplier shortlist with **CSV / Excel export**
-- [ ] Search several platforms in one click
-- [ ] Saved searches
-- [ ] Dutch keywords for Flanders 🇧🇪
-- [ ] GIF demo
 
 ---
 
