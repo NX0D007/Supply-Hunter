@@ -203,6 +203,65 @@ select:hover {
   font-style: italic;
 }
 
+/* ===== EN-TÊTE (logo + nom) ===== */
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 15px 0 5px 0;
+}
+
+.brand h2 {
+  margin: 0;
+}
+
+.brand-logo {
+  width: 28px;
+  height: 28px;
+}
+
+/* ===== ÉTAPES 1 / 2 / 3 ===== */
+.step-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 2px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Pas d'espace en trop au-dessus de la première étape */
+#supplyhunter-popup > .step-title:first-child {
+  margin-top: 0;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 12px;
+}
+
+/* ===== MESSAGE D'ERREUR (à la place des alert) ===== */
+.form-error {
+  margin: 12px 0 0 0;
+  color: #DC2626;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Champ à corriger */
+.input-error {
+  border-color: #DC2626 !important;
+}
+
 /* ===== CONTAINERS ===== */
 .region-selector {
   position: relative;
