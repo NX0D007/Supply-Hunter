@@ -45,11 +45,10 @@ export function populateLocationTypes(locationTypeSelect, updateTags, renderChec
   
   locationTypeSelect.innerHTML = '';
   
-  // ✅ OPTION VIDE
+  // OPTION PAR DÉFAUT : tout le pays (choix clair, rien à deviner)
   const defaultOpt = document.createElement('option');
   defaultOpt.value = '';
-  defaultOpt.textContent = 'Choisir l\'emplacement...';
-  defaultOpt.disabled = true;
+  defaultOpt.textContent = 'Tout le pays';
   defaultOpt.selected = true;
   locationTypeSelect.appendChild(defaultOpt);
   
