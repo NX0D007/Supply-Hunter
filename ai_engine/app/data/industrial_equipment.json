@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "category": "Industrial equipment",
+  "products": [
+    {
+      "product_id": "industrial-equipment-centrifugal-pump",
+      "canonical_name": "centrifugal pump",
+      "category": "Industrial equipment",
+      "terminology": {
+        "fr": ["pompe centrifuge"],
+        "en": ["centrifugal pump"],
+        "ar": ["مضخة طرد مركزي"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": ["مضخة الطرد المركزي"]
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "Reverso French-Arabic dictionary, pompe centrifuge",
+          "url": "https://dictionnaire.reverso.net/francais-arabe/pompe+centrifuge",
+          "supports": ["terminology.fr", "terminology.ar", "synonyms.ar"]
+        },
+        {
+          "name": "Reverso English-Arabic dictionary, centrifugal pump",
+          "url": "https://dictionary.reverso.net/english-arabic/centrifugal+pump",
+          "supports": ["canonical_name", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "needs_native_review",
+      "review_notes": "French and Arabic labels are supported by a secondary dictionary. Confirm all three labels and the Arabic variant with an engineering procurement reviewer."
+    }
+  ]
+}

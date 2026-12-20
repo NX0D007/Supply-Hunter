@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "category": "Textiles",
+  "products": [
+    {
+      "product_id": "textiles-cotton",
+      "canonical_name": "cotton",
+      "category": "Textiles",
+      "terminology": {
+        "fr": ["coton"],
+        "en": ["cotton"],
+        "ar": ["قطن"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": ["lint (cotton)"],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, cotton (c_1926)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_1926",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar", "synonyms.en"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels and the English technical label are source-checked. Validate the alias against textile supplier search results."
+    }
+  ]
+}

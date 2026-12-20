@@ -4,6 +4,12 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 
+class OptimizeSuggestion(BaseModel):
+    term: str
+    language: str
+    source: Literal["curated_synonym"] = "curated_synonym"
+
+
 class OptimizeRequest(BaseModel):
     product_name: str = Field(min_length=1, max_length=1000)
     language: str | None = Field(default=None, min_length=2, max_length=35)
@@ -30,4 +36,7 @@ class OptimizeResponse(BaseModel):
     extracted_terms: list[str]
     language: str | None
     method: Literal["deterministic_baseline"]
+    detected_category: str | None = None
+    suggestions: list[OptimizeSuggestion] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
 
