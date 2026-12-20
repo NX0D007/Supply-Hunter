@@ -1,8 +1,33 @@
-from pydantic import BaseModel, Field
+import re
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator
 
 
 class OptimizeRequest(BaseModel):
-    product_description: str = Field(min_length=1, max_length=1000)
-    languages: list[str] = Field(default_factory=lambda: ["fr", "en"])
-    max_suggestions: int = Field(default=10, ge=1, le=50)
+    product_name: str = Field(min_length=1, max_length=1000)
+    language: str | None = Field(default=None, min_length=2, max_length=35)
+
+    @field_validator("product_name", mode="before")
+    @classmethod
+    def normalize_product_name(cls, value: object) -> object:
+        if isinstance(value, str):
+            return re.sub(r"\s+", " ", value).strip()
+        return value
+
+    @field_validator("language", mode="before")
+    @classmethod
+    def normalize_language(cls, value: object) -> object:
+        if isinstance(value, str):
+            value = value.strip().lower()
+            if not re.fullmatch(r"[a-z]{2,3}(?:-[a-z0-9]{2,8})*", value):
+                raise ValueError("language must be a language code such as 'en' or 'fr-CA'")
+        return value
+
+
+class OptimizeResponse(BaseModel):
+    normalized_product: str
+    extracted_terms: list[str]
+    language: str | None
+    method: Literal["deterministic_baseline"]
 

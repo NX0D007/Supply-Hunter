@@ -2,6 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import CORS_ORIGIN_REGEX
+from .schemas import OptimizeRequest, OptimizeResponse
+from .services.query_optimizer import optimize_product_name
 
 
 app = FastAPI(
@@ -23,4 +25,9 @@ def health() -> dict:
         "status": "ok",
         "model_loaded": False,
     }
+
+
+@app.post("/api/v1/optimize", response_model=OptimizeResponse)
+def optimize(request: OptimizeRequest) -> OptimizeResponse:
+    return optimize_product_name(request.product_name, request.language)
 
