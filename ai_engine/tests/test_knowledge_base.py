@@ -39,7 +39,7 @@ def _minimal_dataset() -> dict:
 def test_loads_all_curated_category_files() -> None:
     knowledge_base = KnowledgeBaseService.from_directory()
 
-    assert len(knowledge_base.products) == 6
+    assert len(knowledge_base.products) == 20
     assert {product.category for product in knowledge_base.products} == {
         "Textiles",
         "Electronics",

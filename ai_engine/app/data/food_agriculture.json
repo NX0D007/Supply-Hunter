@@ -30,6 +30,151 @@
       ],
       "verification_status": "source_checked",
       "review_notes": "AGROVOC labels are source-checked. The Arabic label can vary regionally; do not infer regional procurement equivalence from this entry."
+    },
+    {
+      "product_id": "food-agriculture-olive-oil",
+      "canonical_name": "olive oil",
+      "category": "Food and agriculture",
+      "terminology": {
+        "fr": ["huile d'olive"],
+        "en": ["olive oil"],
+        "ar": ["زيت الزيتون"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, olive oil (c_25491)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_25491",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels in fr/en/ar, retrieved 2026-12-21. No grade (extra virgin, pomace) is implied. Validate against supplier search results before treating it as procurement terminology."
+    },
+    {
+      "product_id": "food-agriculture-dates",
+      "canonical_name": "dates",
+      "category": "Food and agriculture",
+      "terminology": {
+        "fr": ["datte"],
+        "en": ["dates"],
+        "ar": ["تمور"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, dates (c_25475)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_25475",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels, retrieved 2026-12-21. The French label is singular (datte) while English is plural (dates); the plural dattes is not matched. No variety (e.g. Deglet Nour) is implied. Validate against supplier search results before treating it as procurement terminology."
+    },
+    {
+      "product_id": "food-agriculture-wheat-flour",
+      "canonical_name": "wheat flour",
+      "category": "Food and agriculture",
+      "terminology": {
+        "fr": ["farine de blé"],
+        "en": ["wheat flour"],
+        "ar": ["دقيق القمح"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, wheat flour (c_25511)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_25511",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels, retrieved 2026-12-21. Distinct from food-agriculture-wheat (grain); queries containing both 'wheat flour' and extra words may compete with that entry. Validate against supplier search results before treating it as procurement terminology."
+    },
+    {
+      "product_id": "food-agriculture-sugar",
+      "canonical_name": "sugar",
+      "category": "Food and agriculture",
+      "terminology": {
+        "fr": ["sucre"],
+        "en": ["sugar"],
+        "ar": ["سكر"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, sugar (c_7498)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_7498",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels, retrieved 2026-12-21. Generic concept: no cane/beet origin or refining grade is implied. Validate against supplier search results before treating it as procurement terminology."
+    },
+    {
+      "product_id": "food-agriculture-honey",
+      "canonical_name": "honey",
+      "category": "Food and agriculture",
+      "terminology": {
+        "fr": ["miel"],
+        "en": ["honey"],
+        "ar": ["عسل"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, honey (c_3652)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_3652",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels, retrieved 2026-12-21. Validate against supplier search results before treating it as procurement terminology."
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 Manual checks for the **SupplyHunter AI** block in the side panel (under *Produit*).
 Every expected result below was **measured** against the backend on 2026-12-21
-(catalog of 6 products, retrieval v3 rules). If the catalog or retrieval rules
+(retrieval v3 rules; catalog of 20 products since the AGROVOC expansion). If the catalog or retrieval rules
 change, re-measure before using these expectations.
 
 ## Setup (once per session)
@@ -47,8 +47,8 @@ Pass if: no duplicate terms, `carton` is not offered back as a term.
 | `pompe centrifuge` | Français | **Industrial equipment** · exact · term `centrifugal pump EN` · review notice shown |
 | `blé` | Français | **Food and agriculture** · exact · term `wheat EN` · no review notice |
 
-Known gap: no product has French *synonyms* in the catalog, so French input
-only ever yields cross-language equivalents.
+Most French input yields cross-language equivalents only; the one product
+with a French synonym is ethanol (`alcool éthylique`), see Test 13.
 
 ## Test 3 — English product
 
@@ -87,7 +87,7 @@ Pass if: fuzzy results say « approchée », and no unrelated product appears.
 |---|---|---|
 | `chaussures de sport` | Français | « Produit absent du catalogue SupplyHunter AI : aucun terme n'est proposé. » · no terms, no Détails |
 | `laptop` | auto | same |
-| `bicarbonate de soude` | Français | same — *catalog gap*: common French name not yet in the catalog |
+| `bicarbonate de soude` | Français | same — *deliberate omission*: the catalog's review notes cite an OQLF caution that it can be confused with sodium hydroxide |
 
 ## Test 8 — Empty input
 
@@ -135,6 +135,22 @@ normalization is improved in a new, versioned retrieval stage.
 Toggle 🌙/☀️: the AI block, badges and checkboxes stay readable.
 
 ---
+
+## Test 13 — Catalog expansion (AGROVOC, 2026-12-21)
+
+| Input | Langue | Expected |
+|---|---|---|
+| `huile d'olive` | Français | **Food and agriculture** · exact · term `olive oil EN` |
+| `Huile d’olive vierge` | Français | same product · phrase · terms `huile d'olive FR`, `olive oil EN` |
+| `dattes` | Français | **Food and agriculture** · fuzzy (plural) · terms `datte FR`, `dates EN` |
+| `palettes` | Français | **Packaging** · fuzzy (plural) · terms `palette FR`, `pallets EN` · review notice shown |
+| `alcool éthylique` | Français | **Chemicals** · exact · terms `éthanol FR`, `ethanol EN` |
+| `wool yarn manufacturer` | English | **Textiles** · phrase · term `laine FR` |
+| `fleece` | English | « absent du catalogue » (deliberately not mapped to wool) |
+| `sel` | Français | « absent du catalogue » (salt is not mapped to sodium chloride) |
+| `organic wheat flour` | English | **Known quirk**: ambiguous between wheat flour and wheat |
+| `canne à sucre` | Français | **Known quirk**: matches sugar (sugar cane is a crop) |
+| `toile de lin` | Français | **Known quirk**: matches flax (linen fabric) · review notice shown |
 
 ## Recording results
 

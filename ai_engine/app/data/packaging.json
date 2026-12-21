@@ -30,6 +30,35 @@
       ],
       "verification_status": "needs_native_review",
       "review_notes": "AGROVOC provides the Arabic spelling ورق مقوي; confirm orthography and supplier usage with a native reviewer. French carton is broad; no board grade or packaging specification is implied."
+    },
+    {
+      "product_id": "packaging-pallets",
+      "canonical_name": "pallets",
+      "category": "Packaging",
+      "terminology": {
+        "fr": ["palette"],
+        "en": ["pallets"],
+        "ar": []
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, pallets (c_28481)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_28481",
+          "supports": ["terminology.fr", "terminology.en"]
+        }
+      ],
+      "verification_status": "needs_native_review",
+      "review_notes": "AGROVOC fr/en labels, retrieved 2026-12-21. The AGROVOC Arabic label for this concept (صمامات مفصلية, 'hinged valves') does not mean pallets, so no Arabic term is included; a native reviewer should supply one. French 'palette' is singular; English 'pallets' is plural. Validate against supplier search results before treating it as procurement terminology."
     }
   ]
 }
