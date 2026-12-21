@@ -26,6 +26,31 @@
     <input type="text" id="product" placeholder="Ex : emballage, carton">
     <p class="field-hint">Plusieurs mots ? Séparez-les par des virgules.</p>
 
+    <!-- ===== SUPPLYHUNTER AI : termes du catalogue ===== -->
+    <section id="aiPanel" class="ai-panel" aria-labelledby="aiTitle">
+      <div class="ai-header">
+        <span id="aiTitle" class="ai-title">SupplyHunter AI</span>
+        <span id="aiStatus" class="ai-status" role="status" data-state="checking">Vérification…</span>
+      </div>
+      <div class="ai-controls">
+        <select id="aiLanguage" aria-label="Langue du produit saisi">
+          <option value="" selected>Langue : auto</option>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+        <button id="aiEnrichBtn" type="button">✨ Enrichir avec l’IA</button>
+      </div>
+      <div id="aiResult" class="ai-result" aria-live="polite" hidden></div>
+      <details class="ai-settings">
+        <summary>Connexion au serveur</summary>
+        <label for="aiApiBase">Adresse du serveur</label>
+        <div class="ai-controls">
+          <input type="text" id="aiApiBase" placeholder="http://127.0.0.1:8000" spellcheck="false">
+          <button id="aiSaveApiBtn" type="button">Enregistrer</button>
+        </div>
+      </details>
+    </section>
+
     <label for="companyType">Type de fournisseur</label>
     <select id="companyType">
       <option value="Fabricant">Fabricant</option>
