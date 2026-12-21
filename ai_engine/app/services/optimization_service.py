@@ -1,10 +1,20 @@
 import unicodedata
 
 from ..dataset_schemas import ProductKnowledge, SUPPORTED_LANGUAGES
-from ..schemas import OptimizeResponse, OptimizeSuggestion
+from ..schemas import (
+    EquivalentTerm,
+    OptimizeResponse,
+    OptimizeSuggestion,
+    RetrievalCandidate,
+    RetrievalSummary,
+)
 from .knowledge_base import KnowledgeBaseService
 from .query_optimizer import optimize_product_name
+from .retrieval.models import RetrievalResult
 from .retrieval.retriever import ProductRetriever
+
+
+MAX_REPORTED_CANDIDATES = 3
 
 
 def _term_key(term: str) -> str:
@@ -33,6 +43,7 @@ def optimize_with_retriever(
         language,
         retriever.knowledge_base,
         retrieval.product,
+        retrieval_summary=_summarize_retrieval(retrieval),
     )
 
 
@@ -41,6 +52,7 @@ def _build_response(
     language: str | None,
     knowledge_base: KnowledgeBaseService,
     product: ProductKnowledge | None,
+    retrieval_summary: RetrievalSummary | None = None,
 ) -> OptimizeResponse:
     warnings: list[str] = []
 
@@ -56,6 +68,7 @@ def _build_response(
         for term in [baseline.normalized_product, *baseline.extracted_terms]
     }
 
+    equivalent_terms: list[EquivalentTerm] = []
     if product is not None and (language is None or language in SUPPORTED_LANGUAGES):
         for suggestion_language, term in knowledge_base.get_synonyms(
             product,
@@ -68,6 +81,14 @@ def _build_response(
                 )
                 seen.add(key)
 
+        for term_language, term in _terminology_in_language_order(product, language):
+            key = (term_language, _term_key(term))
+            if key not in seen:
+                equivalent_terms.append(
+                    EquivalentTerm(term=term, language=term_language)
+                )
+                seen.add(key)
+
     return OptimizeResponse(
         normalized_product=baseline.normalized_product,
         extracted_terms=baseline.extracted_terms,
@@ -76,4 +97,51 @@ def _build_response(
         detected_category=product.category if product else None,
         suggestions=suggestions,
         warnings=warnings,
+        equivalent_terms=equivalent_terms,
+        retrieval=retrieval_summary,
+    )
+
+
+def _terminology_in_language_order(
+    product: ProductKnowledge,
+    language: str | None,
+) -> list[tuple[str, str]]:
+    """Curated terminology across all supported languages, requested language first."""
+    ordered_languages = sorted(
+        SUPPORTED_LANGUAGES,
+        key=lambda code: (code != language, SUPPORTED_LANGUAGES.index(code)),
+    )
+    return [
+        (code, term)
+        for code in ordered_languages
+        for term in product.terminology.get(code, [])
+    ]
+
+
+def _summarize_retrieval(result: RetrievalResult) -> RetrievalSummary:
+    """Expose the retriever's decision without changing how it is made."""
+    candidates = [
+        RetrievalCandidate(
+            product_id=ranked.candidate.product.product_id,
+            canonical_name=ranked.candidate.product.canonical_name,
+            category=ranked.candidate.product.category,
+            matched_term=ranked.candidate.matched_term,
+            match_type=ranked.candidate.match_type,
+            ranking_score=ranked.adjusted_score,
+        )
+        for ranked in result.ranked_candidates[:MAX_REPORTED_CANDIDATES]
+    ]
+    accepted = result.decision_reason == "accepted" and result.product is not None
+    top = candidates[0] if accepted and candidates else None
+    return RetrievalSummary(
+        status=result.decision_reason,
+        product_id=result.product.product_id if accepted else None,
+        canonical_name=result.product.canonical_name if accepted else None,
+        verification_status=result.product.verification_status if accepted else None,
+        matched_term=top.matched_term if top else None,
+        match_type=top.match_type if top else None,
+        ranking_score=top.ranking_score if top else None,
+        threshold=result.threshold,
+        score_margin=result.score_margin,
+        candidates=candidates,
     )

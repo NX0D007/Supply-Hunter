@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from .config import CORS_ORIGIN_REGEX
 from .schemas import OptimizeRequest, OptimizeResponse
@@ -32,11 +33,18 @@ def health() -> dict:
     }
 
 
+# Fields returned only when the client opts in with include_retrieval=true,
+# so existing clients keep receiving exactly the original response shape.
+OPT_IN_RESPONSE_FIELDS = {"equivalent_terms", "retrieval"}
+
+
 @app.post("/api/v1/optimize", response_model=OptimizeResponse)
-def optimize(request: OptimizeRequest) -> OptimizeResponse:
-    return optimize_with_retriever(
+def optimize(request: OptimizeRequest) -> JSONResponse:
+    response = optimize_with_retriever(
         request.product_name,
         request.language,
         product_retriever,
     )
+    excluded = None if request.include_retrieval else OPT_IN_RESPONSE_FIELDS
+    return JSONResponse(response.model_dump(mode="json", exclude=excluded))
 
