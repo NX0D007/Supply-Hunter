@@ -17,13 +17,17 @@ product category and contains products with:
   gaps instead of implying that every entry is fully validated for procurement.
 
 Terms are stored as NFC Unicode and whitespace-normalized at load time. Arabic
-text is preserved; matching is exact after NFC normalization, whitespace
-normalization, and case folding. No stemming, translation, fuzzy matching, or
-semantic inference is performed. Duplicate product IDs and ambiguous exact
-match labels fail dataset loading rather than selecting an arbitrary product.
+text and combining marks are preserved. The deterministic retriever checks
+exact labels first, then contiguous phrases, reordered multi-token labels, and
+finally a conservative one-edit fuzzy match for tokens of at least five
+characters. Fuzzy scores are heuristics, not probabilities; close competing
+products are rejected as ambiguous. No stemming, transliteration, automatic
+translation, or semantic inference is performed. Duplicate product IDs and
+ambiguous exact match labels fail dataset loading rather than selecting an
+arbitrary product.
 
-Only `synonyms` are returned as optimizer suggestions. A translated
+Only curated `synonyms` are returned as optimizer suggestions. A translated
 `terminology` label may identify a product but is not automatically exposed as
-a synonym. All included terms should be reviewed against real supplier-search
-results before expanding this dataset or treating it as production sourcing
-advice.
+a synonym. Fuzzy matches never generate new suggestions. All included terms
+should be reviewed against real supplier-search results before expanding this
+dataset or treating it as production sourcing advice.

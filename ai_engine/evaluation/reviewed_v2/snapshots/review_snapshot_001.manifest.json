@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "batch_sha256": "a1baac9cafff82fbb39615bba7957feb88cb28510c80bdbd2c5be66d70be7ccc",
+  "event_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "review_snapshot_sha256": "a1baac9cafff82fbb39615bba7957feb88cb28510c80bdbd2c5be66d70be7ccc",
+  "record_count": 100,
+  "review_status_counts": {
+    "pending": 100,
+    "in_review": 0,
+    "reviewed": 0,
+    "disputed": 0,
+    "adjudicated": 0
+  }
+}

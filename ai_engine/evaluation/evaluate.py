@@ -11,6 +11,7 @@ from app.services.optimization_service import optimize_with_knowledge_base
 
 from .dataset import EvaluationExample, load_examples
 from .metrics import calculate_ranking_metrics
+from .report_io import write_json_report_create_only
 
 
 EVALUATION_DIRECTORY = Path(__file__).resolve().parent
@@ -184,12 +185,8 @@ def main() -> None:
     examples = load_examples(args.dataset, knowledge_base)
     report = evaluate_examples(examples, knowledge_base)
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
-        encoding="utf-8",
-    )
-    print(f"Evaluated {len(examples)} examples; results written to {args.output}")
+    output_path = write_json_report_create_only(args.output, report)
+    print(f"Evaluated {len(examples)} examples; results written to {output_path}")
     print(json.dumps(report["overall"], indent=2, allow_nan=False))
 
 

@@ -3,14 +3,17 @@
 Run from the `ai_engine` directory:
 
 ```powershell
-.\.venv\Scripts\python.exe -m evaluation.evaluate
+.\.venv\Scripts\python.exe -m evaluation.evaluate `
+  --output evaluation\results\baseline_run_001.json
 ```
 
 The script loads `data/sourcing_examples.jsonl`, validates each record against
 the current product knowledge base, evaluates the existing exact-match and
-curated-synonym services, and writes deterministic output to
-`results/baseline_results.json`. Override either path with `--dataset` or
-`--output`. No network access or model dependencies are used.
+curated-synonym services. Its historical default report is
+`results/baseline_results.json`. Historical report paths are protected and
+all report writes are create-only; choose a new `--output` path for each run.
+Override the dataset with `--dataset`. No network access or model dependencies
+are used.
 
 ## Dataset
 

@@ -1,0 +1,22 @@
+{
+  "rubric_version": "1.0",
+  "purpose": "Create independent human judgments for multilingual B2B product retrieval.",
+  "product_identity": {
+    "match": "Choose a product only when the query's requested commercial product and stated use identify that catalog concept.",
+    "no_match": "Choose no reliable match when the requested item is outside the catalog.",
+    "abstain": "Abstain when the query is ambiguous or lacks enough information to distinguish materially different products.",
+    "representation": "Both no-match and abstention use a null product ID in the current evaluation schema; explain which applies in the rationale."
+  },
+  "term_relevance": {
+    "relevant": "The term is an equivalent or directly useful supplier-search expression for the same product and stated specification.",
+    "irrelevant": "The term is unrelated, merely associated, materially broader, or likely to retrieve a confusable product.",
+    "uncertain": "Available context does not support a reliable relevance decision; the record should be reviewed for dispute/adjudication."
+  },
+  "instructions": [
+    "Judge independently. Do not consult seed labels, retrieval outputs, other reviewers, or model suggestions.",
+    "Do not infer synonyms from translations. Preserve the language and accents of each term.",
+    "Use the supplied product cards as catalog context, not as evidence that the query matches a card.",
+    "Record concise reasoning and evidence references. Do not guess when product scope is unclear.",
+    "A later seed-label audit is a separate activity after two independent judgments have been submitted."
+  ]
+}

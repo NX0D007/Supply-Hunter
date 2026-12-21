@@ -16,7 +16,7 @@ def test_health_endpoint() -> None:
     }
 
 
-def test_optimize_endpoint_returns_literal_terms() -> None:
+def test_optimize_endpoint_matches_curated_phrase_without_changing_terms() -> None:
     response = client.post(
         "/api/v1/optimize",
         json={"product_name": "Recyclable cardboard packaging", "language": "en"},
@@ -28,10 +28,29 @@ def test_optimize_endpoint_returns_literal_terms() -> None:
         "extracted_terms": ["Recyclable", "cardboard", "packaging"],
         "language": "en",
         "method": "deterministic_baseline",
-        "detected_category": None,
+        "detected_category": "Packaging",
         "suggestions": [],
         "warnings": [],
     }
+
+
+def test_optimize_endpoint_returns_curated_synonym_for_phrase_match() -> None:
+    response = client.post(
+        "/api/v1/optimize",
+        json={"product_name": "Recyclable paperboard packaging", "language": "en"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["normalized_product"] == "Recyclable paperboard packaging"
+    assert response.json()["extracted_terms"] == [
+        "Recyclable",
+        "paperboard",
+        "packaging",
+    ]
+    assert response.json()["detected_category"] == "Packaging"
+    assert response.json()["suggestions"] == [
+        {"term": "cardboard", "language": "en", "source": "curated_synonym"}
+    ]
 
 
 def test_optimize_endpoint_adds_curated_knowledge_base_synonyms() -> None:

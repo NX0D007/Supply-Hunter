@@ -4,7 +4,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import CORS_ORIGIN_REGEX
 from .schemas import OptimizeRequest, OptimizeResponse
 from .services.knowledge_base import KnowledgeBaseService
-from .services.optimization_service import optimize_with_knowledge_base
+from .services.optimization_service import optimize_with_retriever
+from .services.retrieval import ProductRetriever
 
 
 app = FastAPI(
@@ -20,6 +21,7 @@ app.add_middleware(
 )
 
 knowledge_base = KnowledgeBaseService.from_directory()
+product_retriever = ProductRetriever(knowledge_base)
 
 
 @app.get("/health")
@@ -32,9 +34,9 @@ def health() -> dict:
 
 @app.post("/api/v1/optimize", response_model=OptimizeResponse)
 def optimize(request: OptimizeRequest) -> OptimizeResponse:
-    return optimize_with_knowledge_base(
+    return optimize_with_retriever(
         request.product_name,
         request.language,
-        knowledge_base,
+        product_retriever,
     )
 

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "category": "Food and agriculture",
+  "products": [
+    {
+      "product_id": "food-agriculture-wheat",
+      "canonical_name": "wheat",
+      "category": "Food and agriculture",
+      "terminology": {
+        "fr": ["blé"],
+        "en": ["wheat"],
+        "ar": ["حنطة"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, wheat (c_8373)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_8373",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels are source-checked. The Arabic label can vary regionally; do not infer regional procurement equivalence from this entry."
+    }
+  ]
+}
