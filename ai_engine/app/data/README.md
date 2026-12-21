@@ -26,8 +26,11 @@ translation, or semantic inference is performed. Duplicate product IDs and
 ambiguous exact match labels fail dataset loading rather than selecting an
 arbitrary product.
 
-Only curated `synonyms` are returned as optimizer suggestions. A translated
-`terminology` label may identify a product but is not automatically exposed as
-a synonym. Fuzzy matches never generate new suggestions. All included terms
+Only curated `synonyms` are returned as optimizer `suggestions`. Translated
+`terminology` labels are never returned as synonyms; they are exposed only in
+the separate `equivalent_terms` field, and only when a client sends
+`include_retrieval: true` to `POST /api/v1/optimize` and the product is
+accepted (not ambiguous, not below threshold). Fuzzy matches never generate
+new terms: they only identify an existing catalog product. All included terms
 should be reviewed against real supplier-search results before expanding this
 dataset or treating it as production sourcing advice.
