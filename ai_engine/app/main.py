@@ -6,7 +6,7 @@ from .config import CORS_ORIGIN_REGEX
 from .schemas import OptimizeRequest, OptimizeResponse
 from .services.knowledge_base import KnowledgeBaseService
 from .services.optimization_service import optimize_with_retriever
-from .services.retrieval import ProductRetriever
+from .services.retrieval_v4 import ProductRetrieverV4
 
 
 app = FastAPI(
@@ -22,7 +22,8 @@ app.add_middleware(
 )
 
 knowledge_base = KnowledgeBaseService.from_directory()
-product_retriever = ProductRetriever(knowledge_base)
+# The API serves v4; evaluators keep using the frozen v3 retriever.
+product_retriever = ProductRetrieverV4(knowledge_base)
 
 
 @app.get("/health")

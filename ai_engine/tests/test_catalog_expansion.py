@@ -122,9 +122,13 @@ def test_existing_behaviour_is_unchanged() -> None:
 
 # ----- Known quirks, pinned so a future retrieval stage must change them deliberately -----
 
-def test_known_quirk_longer_phrase_within_margin_is_ambiguous() -> None:
+def test_longer_phrase_within_margin_is_resolved_by_v4() -> None:
+    # v3 rejected this as ambiguous (0.03 margin rule); v4 accepts the longer
+    # phrase because "wheat" is contained in "wheat flour".
     data = _retrieve("organic wheat flour", "en")
-    assert data["retrieval"]["status"] == "ambiguous"
+    assert data["retrieval"]["status"] == "accepted"
+    assert data["retrieval"]["product_id"] == "food-agriculture-wheat-flour"
+    assert data["retrieval"]["subsumption_resolved"] is True
     assert [c["product_id"] for c in data["retrieval"]["candidates"]] == [
         "food-agriculture-wheat-flour",
         "food-agriculture-wheat",

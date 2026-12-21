@@ -12,6 +12,7 @@ from .knowledge_base import KnowledgeBaseService
 from .query_optimizer import optimize_product_name
 from .retrieval.models import RetrievalResult
 from .retrieval.retriever import ProductRetriever
+from .retrieval_v4 import ProductRetrieverV4
 
 
 MAX_REPORTED_CANDIDATES = 3
@@ -34,16 +35,28 @@ def optimize_with_knowledge_base(
 def optimize_with_retriever(
     product_name: str,
     language: str | None,
-    retriever: ProductRetriever,
+    retriever: ProductRetriever | ProductRetrieverV4,
 ) -> OptimizeResponse:
     baseline = optimize_product_name(product_name, language)
-    retrieval = retriever.retrieve(baseline.normalized_product, language)
+    if isinstance(retriever, ProductRetrieverV4):
+        outcome = retriever.retrieve_with_variant(baseline.normalized_product, language)
+        retrieval = outcome.result
+        summary = _summarize_retrieval(retrieval).model_copy(
+            update={
+                "retrieval_version": "v4",
+                "query_variant": outcome.query_variant,
+                "subsumption_resolved": outcome.subsumption_resolved,
+            }
+        )
+    else:
+        retrieval = retriever.retrieve(baseline.normalized_product, language)
+        summary = _summarize_retrieval(retrieval)
     return _build_response(
         baseline,
         language,
         retriever.knowledge_base,
         retrieval.product,
-        retrieval_summary=_summarize_retrieval(retrieval),
+        retrieval_summary=summary,
     )
 
 

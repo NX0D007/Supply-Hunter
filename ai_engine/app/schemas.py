@@ -72,6 +72,12 @@ class RetrievalSummary(BaseModel):
     threshold: float
     score_margin: float | None = None
     candidates: list[RetrievalCandidate] = Field(default_factory=list)
+    retrieval_version: Literal["v3", "v4"] = "v3"
+    query_variant: Literal["original", "hyphen_split", "accent_folded"] = "original"
+    subsumption_resolved: bool = Field(
+        default=False,
+        description="v4: an ambiguity was resolved because the longer matched phrase contains the others.",
+    )
 
 
 class OptimizeResponse(BaseModel):
