@@ -67,6 +67,7 @@ export function setupAiPanel({ productInput }) {
       addMeta('Catégorie', view.category);
       addMeta('Reconnu via', view.matchedTerm ? `« ${view.matchedTerm} »` : null);
       addMeta('Méthode', view.matchTypeLabel);
+      addMeta('Saisie', view.inputNote);
       children.push(meta);
       if (view.needsReview) {
         children.push(el('p', {

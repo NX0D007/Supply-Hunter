@@ -130,6 +130,19 @@ const MATCH_TYPE_LABELS = {
 
 const LANGUAGE_LABELS = { fr: 'FR', en: 'EN', ar: 'AR' };
 
+const QUERY_VARIANT_NOTES = {
+  hyphen_split: 'Tirets ignorés',
+  accent_folded: 'Accents ignorés',
+};
+
+// Explique les ajustements de la saisie faits par le moteur (retrieval v4).
+export function inputNote(retrieval) {
+  const notes = [];
+  if (QUERY_VARIANT_NOTES[retrieval?.query_variant]) notes.push(QUERY_VARIANT_NOTES[retrieval.query_variant]);
+  if (retrieval?.subsumption_resolved) notes.push('Expression la plus longue retenue');
+  return notes.join(' · ') || null;
+}
+
 export function matchTypeLabel(matchType) {
   return MATCH_TYPE_LABELS[matchType] || '';
 }
@@ -180,6 +193,7 @@ export function toViewModel(data, displayLanguages = DISPLAY_LANGUAGES) {
     productName: retrieval?.canonical_name || null,
     matchedTerm: retrieval?.matched_term || null,
     matchTypeLabel: matchTypeLabel(retrieval?.match_type),
+    inputNote: status === 'accepted' ? inputNote(retrieval) : null,
     needsReview: retrieval?.verification_status === 'needs_native_review',
     terms: status === 'accepted' ? terms : [],
     candidates,

@@ -6,6 +6,7 @@ import {
   AiClientError,
   DEFAULT_API_BASE,
   checkHealth,
+  inputNote,
   loadApiBase,
   mergeTermsIntoProduct,
   normalizeApiBase,
@@ -166,6 +167,18 @@ test('HTTP 422 and 500 are mapped to readable errors', async () => {
     (error) => error.kind === 'validation');
   await assert.rejects(optimizeProduct('http://x', 'a', null, { fetchImpl: async () => fakeResponse(500, {}) }),
     (error) => error.kind === 'http' && /500/.test(error.message));
+});
+
+test('input notes explain v4 adjustments, and stay empty otherwise', () => {
+  assert.equal(inputNote({ query_variant: 'original', subsumption_resolved: false }), null);
+  assert.equal(inputNote({ query_variant: 'accent_folded' }), 'Accents ignorés');
+  assert.equal(inputNote({ query_variant: 'hyphen_split', subsumption_resolved: true }),
+    'Tirets ignorés · Expression la plus longue retenue');
+  assert.equal(inputNote(undefined), null);
+  const data = structuredClone(COTTON_FR);
+  data.retrieval.query_variant = 'accent_folded';
+  assert.equal(toViewModel(data).inputNote, 'Accents ignorés');
+  assert.equal(toViewModel(AMBIGUOUS).inputNote, null);
 });
 
 test('checkHealth reads the status field', async () => {

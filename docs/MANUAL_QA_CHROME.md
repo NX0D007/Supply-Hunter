@@ -2,7 +2,7 @@
 
 Manual checks for the **SupplyHunter AI** block in the side panel (under *Produit*).
 Every expected result below was **measured** against the backend on 2026-12-21
-(retrieval v3 rules; catalog of 20 products since the AGROVOC expansion). If the catalog or retrieval rules
+(API on retrieval v4 — v3 plus hyphen, accent and longest-phrase rules; catalog of 20 products). If the catalog or retrieval rules
 change, re-measure before using these expectations.
 
 ## Setup (once per session)
@@ -113,12 +113,12 @@ Invalid address (`abc`) → « Adresse invalide… ».
 | `  CARTON  ` | auto | identical to Test 1 (auto) |
 | `BLÉ` | auto | **Food and agriculture** · exact · `wheat EN` |
 | `circuit imprime` (no accent) | Français | **Electronics** · fuzzy · terms `circuit imprimé FR`, `printed circuit board EN` |
-| `Pompe-Centrifuge!` | Français | **Known failure**: « absent du catalogue » (hyphen joins the words into one token) |
-| `ble` (no accent) | Français | **Known failure**: « absent du catalogue » (fuzzy only for words of 5+ letters) |
+| `Pompe-Centrifuge!` | Français | **Industrial equipment** · phrase · Saisie « Tirets ignorés » (v4) |
+| `ble` (no accent) | Français | **Food and agriculture** · exact · via « blé » · Saisie « Accents ignorés » (v4) |
 | `pump` | auto | « absent du catalogue » (no single-word label) |
 
-Known failures are documented on purpose; they become passing tests once the
-normalization is improved in a new, versioned retrieval stage.
+Remaining known limitations (pinned by tests): swapped letters
+(`centrifugal pmup`) and `canne à sucre` → sugar.
 
 ## Test 11 — End to end: terms into the Google search
 
@@ -148,7 +148,7 @@ Toggle 🌙/☀️: the AI block, badges and checkboxes stay readable.
 | `wool yarn manufacturer` | English | **Textiles** · phrase · term `laine FR` |
 | `fleece` | English | « absent du catalogue » (deliberately not mapped to wool) |
 | `sel` | Français | « absent du catalogue » (salt is not mapped to sodium chloride) |
-| `organic wheat flour` | English | **Known quirk**: ambiguous between wheat flour and wheat |
+| `organic wheat flour` | English | **Food and agriculture** · wheat flour · Saisie « Expression la plus longue retenue » (v4) |
 | `canne à sucre` | Français | **Known quirk**: matches sugar (sugar cane is a crop) |
 | `toile de lin` | Français | **Known quirk**: matches flax (linen fabric) · review notice shown |
 
