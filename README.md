@@ -25,7 +25,7 @@ A Chrome extension that turns a few clicks into **sharp Google searches** to fin
 ## 📸 Preview
 
 <p align="center">
-  <img src="supplyhunter-demo-v3.gif" alt="SupplyHunter demo" width="700">
+  <img src="supplyhunter-demo-v3.gif" alt="SupplyHunter demo" width="380">
 </p>
 
 ---
