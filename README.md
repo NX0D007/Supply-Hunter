@@ -98,7 +98,7 @@ The key is stored on your computer only. The sentence you write is sent to Groq 
 
 After a search, write what you want to change under the result: `ajoute Lille`, `pas sur Pappers`, `je préfère des fabricants`.
 
-The AI never rewrites the form. It only returns a list of changes, and the code applies them, so the fields you don't mention keep their value.
+The AI never rewrites the form. It only returns a list of changes, and the code applies them, so the fields you don't mention keep their value. Your request and the current form are sent to Groq; your history stays on your computer.
 
 #### Accuracy
 
@@ -170,7 +170,7 @@ Supply-Hunter/
 │   ├── platforms/           # Site choice
 │   ├── smartSearch/         # Sentence → AI → form values
 │   ├── storage/             # Remembers the last search and the Groq key
-│   ├── tabs/                # Décrire / Formulaire tabs
+│   ├── tabs/                # Décrire / Formulaire / Historique tabs
 │   └── theme/               # Dark / light mode
 ├── evals/                   # Test sentences that score the AI
 └── utils/
