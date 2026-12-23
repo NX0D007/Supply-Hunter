@@ -36,7 +36,7 @@ function getResult(criteria, text) {
     product: form.product,
     companyType: anyCompanyType ? ANY_TYPE : form.companyType,
     country: form.country,
-    places: form.commune ? [form.commune] : form.selectedLocations,
+    places: form.selectedLocations,
     site: form.platform === 'custom' ? form.customPlatform : form.platform
   };
 }

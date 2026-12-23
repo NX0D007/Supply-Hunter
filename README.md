@@ -41,7 +41,7 @@ A Chrome extension that turns a few clicks into **sharp Google searches** to fin
 | 🏭 | **Company type** | Fabricant, producteur, grossiste, distributeur, importateur, détaillant, négociant |
 | 🔁 | **Product synonyms** | `tournevis, visseuse, embout` → searches all of them at once |
 | 🎯 | **Precision** | *Souple* (one company type) or *Large* (all supplier types) |
-| 📍 | **Location filters** | Region, department / province, or a specific commune |
+| 📍 | **Location filters** | Region, department / province, or city, with suggestions as you type |
 | 🏷️ | **Tag selection** | Search & pick several locations, remove them in one click |
 | 🌐 | **Platforms** | Business registries + B2B directories, or your own site |
 | 📋 | **Copy** | Edit the search if needed, then open it or copy the link |
@@ -148,6 +148,7 @@ Supply-Hunter/
 ├── fonts/                   # Lexend (SIL Open Font License)
 ├── icons/                   # Logo (toolbar icons + logo.svg)
 ├── data/
+│   ├── communes/            # French and Belgian cities, for the suggestions
 │   ├── countries/           # One file per country (regions, platforms…)
 │   └── keywords/            # Company type keywords
 ├── modules/
@@ -161,6 +162,15 @@ Supply-Hunter/
     ├── queryBuilder.js      # Builds the Google query
     └── domUtils.js          # Connects the UI to the logic
 ```
+
+---
+
+## 🗺️ City data
+
+The city lists are included in the extension, so what you type in the city field is not sent anywhere.
+
+- **France:** 34,969 communes from [@etalab/decoupage-administratif](https://github.com/datagouv/decoupage-administratif) 6.1.0, INSEE data under the [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence)
+- **Belgium:** 565 municipalities from [belgica](https://github.com/pieterjanscheir/belgica) 0.13.0, © Statbel, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only the French and Dutch names were kept.
 
 ---
 

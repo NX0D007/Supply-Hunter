@@ -4,6 +4,7 @@
 import { extractCriteria } from './aiClient.js';
 import { resolveSearch } from './resolveSearch.js';
 import { showTab, isTabOpen } from '../tabs/index.js';
+import { toKnownCommune } from '../../data/communes/index.js';
 import { loadApiKey, saveApiKey } from '../storage/apiKey.js';
 
 const BUTTON_LABEL = 'Remplir le formulaire';
@@ -70,6 +71,11 @@ export async function setupSmartSearch({ getForm, fillForm }) {
     try {
       const criteria = await extractCriteria(description, apiKey);
       const { form, ignored, anyCompanyType } = resolveSearch(criteria, description, getForm());
+      if (form.locationType === 'commune') {
+        // "lyon" -> "Lyon (69)"
+        const communes = form.selectedLocations.map(name => toKnownCommune(form.country, name));
+        form.selectedLocations = [...new Set(await Promise.all(communes))];
+      }
       fillForm(form);
 
       const messages = ['Formulaire rempli. Vérifiez-le, puis générez la recherche.'];

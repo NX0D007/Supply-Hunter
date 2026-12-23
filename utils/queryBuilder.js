@@ -5,7 +5,6 @@ export function buildQuery({
   customPlatform,
   precision,
   country,
-  commune,
   selectedLocations,
   currentLocationType,
   companyKeywords,
@@ -53,15 +52,14 @@ export function buildQuery({
   // PRODUIT (+ synonymes séparés par des virgules)
   queryParts.push(buildProductPart(product));
 
-  // LOCALISATION - Gérer les 3 cas
-  if (currentLocationType === 'commune') {
-    // Utiliser la commune tapée
-    if (commune) queryParts.push(commune);
-  } else if (selectedLocations.size > 0) {
-    // Utiliser régions/départements sélectionnés
+  // LOCALISATION
+  if (selectedLocations.size > 0) {
+    // Utiliser les régions, départements ou villes sélectionnés
     const locations = Array.from(selectedLocations).map(location => {
-      const clean = currentLocationType === 'department' ? cleanDepartmentName(location) : location;
-      return `"${clean}"`;
+      // "Rhône (69)" -> "Rhône", "Lyon (69)" -> "Lyon"
+      const hasCode = ['department', 'commune'].includes(currentLocationType);
+      const clean = hasCode ? cleanDepartmentName(location) : location;
+      return `"${clean.replace(/"/g, '')}"`;
     });
     // Plusieurs lieux = "A" OR "B" (sinon Google exige tous les lieux en même temps)
     queryParts.push(locations.length > 1 ? `(${locations.join(' OR ')})` : locations[0]);

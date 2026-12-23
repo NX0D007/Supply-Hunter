@@ -127,8 +127,11 @@
 
       <!-- Ville / commune (caché par défaut) -->
       <div id="communeContainer" style="display: none;">
-        <label for="communeInput">Ville / commune</label>
-        <input type="text" id="communeInput" placeholder="Ex : Lyon">
+        <label for="communeInput">Villes / communes</label>
+        <div class="region-selector">
+          <input type="text" class="search-input" placeholder="Rechercher une ville..." id="communeInput" autocomplete="off">
+          <div id="communeList" class="checkbox-container"></div>
+        </div>
       </div>
 
       <!-- ===== ÉTAPE 3 : SUR QUEL SITE ? ===== -->

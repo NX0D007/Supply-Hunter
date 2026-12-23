@@ -73,10 +73,10 @@ function resolveCountry(country, places, description, currentCountry) {
   return country === NOT_SPECIFIED ? currentCountry : country;
 }
 
-// Le formulaire accepte un seul type de lieu (et une seule ville) :
+// Le formulaire accepte un seul type de lieu (des régions, ou des départements, ou des villes...) :
 // le premier lieu cité décide, les autres sont signalés à l'utilisateur.
 function resolvePlaces(places, countryData, description) {
-  const result = { locationType: '', selectedLocations: [], commune: '', ignored: [] };
+  const result = { locationType: '', selectedLocations: [], ignored: [] };
 
   places.forEach(place => {
     const listed = findListedPlace(place, countryData);
@@ -85,13 +85,13 @@ function resolvePlaces(places, countryData, description) {
     const isInvented = !listed && !compact(description).includes(compact(place));
     const isTypeMismatch = result.locationType && result.locationType !== type;
 
-    if (isInvented || isTypeMismatch || result.commune) {
+    if (isInvented || isTypeMismatch) {
       result.ignored.push(place);
       return;
     }
     result.locationType = type;
-    if (!listed) result.commune = place;
-    else if (!result.selectedLocations.includes(listed.value)) result.selectedLocations.push(listed.value);
+    const value = listed ? listed.value : place;
+    if (!result.selectedLocations.includes(value)) result.selectedLocations.push(value);
   });
 
   return result;

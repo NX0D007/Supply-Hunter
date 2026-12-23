@@ -14,7 +14,7 @@ export function getLocationListForCurrentType() {
   if (state.currentLocationType === 'region') return data.regions || [];
   if (state.currentLocationType === 'department') return data.departments || [];
   if (state.currentLocationType === 'province') return data.provinces || [];
-  if (state.currentLocationType === 'commune') return []; // Communes via input texte
+  if (state.currentLocationType === 'commune') return []; // Communes : voir CommuneSearch.js
   
   return [];
 }

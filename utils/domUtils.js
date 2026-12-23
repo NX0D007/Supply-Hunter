@@ -7,6 +7,7 @@ import {
   renderCheckboxes,
   updateTags,
   initSearch,
+  initCommuneSearch,
   state
 } from '../modules/LocationSelector/index.js';
 
@@ -101,6 +102,12 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
   departmentTagsContainer.className = 'tags-container';
   departmentSearch.parentNode.insertBefore(departmentTagsContainer, departmentSearch.nextSibling);
 
+  // tags container pour ville / commune
+  const communeTagsContainer = document.createElement('div');
+  communeTagsContainer.className = 'tags-container';
+  communeInput.parentNode.insertBefore(communeTagsContainer, communeInput.nextSibling);
+  const updateCommuneTags = () => updateTags(communeTagsContainer, state.selectedLocations, () => {}, communeInput);
+
   // ✅ INITIALISER LES PLATEFORMES AU CHARGEMENT
   setTimeout(() => {
     populatePlatforms(platformSelect, customPlatformInput, state.currentCountry);
@@ -125,6 +132,8 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
       updateTags(departmentTagsContainer, state.selectedLocations, renderCheckboxes, departmentSearch);
     } else if (this.value === 'commune') {
       communeContainer.style.display = 'block';
+      communeInput.value = '';
+      updateCommuneTags();
     }
   });
 
@@ -138,6 +147,9 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
 
   // Init search logic pour département/province
   initSearch(departmentSearch, departmentCheckboxes, state.selectedLocations, () => updateTags(departmentTagsContainer, state.selectedLocations, renderCheckboxes, departmentSearch));
+
+  // Villes : propositions pendant la saisie
+  const { addTypedCommune } = initCommuneSearch(communeInput, document.getElementById('communeList'), updateCommuneTags);
 
   // ✅ Country change - ADAPTER L'INTERFACE
   countrySelect.addEventListener('change', function () {
@@ -161,14 +173,16 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
   });
 
   // Generate & open search
-  generateBtn.addEventListener('click', function () {
+  generateBtn.addEventListener('click', async function () {
+    // Une ville tapée mais pas choisie dans la liste compte aussi
+    if (state.currentLocationType === 'commune') await addTypedCommune();
+
     const product = productInput.value.trim();
     const companyType = companyTypeSelect.value;
     const platform = platformSelect.value;
     const customPlatform = customPlatformInput.value.trim();
     const precision = precisionSelect.value;
     const country = countrySelect.value;
-    const commune = communeInput.value.trim();
 
     // VÉRIFICATIONS : on guide l'utilisateur au lieu de bloquer
     hideError();
@@ -190,7 +204,6 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
         customPlatform,
         precision,
         country,
-        commune,
         selectedLocations: state.selectedLocations,
         currentLocationType: state.currentLocationType,
         companyKeywords: companyKeywords[country.toLowerCase()] || {},
@@ -225,7 +238,6 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
     country: countrySelect.value,
     locationType: locationTypeSelect.value,
     selectedLocations: Array.from(state.selectedLocations),
-    commune: communeInput.value,
     platform: platformSelect.value,
     customPlatform: customPlatformInput.value
   });
@@ -272,9 +284,11 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
       updateTags(regionTagsContainer, state.selectedLocations, renderCheckboxes, regionSearch);
     } else if (saved.locationType === 'department' || saved.locationType === 'province') {
       updateTags(departmentTagsContainer, state.selectedLocations, renderCheckboxes, departmentSearch);
+    } else if (saved.locationType === 'commune') {
+      // Ancien format sauvegardé : une seule ville, dans "commune"
+      if (saved.commune) state.selectedLocations.add(saved.commune);
+      updateCommuneTags();
     }
-
-    communeInput.value = saved.commune || '';
 
     // PLATEFORME (+ champ perso si besoin)
     setSelectValue(platformSelect, saved.platform);

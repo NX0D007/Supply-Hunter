@@ -621,6 +621,12 @@ input.input-error:focus {
   accent-color: var(--primary);
 }
 
+.item-detail {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
 .no-results {
   padding: 12px;
   text-align: center;
