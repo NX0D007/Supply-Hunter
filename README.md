@@ -91,7 +91,14 @@ It uses [Groq](https://console.groq.com)'s free plan, so you need your own key (
 
 The key is stored on your computer only. The sentence you write is sent to Groq to be analysed. If you reach the free limit, the form still works as usual.
 
-#### Measuring its accuracy
+#### Accuracy
+
+| Version | Requests fully correct | Median answer time |
+|---|---|---|
+| First prompt | 20/30 (67%) | 0.3 s |
+| Current | **40/40 (100%)**, including 10/10 control sentences | 0.4 s |
+
+Measured on 23 December 2026 with `openai/gpt-oss-20b` on Groq. A request counts only if the product, supplier type, country, places and site are all right. This is a small test set, so expect some mistakes on real requests.
 
 `evals/cases.js` holds 40 French sentences with the form each one should produce: simple requests, Belgian places, typos, and requests to refuse. To score the AI on them:
 1. Save your Groq key in the panel
