@@ -221,6 +221,115 @@ select:hover {
   height: 28px;
 }
 
+/* ===== RECHERCHE INTELLIGENTE ===== */
+.smart-search {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.smart-search > label {
+  margin-top: 0;
+}
+
+#smartBtn {
+  width: 100%;
+  padding: 10px;
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#smartBtn:hover:not(:disabled) {
+  background: var(--primary);
+  color: white;
+}
+
+#smartBtn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.smart-status {
+  margin: 8px 0 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.smart-status:empty {
+  display: none;
+}
+
+.smart-status.smart-error {
+  color: #DC2626;
+  font-weight: 600;
+}
+
+/* Clé Groq : champ + bouton sur la même ligne */
+.key-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#keyInput {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+#keyInput:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+#saveKeyBtn {
+  padding: 10px 14px;
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#saveKeyBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.key-row + .field-hint {
+  margin: 0;
+}
+
+.key-row + .field-hint a {
+  color: var(--primary);
+}
+
+#changeKeyBtn {
+  display: block;
+  margin: 8px 0 0 auto;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* ===== ÉTAPES 1 / 2 / 3 ===== */
 .step-title {
   display: flex;

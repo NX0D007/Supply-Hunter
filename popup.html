@@ -19,6 +19,26 @@
 
   <div id="supplyhunter-popup">
 
+    <!-- ===== RECHERCHE INTELLIGENTE : l'IA remplit le formulaire ===== -->
+    <div class="smart-search">
+      <label for="smartInput">Décrivez votre besoin</label>
+      <textarea id="smartInput" rows="3" maxlength="500"
+        placeholder="Ex : je cherche un grossiste en emballages carton près de Lyon"></textarea>
+      <button id="smartBtn" type="button">✨ Remplir le formulaire</button>
+      <p id="smartStatus" class="smart-status" role="status"></p>
+
+      <!-- Clé Groq : affichée tant qu'aucune clé n'est enregistrée -->
+      <div id="keyPanel" style="display: none;">
+        <label for="keyInput">Clé Groq (gratuite)</label>
+        <div class="key-row">
+          <input type="password" id="keyInput" placeholder="gsk_..." autocomplete="off">
+          <button id="saveKeyBtn" type="button">Enregistrer</button>
+        </div>
+        <p class="field-hint">Créez-la sur <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com</a>. Elle reste sur cet ordinateur.</p>
+      </div>
+      <button id="changeKeyBtn" type="button" style="display: none;">Changer la clé Groq</button>
+    </div>
+
     <!-- ===== ÉTAPE 1 : QUOI ? ===== -->
     <div class="step-title"><span class="step-num">1</span>Que cherchez-vous ?</div>
 

@@ -1,6 +1,7 @@
 import { state } from './modules/LocationSelector/index.js';
 import { buildQuery } from './utils/queryBuilder.js';
 import { setupDomEvents } from './utils/domUtils.js';
+import { setupSmartSearch } from './modules/smartSearch/index.js';
 import companyKeywords from './data/keywords/companyKeywords.js';
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -9,9 +10,10 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!state.currentLocationType) state.currentLocationType = 'region';
   
   // ✅ CORRECTION : Utilisez .toLowerCase()
-  setupDomEvents({ 
+  const form = setupDomEvents({ 
     buildQuery, 
     companyKeywords, // fichier complet : le bon pays est choisi au moment de la recherche
     state 
   });
+  setupSmartSearch(form);
 });

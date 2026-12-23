@@ -336,4 +336,19 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
     // RESTAURER LA DERNIÈRE RECHERCHE (après l'init, sinon elle serait effacée)
     loadForm().then(restoreForm);
   }, 100);
+
+  // Remplit le formulaire avec une nouvelle recherche (utilisé par la recherche intelligente)
+  const fillForm = (search) => {
+    hideError();
+    searchUrlContainer.style.display = 'none'; // l'ancien résultat ne correspond plus
+
+    // Repart de "Tout le pays" : restoreForm ne vide pas les lieux déjà choisis
+    locationTypeSelect.value = '';
+    locationTypeSelect.dispatchEvent(new Event('change'));
+
+    restoreForm(search);
+    saveSoon();
+  };
+
+  return { getForm: getFormSnapshot, fillForm };
 }

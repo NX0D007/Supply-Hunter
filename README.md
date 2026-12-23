@@ -35,6 +35,7 @@ A Chrome extension that turns a few clicks into **sharp Google searches** to fin
 | | Feature | Details |
 |---|---|---|
 | 🧭 | **Side panel** | Opens on the right of Chrome and stays open while you browse |
+| ✨ | **Smart search** | Describe what you need in French, AI fills in the form |
 | 🙋 | **Easy to use** | 3 simple steps, short hints and clear error messages |
 | 🏭 | **Company type** | Fabricant, producteur, grossiste, distributeur, importateur, détaillant, négociant |
 | 🔁 | **Product synonyms** | `tournevis, visseuse, embout` → searches all of them at once |
@@ -80,6 +81,18 @@ Then **Open** it in a new tab or **Copy** it to share. ⚡
 
 ---
 
+### ✨ Smart search
+
+Write a sentence such as `je cherche un grossiste en emballages carton dans le Rhône`, check the filled form, then generate the search.
+
+It uses [Groq](https://console.groq.com)'s free plan, so you need your own key (no credit card):
+1. Create a key on [console.groq.com/keys](https://console.groq.com/keys)
+2. Paste it in the panel and click **Enregistrer**
+
+The key is stored on your computer only. The sentence you write is sent to Groq to be analysed. If you reach the free limit, the form still works as usual.
+
+---
+
 ## 🚀 Installation
 
 1. **Download** this repo (`Code` → `Download ZIP`) and unzip it
@@ -121,7 +134,8 @@ Supply-Hunter/
 │   └── keywords/            # Company type keywords
 ├── modules/
 │   ├── LocationSelector/    # Search, dropdown & tags for locations
-│   ├── storage/             # Remembers the last search
+│   ├── smartSearch/         # Sentence → AI → form values
+│   ├── storage/             # Remembers the last search and the Groq key
 │   └── theme/               # Dark / light mode
 └── utils/
     ├── queryBuilder.js      # Builds the Google query
