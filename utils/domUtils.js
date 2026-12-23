@@ -50,6 +50,7 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
   const communeContainer = document.getElementById('communeContainer');
   const communeInput = document.getElementById('communeInput');
   const regionSearch = document.getElementById('regionSearch');
+  const departmentLabel = document.getElementById('departmentLabel');
   const departmentSearch = document.getElementById('departmentSearch');
   const regionCheckboxes = document.getElementById('regionCheckboxes');
   const departmentCheckboxes = document.getElementById('departmentCheckboxes');
@@ -72,7 +73,7 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
 
   // ERREURS : message clair sous le formulaire au lieu d'une alerte
   const showError = (message, field) => {
-    formError.textContent = '⚠️ ' + message;
+    formError.textContent = message;
     formError.style.display = 'block';
     // Le message s'affiche juste sous le champ concerné (sinon au-dessus du bouton)
     if (field) {
@@ -117,7 +118,8 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
       updateTags(regionTagsContainer, state.selectedLocations, renderCheckboxes, regionSearch);
     } else if (this.value === 'department' || this.value === 'province') {
       departmentContainer.style.display = 'block';
-      // ✅ CHANGE LE PLACEHOLDER SELON LE TYPE
+      // ✅ CHANGE LE TITRE ET LE PLACEHOLDER SELON LE TYPE
+      departmentLabel.textContent = this.value === 'department' ? 'Départements' : 'Provinces';
       departmentSearch.placeholder = this.value === 'department' ? 
         'Rechercher un département...' : 'Rechercher une province...';
       updateTags(departmentTagsContainer, state.selectedLocations, renderCheckboxes, departmentSearch);

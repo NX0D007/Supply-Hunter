@@ -1,19 +1,30 @@
 /* Page de test : reprend les couleurs de style.css */
 main {
   max-width: 900px;
-  margin: 0 auto;
+  margin: 16px auto;
+  padding: 28px;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
 }
 
-#runBtn,
-#copyReportBtn {
-  padding: 10px 14px;
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 13px;
+main h2 {
+  margin-bottom: 8px;
+  font-size: 23px;
   font-weight: 600;
-  cursor: pointer;
+  letter-spacing: -0.02em;
+}
+
+main h3 {
+  margin: 28px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#runBtn {
+  width: auto;
+  margin: 18px 0;
+  padding: 0 24px;
+  --icon: var(--icon-search);
 }
 
 #runBtn:disabled {
@@ -29,12 +40,17 @@ table {
 
 th,
 td {
-  padding: 8px;
+  padding: 10px 8px;
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
 }
 
+th {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
 .eval-wrong {
-  color: #DC2626;
+  color: var(--danger);
 }

@@ -3,9 +3,6 @@ const toggleBtn = document.getElementById('themeToggle');
 
 function applyTheme(theme) {
   root.setAttribute('data-theme', theme);
-  if (toggleBtn) {
-    toggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
-  }
 }
 
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');

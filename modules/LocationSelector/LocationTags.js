@@ -6,7 +6,7 @@ export function updateTags(tagsContainer, selectedLocations, renderCheckboxes, s
       tag.className = 'region-tag';
       tag.innerHTML = `
         ${location}
-        <span class="tag-close" data-location="${location}">×</span>
+        <button type="button" class="tag-close" data-location="${location}" aria-label="Retirer ${location}">×</button>
       `;
       tagsContainer.appendChild(tag);
     });

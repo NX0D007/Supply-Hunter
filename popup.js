@@ -2,9 +2,12 @@ import { state } from './modules/LocationSelector/index.js';
 import { buildQuery } from './utils/queryBuilder.js';
 import { setupDomEvents } from './utils/domUtils.js';
 import { setupSmartSearch } from './modules/smartSearch/index.js';
+import { setupTabs } from './modules/tabs/index.js';
 import companyKeywords from './data/keywords/companyKeywords.js';
 
 document.addEventListener('DOMContentLoaded', function () {
+  setupTabs();
+
   // Initialisation par défaut si nécessaire
   if (!state.currentCountry) state.currentCountry = 'France'; 
   if (!state.currentLocationType) state.currentLocationType = 'region';

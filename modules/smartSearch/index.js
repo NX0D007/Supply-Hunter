@@ -3,15 +3,17 @@
 
 import { extractCriteria } from './aiClient.js';
 import { resolveSearch } from './resolveSearch.js';
+import { showTab, isTabOpen } from '../tabs/index.js';
 import { loadApiKey, saveApiKey } from '../storage/apiKey.js';
 
-const BUTTON_LABEL = '✨ Remplir le formulaire';
+const BUTTON_LABEL = 'Remplir le formulaire';
 
 // getForm / fillForm viennent de domUtils.js, qui gère les champs
 export async function setupSmartSearch({ getForm, fillForm }) {
   const input = document.getElementById('smartInput');
   const button = document.getElementById('smartBtn');
   const status = document.getElementById('smartStatus');
+  const formNotice = document.getElementById('formNotice');
   const keyPanel = document.getElementById('keyPanel');
   const keyInput = document.getElementById('keyInput');
   const saveKeyBtn = document.getElementById('saveKeyBtn');
@@ -21,19 +23,19 @@ export async function setupSmartSearch({ getForm, fillForm }) {
 
   const showStatus = (message, isError = false) => {
     status.textContent = message;
-    status.classList.toggle('smart-error', isError);
+    status.classList.toggle('is-error', isError);
   };
 
-  // Sans clé : on montre le champ pour l'ajouter. Avec clé : juste un lien discret.
+  // Sans clé : on montre le champ pour l'ajouter. Avec clé : le bouton clé de l'en-tête l'ouvre.
   const showKeyPanel = (isOpen) => {
     keyPanel.style.display = isOpen ? 'block' : 'none';
-    changeKeyBtn.style.display = isOpen ? 'none' : 'block';
+    changeKeyBtn.setAttribute('aria-expanded', String(isOpen));
   };
 
   const saveKey = async () => {
     const key = keyInput.value.trim();
     if (!key) {
-      showStatus('⚠️ Collez d\'abord votre clé Groq.', true);
+      showStatus('Collez d\'abord votre clé Groq.', true);
       keyInput.focus();
       return;
     }
@@ -49,18 +51,19 @@ export async function setupSmartSearch({ getForm, fillForm }) {
     const description = input.value.trim();
     if (button.disabled) return;
     if (!description) {
-      showStatus('⚠️ Décrivez d\'abord ce que vous cherchez.', true);
+      showStatus('Décrivez d\'abord ce que vous cherchez.', true);
       input.focus();
       return;
     }
     if (!apiKey) {
       showKeyPanel(true);
-      showStatus('⚠️ Ajoutez d\'abord votre clé Groq gratuite.', true);
+      showStatus('Ajoutez d\'abord votre clé Groq gratuite.', true);
       keyInput.focus();
       return;
     }
 
     button.disabled = true;
+    formNotice.textContent = '';
     button.textContent = 'Un instant...';
     showStatus('Analyse de votre demande...');
 
@@ -69,12 +72,17 @@ export async function setupSmartSearch({ getForm, fillForm }) {
       const { form, ignored, anyCompanyType } = resolveSearch(criteria, description, getForm());
       fillForm(form);
 
-      const messages = ['✅ Formulaire rempli. Vérifiez-le, puis générez la recherche.'];
+      const messages = ['Formulaire rempli. Vérifiez-le, puis générez la recherche.'];
       if (anyCompanyType) messages.push('Aucun type de fournisseur indiqué : tous sont inclus.');
       if (ignored.length > 0) messages.push(`Non repris : ${ignored.join(', ')}.`);
-      showStatus(messages.join(' '));
+      // La suite se passe dans l'autre onglet : le message s'affiche là-bas
+      showStatus('');
+      showKeyPanel(false);
+      showTab('form');
+      formNotice.textContent = messages.join(' ');
+      formNotice.classList.add('is-success');
     } catch (e) {
-      showStatus('⚠️ ' + e.message, true);
+      showStatus(e.message, true);
       if (e.isKeyProblem) showKeyPanel(true);
     } finally {
       button.disabled = false;
@@ -86,8 +94,16 @@ export async function setupSmartSearch({ getForm, fillForm }) {
   button.addEventListener('click', fillFromDescription);
   saveKeyBtn.addEventListener('click', saveKey);
   changeKeyBtn.addEventListener('click', () => {
-    showKeyPanel(true);
-    keyInput.focus();
+    const isOpen = isTabOpen('describe') && keyPanel.style.display === 'block';
+    showTab('describe');
+    showKeyPanel(!isOpen);
+    if (!isOpen) keyInput.focus();
+  });
+  document.querySelectorAll('.example').forEach(example => {
+    example.addEventListener('click', () => {
+      input.value = example.textContent;
+      input.focus();
+    });
   });
   keyInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') saveKey();

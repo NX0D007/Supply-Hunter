@@ -36,6 +36,7 @@ A Chrome extension that turns a few clicks into **sharp Google searches** to fin
 |---|---|---|
 | 🧭 | **Side panel** | Opens on the right of Chrome and stays open while you browse |
 | ✨ | **Smart search** | Describe what you need in French, AI fills in the form |
+| 🗂️ | **Two tabs** | *Décrire* (write a sentence) or *Formulaire* (fill it in yourself) |
 | 🙋 | **Easy to use** | 3 simple steps, short hints and clear error messages |
 | 🏭 | **Company type** | Fabricant, producteur, grossiste, distributeur, importateur, détaillant, négociant |
 | 🔁 | **Product synonyms** | `tournevis, visseuse, embout` → searches all of them at once |
@@ -83,11 +84,11 @@ Then **Open** it in a new tab or **Copy** it to share. ⚡
 
 ### ✨ Smart search
 
-Write a sentence such as `je cherche un grossiste en emballages carton dans le Rhône`, check the filled form, then generate the search.
+In the **Décrire** tab, write a sentence such as `je cherche un grossiste en emballages carton dans le Rhône`, check the filled form, then generate the search.
 
 It uses [Groq](https://console.groq.com)'s free plan, so you need your own key (no credit card):
 1. Create a key on [console.groq.com/keys](https://console.groq.com/keys)
-2. Paste it in the panel and click **Enregistrer**
+2. Paste it in the **Décrire** tab and click **Enregistrer** (the key button at the top lets you change it later)
 
 The key is stored on your computer only. The sentence you write is sent to Groq to be analysed. If you reach the free limit, the form still works as usual.
 
@@ -144,6 +145,7 @@ Supply-Hunter/
 ├── background.js            # Opens the side panel on icon click
 ├── popup.html / popup.js    # Popup UI + entry point
 ├── style.css                # Main styles
+├── fonts/                   # Lexend (SIL Open Font License)
 ├── icons/                   # Logo (toolbar icons + logo.svg)
 ├── data/
 │   ├── countries/           # One file per country (regions, platforms…)
@@ -152,6 +154,7 @@ Supply-Hunter/
 │   ├── LocationSelector/    # Search, dropdown & tags for locations
 │   ├── smartSearch/         # Sentence → AI → form values
 │   ├── storage/             # Remembers the last search and the Groq key
+│   ├── tabs/                # Décrire / Formulaire tabs
 │   └── theme/               # Dark / light mode
 ├── evals/                   # Test sentences that score the smart search
 └── utils/
