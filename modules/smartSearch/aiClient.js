@@ -10,7 +10,7 @@ export const NOT_SPECIFIED = 'non précisé';
 export const OTHER_COUNTRY = 'autre';
 
 const API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const MODEL = 'openai/gpt-oss-20b';
+export const MODEL = 'openai/gpt-oss-20b';
 const TIMEOUT_MS = 20000;
 const COMPANY_TYPES = Object.keys(companyKeywords.france);
 

@@ -1,0 +1,40 @@
+/* Page de test : reprend les couleurs de style.css */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+#runBtn,
+#copyReportBtn {
+  padding: 10px 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#runBtn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+table {
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.eval-wrong {
+  color: #DC2626;
+}

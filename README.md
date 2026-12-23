@@ -91,6 +91,15 @@ It uses [Groq](https://console.groq.com)'s free plan, so you need your own key (
 
 The key is stored on your computer only. The sentence you write is sent to Groq to be analysed. If you reach the free limit, the form still works as usual.
 
+#### Measuring its accuracy
+
+`evals/cases.js` holds 30 French sentences with the form each one should produce: simple requests, Belgian places, typos, and requests to refuse. To score the AI on them:
+1. Save your Groq key in the panel
+2. Copy the extension's ID from `chrome://extensions`
+3. Open `chrome-extension://<ID>/evals/index.html` and click **Lancer le test** (about 4 minutes)
+
+Run it again after changing the prompt or the model to see if the results improve.
+
 ---
 
 ## 🚀 Installation
@@ -137,6 +146,7 @@ Supply-Hunter/
 │   ├── smartSearch/         # Sentence → AI → form values
 │   ├── storage/             # Remembers the last search and the Groq key
 │   └── theme/               # Dark / light mode
+├── evals/                   # Test sentences that score the smart search
 └── utils/
     ├── queryBuilder.js      # Builds the Google query
     └── domUtils.js          # Connects the UI to the logic

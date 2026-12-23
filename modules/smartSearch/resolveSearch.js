@@ -20,7 +20,7 @@ const PLACE_ALIASES = {
 };
 
 // "Côte-d'Or (21)" -> "cote d or 21"
-const normalize = (text) => text
+export const normalize = (text) => text
   .normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '')
   .toLowerCase()
