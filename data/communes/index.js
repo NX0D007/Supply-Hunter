@@ -69,3 +69,7 @@ export async function toKnownCommune(country, text) {
   const found = (await loadCommunes(country)).find(({ keys }) => keys.includes(key));
   return found ? found.label : text.trim();
 }
+
+export async function toKnownCommunes(country, names) {
+  return [...new Set(await Promise.all(names.map(name => toKnownCommune(country, name))))];
+}

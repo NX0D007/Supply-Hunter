@@ -2,6 +2,8 @@ import { state } from './modules/LocationSelector/index.js';
 import { buildQuery } from './utils/queryBuilder.js';
 import { setupDomEvents } from './utils/domUtils.js';
 import { setupSmartSearch } from './modules/smartSearch/index.js';
+import { setupHistory } from './modules/history/index.js';
+import { setupFollowUp } from './modules/followUp/index.js';
 import { setupTabs } from './modules/tabs/index.js';
 import companyKeywords from './data/keywords/companyKeywords.js';
 
@@ -16,7 +18,10 @@ document.addEventListener('DOMContentLoaded', function () {
   const form = setupDomEvents({ 
     buildQuery, 
     companyKeywords, // fichier complet : le bon pays est choisi au moment de la recherche
-    state 
+    onSearch: (search) => addToHistory(search)
   });
+  const addToHistory = setupHistory(form);
   setupSmartSearch(form);
+  const { clearStatus } = setupFollowUp(form);
+  document.getElementById('generateBtn').addEventListener('click', clearStatus);
 });

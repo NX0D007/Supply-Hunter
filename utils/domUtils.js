@@ -1,5 +1,5 @@
-import { getCountryData } from '../data/countries/index.js';
 import { loadForm, saveForm, clearForm } from '../modules/storage/formMemory.js';
+import { CUSTOM, renderPlatforms, getPlatforms, setPlatforms } from '../modules/platforms/index.js';
 import {
   populateCountries,
   populateLocationTypes,
@@ -11,24 +11,9 @@ import {
   state
 } from '../modules/LocationSelector/index.js';
 
-// Fonction pour peupler les plateformes en fonction du pays
-function populatePlatforms(platformSelect, customPlatformInput, country) {
-  const data = getCountryData(country);
-  platformSelect.innerHTML = '';
-  
-  if (data && data.platforms) {
-    data.platforms.forEach(platform => {
-      const opt = document.createElement('option');
-      opt.value = platform.value;
-      opt.textContent = platform.label;
-      platformSelect.appendChild(opt);
-    });
-  }
-}
-
 // Fonction pour gérer l'affichage du champ personnalisé
-function handlePlatformChange(platformSelect, customPlatformInput) {
-  if (platformSelect.value === 'custom') {
+function handlePlatformChange(platformGroup, customPlatformInput) {
+  if (getPlatforms(platformGroup).includes(CUSTOM)) {
     customPlatformInput.style.display = 'block';
   } else {
     customPlatformInput.style.display = 'none';
@@ -43,7 +28,8 @@ function hideAllLocationSections() {
   document.getElementById('communeContainer').style.display = 'none';
 }
 
-export function setupDomEvents({ buildQuery, companyKeywords }) {
+// onSearch est appelé après chaque recherche générée : { query, form }
+export function setupDomEvents({ buildQuery, companyKeywords, onSearch }) {
   const countrySelect = document.getElementById('country');
   const locationTypeSelect = document.getElementById('locationType');
   const regionContainer = document.getElementById('regionContainer');
@@ -59,7 +45,7 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
   const openSearchBtn = document.getElementById('openSearchBtn');
   const searchUrlContainer = document.getElementById('searchUrlContainer');
   const searchUrlTextarea = document.getElementById('searchUrl');
-  const platformSelect = document.getElementById('platform');
+  const platformGroup = document.getElementById('platforms');
   const customPlatformInput = document.getElementById('customPlatform');
   const productInput = document.getElementById('product');
   const companyTypeSelect = document.getElementById('companyType');
@@ -81,6 +67,7 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
       field.insertAdjacentElement('afterend', formError);
       field.classList.add('input-error');
       field.focus();
+      formError.scrollIntoView({ block: 'nearest' });
     } else {
       generateBtn.insertAdjacentElement('beforebegin', formError);
     }
@@ -110,8 +97,8 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
 
   // ✅ INITIALISER LES PLATEFORMES AU CHARGEMENT
   setTimeout(() => {
-    populatePlatforms(platformSelect, customPlatformInput, state.currentCountry);
-    handlePlatformChange(platformSelect, customPlatformInput);
+    renderPlatforms(platformGroup, state.currentCountry);
+    handlePlatformChange(platformGroup, customPlatformInput);
   }, 0);
 
   // ✅ Gérer le changement de type de localisation
@@ -138,8 +125,8 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
   });
 
   // Gérer le changement de plateforme
-  platformSelect.addEventListener('change', function() {
-    handlePlatformChange(platformSelect, customPlatformInput);
+  platformGroup.addEventListener('change', function() {
+    handlePlatformChange(platformGroup, customPlatformInput);
   });
 
   // Init search logic pour région
@@ -160,8 +147,8 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
     hideAllLocationSections();
     locationTypeSelect.value = '';
     
-    populatePlatforms(platformSelect, customPlatformInput, state.currentCountry);
-    handlePlatformChange(platformSelect, customPlatformInput);
+    renderPlatforms(platformGroup, state.currentCountry);
+    handlePlatformChange(platformGroup, customPlatformInput);
     
     // ✅ METTRE À JOUR LES TYPES DE LOCALISATION
     populateLocationTypes(locationTypeSelect, 
@@ -173,13 +160,13 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
   });
 
   // Generate & open search
-  generateBtn.addEventListener('click', async function () {
+  const generate = async () => {
     // Une ville tapée mais pas choisie dans la liste compte aussi
     if (state.currentLocationType === 'commune') await addTypedCommune();
 
     const product = productInput.value.trim();
     const companyType = companyTypeSelect.value;
-    const platform = platformSelect.value;
+    const platforms = getPlatforms(platformGroup);
     const customPlatform = customPlatformInput.value.trim();
     const precision = precisionSelect.value;
     const country = countrySelect.value;
@@ -190,7 +177,11 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
       showError("Écrivez d'abord un produit (ex : emballage).", productInput);
       return;
     }
-    if (platform === 'custom' && !customPlatform) {
+    if (platforms.length === 0) {
+      showError("Choisissez au moins un site.", platformGroup);
+      return;
+    }
+    if (platforms.includes(CUSTOM) && !customPlatform) {
       showError("Entrez le site où chercher (ex : alibaba.com).", customPlatformInput);
       return;
     }
@@ -200,7 +191,7 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
       finalQuery = buildQuery({
         product,
         companyType,
-        platform,
+        platforms,
         customPlatform,
         precision,
         country,
@@ -217,7 +208,9 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
     searchUrlTextarea.value = finalQuery;
     searchUrlContainer.style.display = 'block';
     searchUrlContainer.scrollIntoView({ behavior: 'smooth' });
-  });
+    onSearch({ query: finalQuery, form: getFormSnapshot() });
+  };
+  generateBtn.addEventListener('click', generate);
 
   openSearchBtn.addEventListener('click', function () {
     const query = searchUrlTextarea.value.trim();
@@ -238,7 +231,7 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
     country: countrySelect.value,
     locationType: locationTypeSelect.value,
     selectedLocations: Array.from(state.selectedLocations),
-    platform: platformSelect.value,
+    platforms: getPlatforms(platformGroup),
     customPlatform: customPlatformInput.value
   });
 
@@ -291,8 +284,9 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
     }
 
     // PLATEFORME (+ champ perso si besoin)
-    setSelectValue(platformSelect, saved.platform);
-    handlePlatformChange(platformSelect, customPlatformInput);
+    // Ancien format sauvegardé : un seul site, dans "platform"
+    setPlatforms(platformGroup, saved.platforms || [saved.platform]);
+    handlePlatformChange(platformGroup, customPlatformInput);
     customPlatformInput.value = saved.customPlatform || '';
 
     isRestoring = false;
@@ -366,5 +360,5 @@ export function setupDomEvents({ buildQuery, companyKeywords }) {
     saveSoon();
   };
 
-  return { getForm: getFormSnapshot, fillForm };
+  return { getForm: getFormSnapshot, fillForm, generate };
 }

@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>SupplyHunter : test de la recherche intelligente</title>
+  <title>SupplyHunter : test de l'IA</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../modules/theme/darkmode.css">
   <link rel="stylesheet" href="evals.css">
@@ -11,9 +11,12 @@
 
 <body>
   <main>
-    <h2>Test de la recherche intelligente</h2>
+    <h2>Test de l'IA</h2>
     <p id="evalIntro"></p>
-    <button id="runBtn" class="btn btn-primary" type="button">Lancer le test</button>
+    <div class="eval-actions">
+      <button id="runSearchBtn" class="btn btn-primary" type="button">Tester la recherche</button>
+      <button id="runFollowUpBtn" class="btn btn-primary" type="button">Tester les demandes de suivi</button>
+    </div>
     <p id="evalStatus" role="status"></p>
 
     <section id="evalReport" style="display: none;">

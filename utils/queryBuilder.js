@@ -1,7 +1,7 @@
 export function buildQuery({
   product,
   companyType,
-  platform,
+  platforms,
   customPlatform,
   precision,
   country,
@@ -11,10 +11,12 @@ export function buildQuery({
   cleanDepartmentName
 }) {
   if (!product) throw new Error("Produit obligatoire");
-  const finalPlatform = platform === 'custom' ? customPlatform : platform;
-  if (platform === 'custom' && !finalPlatform) throw new Error("Plateforme obligatoire");
+  const sites = platforms.map(platform => platform === 'custom' ? customPlatform : platform);
+  if (sites.length === 0 || sites.includes('')) throw new Error("Site obligatoire");
 
-  let queryParts = [`site:${finalPlatform}`];
+  // Plusieurs sites = (site:a OR site:b) : une seule recherche Google les couvre tous
+  const siteParts = sites.map(site => `site:${site}`);
+  let queryParts = [siteParts.length > 1 ? `(${siteParts.join(' OR ')})` : siteParts[0]];
   
   // DICTIONNAIRE DE SECOURS
   const backupKeywords = {

@@ -36,15 +36,17 @@ A Chrome extension that turns a few clicks into **sharp Google searches** to fin
 |---|---|---|
 | 🧭 | **Side panel** | Opens on the right of Chrome and stays open while you browse |
 | ✨ | **Smart search** | Describe what you need in French, AI fills in the form |
-| 🗂️ | **Two tabs** | *Décrire* (write a sentence) or *Formulaire* (fill it in yourself) |
+| 💬 | **Follow-up requests** | Write `plutôt en Bretagne` or `ajoute Lille`, AI changes only that part |
+| 🗂️ | **Three tabs** | *Décrire* (write a sentence), *Formulaire* (fill it in yourself) or *Historique* |
 | 🙋 | **Easy to use** | 3 simple steps, short hints and clear error messages |
 | 🏭 | **Company type** | Fabricant, producteur, grossiste, distributeur, importateur, détaillant, négociant |
 | 🔁 | **Product synonyms** | `tournevis, visseuse, embout` → searches all of them at once |
 | 🎯 | **Precision** | *Souple* (one company type) or *Large* (all supplier types) |
 | 📍 | **Location filters** | Region, department / province, or city, with suggestions as you type |
 | 🏷️ | **Tag selection** | Search & pick several locations, remove them in one click |
-| 🌐 | **Platforms** | Business registries + B2B directories, or your own site |
+| 🌐 | **Several sites at once** | Business registries, B2B directories and your own site in one Google search |
 | 📋 | **Copy** | Edit the search if needed, then open it or copy the link |
+| ⭐ | **History** | Find your last 50 searches again, and star the ones you want to keep |
 | 💾 | **Memory** | Reopen the popup, your last search is still there (+ reset) |
 | 🌙 | **Dark / Light** | Follows your system theme, with a manual toggle |
 
@@ -69,13 +71,13 @@ You fill in the form:
 ```
 1. Que cherchez-vous ?  emballage, carton  ·  Grossiste
 2. Où ?                 France  →  Rhône, Isère
-3. Sur quel site ?      Societe.com
+3. Sur quels sites ?    Societe.com, Pappers
 ```
 
 SupplyHunter generates:
 
 ```
-site:societe.com grossiste (emballage OR carton) ("Rhône" OR "Isère")
+(site:societe.com OR site:pappers.fr) grossiste (emballage OR carton) ("Rhône" OR "Isère")
 ```
 
 Then **Open** it in a new tab or **Copy** it to share. ⚡
@@ -92,6 +94,12 @@ It uses [Groq](https://console.groq.com)'s free plan, so you need your own key (
 
 The key is stored on your computer only. The sentence you write is sent to Groq to be analysed. If you reach the free limit, the form still works as usual.
 
+#### Follow-up requests
+
+After a search, write what you want to change under the result: `ajoute Lille`, `pas sur Pappers`, `je préfère des fabricants`.
+
+The AI never rewrites the form. It only returns a list of changes, and the code applies them, so the fields you don't mention keep their value.
+
 #### Accuracy
 
 | Version | Requests fully correct | Median answer time |
@@ -101,12 +109,16 @@ The key is stored on your computer only. The sentence you write is sent to Groq 
 
 Measured on 23 December 2026 with `openai/gpt-oss-20b` on Groq. A request counts only if the product, supplier type, country, places and site are all right. This is a small test set, so expect some mistakes on real requests.
 
+This score is for the smart search. The follow-up requests have their own test, not measured yet.
+
 `evals/cases.js` holds 40 French sentences with the form each one should produce: simple requests, Belgian places, typos, and requests to refuse. To score the AI on them:
 1. Save your Groq key in the panel
 2. Copy the extension's ID from `chrome://extensions`
-3. Open `chrome-extension://<ID>/evals/index.html` and click **Lancer le test** (about 6 minutes)
+3. Open `chrome-extension://<ID>/evals/index.html` and click **Tester la recherche** (about 6 minutes)
 
-Ten of them are control sentences, never used to tune the AI. Run the test again after changing the prompt or the model to see if the results improve.
+`evals/followUpCases.js` does the same for 28 follow-up requests: click **Tester les demandes de suivi** (about 5 minutes).
+
+Ten of the smart search sentences and eight of the follow-up requests are control sentences, never used to tune the AI. Run the test again after changing the prompt or the model to see if the results improve.
 
 ---
 
@@ -153,11 +165,14 @@ Supply-Hunter/
 │   └── keywords/            # Company type keywords
 ├── modules/
 │   ├── LocationSelector/    # Search, dropdown & tags for locations
+│   ├── followUp/            # Follow-up request → AI → changes in the form
+│   ├── history/             # Past searches and favourites
+│   ├── platforms/           # Site choice
 │   ├── smartSearch/         # Sentence → AI → form values
 │   ├── storage/             # Remembers the last search and the Groq key
 │   ├── tabs/                # Décrire / Formulaire tabs
 │   └── theme/               # Dark / light mode
-├── evals/                   # Test sentences that score the smart search
+├── evals/                   # Test sentences that score the AI
 └── utils/
     ├── queryBuilder.js      # Builds the Google query
     └── domUtils.js          # Connects the UI to the logic

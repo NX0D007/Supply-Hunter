@@ -1,9 +1,9 @@
 // ===== ONGLETS =====
-// "Décrire" (recherche intelligente) et "Formulaire".
+// "Décrire" (recherche intelligente), "Formulaire" et "Historique".
 // Le dernier onglet utilisé est rouvert la fois suivante.
 
 const STORAGE_KEY = 'supplyhunter_tab';
-const NAMES = ['describe', 'form'];
+const NAMES = ['describe', 'form', 'history'];
 
 const getTab = (name) => document.getElementById(`tab-${name}`);
 const getPanel = (name) => document.getElementById(`panel-${name}`);
@@ -30,7 +30,8 @@ export function setupTabs() {
     getTab(name).addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
-      const next = NAMES[(index + 1) % NAMES.length];
+      const step = e.key === 'ArrowRight' ? 1 : -1;
+      const next = NAMES[(index + step + NAMES.length) % NAMES.length];
       showTab(next);
       getTab(next).focus();
     });

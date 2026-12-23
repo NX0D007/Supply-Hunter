@@ -26,6 +26,7 @@
     <div class="tabs" role="tablist" aria-label="Façon de chercher">
       <button id="tab-describe" type="button" role="tab" aria-controls="panel-describe" aria-selected="true">Décrire</button>
       <button id="tab-form" type="button" role="tab" aria-controls="panel-form" aria-selected="false" tabindex="-1">Formulaire</button>
+      <button id="tab-history" type="button" role="tab" aria-controls="panel-history" aria-selected="false" tabindex="-1">Historique</button>
     </div>
 
     <!-- ===== ONGLET 1 : RECHERCHE INTELLIGENTE (l'IA remplit le formulaire) ===== -->
@@ -135,26 +136,38 @@
       </div>
 
       <!-- ===== ÉTAPE 3 : SUR QUEL SITE ? ===== -->
-      <h2 class="step-title"><span class="step-num">3</span>Sur quel site ?</h2>
+      <h2 class="step-title"><span class="step-num">3</span>Sur quels sites ?</h2>
 
-      <label for="platform">Plateforme</label>
-      <select id="platform">
+      <p class="field-hint">Cochez-en plusieurs pour les chercher en même temps.</p>
+      <div id="platforms" class="chip-group" role="group" aria-label="Sites">
         <!-- Rempli selon le pays -->
-      </select>
+      </div>
       <input type="text" id="customPlatform" aria-label="Votre site" placeholder="Entrez votre site (ex : alibaba.com)" style="display: none;">
 
       <!-- Résultat : la recherche lisible + actions -->
-      <div id="searchUrlContainer" class="result-card" style="display: none;">
-        <label for="searchUrl">Votre recherche Google</label>
-        <textarea id="searchUrl" rows="3" spellcheck="false"></textarea>
-        <p class="field-hint">Vous pouvez la modifier avant de l'ouvrir.</p>
-        <div class="search-actions">
-          <button id="copySearchBtn" class="btn" type="button">Copier le lien</button>
-          <button id="openSearchBtn" class="btn" type="button">Ouvrir sur Google</button>
+      <div id="searchUrlContainer" style="display: none;">
+        <div class="result-card">
+          <label for="searchUrl">Votre recherche Google</label>
+          <textarea id="searchUrl" rows="3" spellcheck="false"></textarea>
+          <p class="field-hint">Vous pouvez la modifier avant de l'ouvrir.</p>
+          <div class="search-actions">
+            <button id="copySearchBtn" class="btn" type="button">Copier le lien</button>
+            <button id="openSearchBtn" class="btn" type="button">Ouvrir sur Google</button>
+          </div>
+        </div>
+
+        <!-- Demande de suivi : l'IA change seulement ce qui est demandé -->
+        <div class="follow-up">
+          <label for="followUpInput">Changer quelque chose ?</label>
+          <div class="follow-up-row">
+            <input type="text" id="followUpInput" maxlength="300" placeholder="Ex : plutôt en Bretagne" autocomplete="off">
+            <button id="followUpBtn" class="icon-btn" type="button" title="Modifier la recherche" aria-label="Modifier la recherche"></button>
+          </div>
+          <p id="followUpStatus" class="notice" role="status"></p>
         </div>
       </div>
 
-      <button id="resetBtn" type="button">Réinitialiser le formulaire</button>
+      <button id="resetBtn" class="link-btn" type="button">Réinitialiser le formulaire</button>
 
       <!-- Toujours visible en bas du panneau -->
       <div class="action-bar">
@@ -162,6 +175,16 @@
         <p id="formError" class="form-error" role="alert" style="display: none;"></p>
         <button id="generateBtn" class="btn btn-primary" type="button">Générer la recherche</button>
       </div>
+    </section>
+
+    <!-- ===== ONGLET 3 : HISTORIQUE ===== -->
+    <section id="panel-history" class="panel" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <p id="historyEmpty" class="history-empty">Vos recherches apparaîtront ici. Ajoutez une étoile à celles que vous voulez garder.</p>
+      <h2 id="favoriteTitle" class="history-title" hidden>Favoris</h2>
+      <ul id="favoriteList" class="history-list"></ul>
+      <h2 id="recentTitle" class="history-title" hidden>Récentes</h2>
+      <ul id="recentList" class="history-list"></ul>
+      <button id="clearHistoryBtn" class="link-btn" type="button" hidden>Effacer les recherches récentes</button>
     </section>
 
     <!-- SIGNATURE N.A.L -->
