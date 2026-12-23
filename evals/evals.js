@@ -6,8 +6,8 @@ import { FIELDS, scoreCase } from './score.js';
 import { extractCriteria, MODEL } from '../modules/smartSearch/aiClient.js';
 import { loadApiKey } from '../modules/storage/apiKey.js';
 
-// Le plan gratuit accepte 10 demandes par minute
-const DELAY_MS = 7000;
+// Le plan gratuit limite le nombre de demandes et de mots par minute
+const DELAY_MS = 9000;
 const MAX_ERRORS_IN_A_ROW = 2;
 
 const runBtn = document.getElementById('runBtn');
@@ -35,10 +35,10 @@ function addRow(table, cells, tag = 'td') {
 const show = (value) => Array.isArray(value) ? value.join(', ') || 'tout le pays' : value;
 
 // Texte des champs faux : "Lieux : Lyon au lieu de Rhône (69)"
-function describeErrors({ fields, isCorrect, expected, result }) {
+function describeErrors({ fields, isCorrect, expected, result, refusal }) {
   if (isCorrect) return 'OK';
   if (!expected) return `Aurait dû être refusée. Produit trouvé : ${result.product}`;
-  if (!result) return 'Refusée à tort';
+  if (refusal) return `Refusée à tort : ${refusal}`;
   return Object.keys(fields)
     .filter(name => !fields[name])
     .map(name => {
@@ -52,6 +52,7 @@ function showReport(scored, medianSeconds) {
   const filled = scored.filter(({ score }) => score.expected);
   const rows = [
     ['Demandes entièrement correctes', count(scored.map(({ score }) => score.isCorrect))],
+    ['dont phrases de contrôle', count(scored.filter(({ testCase }) => testCase.isControl).map(({ score }) => score.isCorrect))],
     ...Object.entries(FIELDS).map(([name, label]) => [label, count(filled.map(({ score }) => score.fields[name]))]),
     ['Demandes à refuser', count(scored.filter(({ score }) => !score.expected).map(({ score }) => score.isCorrect))]
   ];
@@ -64,7 +65,7 @@ function showReport(scored, medianSeconds) {
   addRow(detailsTable, [{ text: 'Phrase' }, { text: 'Produits trouvés' }, { text: 'Résultat' }], 'th');
   scored.forEach(({ testCase, score }) => addRow(detailsTable, [
     { text: testCase.text },
-    { text: score.result ? score.result.product : '-' },
+    { text: score.result.product || '-' },
     { text: describeErrors(score), isWrong: !score.isCorrect }
   ]));
 

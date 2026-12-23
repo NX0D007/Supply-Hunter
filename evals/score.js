@@ -20,14 +20,15 @@ const ANY_TYPE = 'tous';
 const singular = (text) => normalize(text).split(' ').map(word => word.replace(/(?<=..)[sx]$/, '')).join(' ');
 const sameList = (a, b) => a.map(normalize).sort().join('|') === b.map(normalize).sort().join('|');
 
-// Formulaire que l'extension remplirait, en partant d'un formulaire vide. null = demande refusée.
+// Formulaire que l'extension remplirait, en partant d'un formulaire vide,
+// ou { refusal: message } si la demande est refusée
 function getResult(criteria, text) {
   const emptyForm = { country: DEFAULT_COUNTRY, platform: DEFAULT_SITE, customPlatform: '' };
   let search;
   try {
     search = resolveSearch(criteria, text, emptyForm);
   } catch (e) {
-    return null;
+    return { refusal: e.message };
   }
 
   const { form, anyCompanyType } = search;
@@ -40,11 +41,11 @@ function getResult(criteria, text) {
   };
 }
 
-// Renvoie { fields: { product: true, ... }, isCorrect, expected, result }
+// Renvoie { fields: { product: true, ... }, isCorrect, expected, result, refusal }
 export function scoreCase(testCase, criteria) {
-  const result = getResult(criteria, testCase.text);
+  const { refusal, ...result } = getResult(criteria, testCase.text);
 
-  if (testCase.refused) return { fields: {}, isCorrect: !result, expected: null, result };
+  if (testCase.refused) return { fields: {}, isCorrect: Boolean(refusal), expected: null, result, refusal };
 
   const expected = {
     product: testCase.product,
@@ -54,9 +55,9 @@ export function scoreCase(testCase, criteria) {
     site: testCase.site || DEFAULT_SITE
   };
   // Demande refusée à tort : tous les champs sont faux
-  if (!result) {
+  if (refusal) {
     const fields = Object.fromEntries(Object.keys(FIELDS).map(name => [name, false]));
-    return { fields, isCorrect: false, expected, result };
+    return { fields, isCorrect: false, expected, result, refusal };
   }
 
   const mainProduct = result.product.split(',')[0];

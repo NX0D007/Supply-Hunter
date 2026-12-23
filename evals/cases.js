@@ -4,6 +4,8 @@
 //   companyType : non précisé (tous les types)    country : France
 //   places : tout le pays                         site : societe.com
 // product : noms acceptés pour le produit principal (singulier / pluriel ignoré)
+// isControl : phrase jamais utilisée pour régler l'IA. Si elles sont moins bien
+//   notées que les autres, l'IA est trop adaptée aux phrases connues.
 // refused : la demande doit être refusée (pays non couvert ou aucun produit)
 
 export default [
@@ -49,5 +51,17 @@ export default [
   // À refuser
   { text: 'fabricant de carrelage en Espagne', refused: true },
   { text: 'grossiste en épices au Maroc', refused: true },
-  { text: 'bonjour, tu peux m\'aider ?', refused: true }
+  { text: 'bonjour, tu peux m\'aider ?', refused: true },
+
+  // Phrases de contrôle
+  { text: 'grossiste en huile d\'olive dans les Bouches-du-Rhône', product: ['huile d\'olive'], companyType: 'Grossiste', places: ['Bouches-du-Rhône (13)'], isControl: true },
+  { text: 'fabricant de cuisines sur mesure à Strasbourg', product: ['cuisine sur mesure'], companyType: 'Fabricant', places: ['Strasbourg'], isControl: true },
+  { text: 'je voudrais des cartouches d\'encre pour imprimante', product: ['cartouche d\'encre pour imprimante', 'cartouche d\'encre', 'cartouche d\'encre imprimante'], isControl: true },
+  { text: 'distributeur de produits d\'entretien en Île-de-France sur europages', product: ['produit d\'entretien'], companyType: 'Distributeur', places: ['Île-de-France'], site: 'europages.fr', isControl: true },
+  { text: 'importateur de riz basmati en France', product: ['riz basmati'], companyType: 'Importateur', isControl: true },
+  { text: 'grossiste en matériel médical à Liège', product: ['matériel médical'], companyType: 'Grossiste', country: 'Belgique', places: ['Liège'], site: 'kbopub.economie.fgov.be', isControl: true },
+  { text: 'producteur de fromage de chèvre dans la Drôme', product: ['fromage de chèvre'], companyType: 'Producteur', places: ['Drôme (26)'], isControl: true },
+  { text: 'qui vend en gros des tee shirts en coton bio dans le 33', product: ['tee shirt en coton bio', 't-shirt en coton bio', 'tee shirt coton bio'], companyType: 'Grossiste', places: ['Gironde (33)'], isControl: true },
+  { text: 'fabricant de portes blindées belge, cherche sur infobel', product: ['porte blindée'], companyType: 'Fabricant', country: 'Belgique', site: 'infobel.be', isControl: true },
+  { text: 'fournisseur de tapis en Turquie', refused: true, isControl: true }
 ];

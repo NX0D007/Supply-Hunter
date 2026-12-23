@@ -7,7 +7,7 @@ import companyKeywords from '../../data/keywords/companyKeywords.js';
 import { getCountryList } from '../../data/countries/index.js';
 
 export const NOT_SPECIFIED = 'non précisé';
-export const OTHER_COUNTRY = 'autre';
+export const OTHER_COUNTRY = 'pays étranger';
 
 const API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 export const MODEL = 'openai/gpt-oss-20b';
@@ -37,11 +37,42 @@ const RESPONSE_SCHEMA = {
 };
 
 const SYSTEM_PROMPT = `Tu extrais les critères d'une recherche de fournisseurs écrite en français.
-- products : le produit cherché en premier, puis 1 à 3 synonymes courants en français, au singulier. Liste vide si aucun produit n'est cité.
+- products : une liste de noms de produits au singulier.
+  1. D'abord le nom complet du produit cherché, avec sa matière, son usage ou son public ("sac poubelle", pas "sac"). Ne le coupe jamais en plusieurs éléments.
+  2. Puis 0 à 2 synonymes qui désignent exactement le même produit. Pas de produit voisin, de contenant ou de matière seule. Dans le doute, aucun synonyme.
+  Liste vide seulement si aucun produit n'est cité.
 - companyType : le type de fournisseur demandé. "${NOT_SPECIFIED}" si la phrase ne le dit pas.
-- country : le pays cité, ou celui des lieux cités. "${OTHER_COUNTRY}" pour un pays hors ${getCountryList().join(' et ')}. "${NOT_SPECIFIED}" sans aucun lieu.
+- country : "${getCountryList().join('" ou "')}" si ce pays, ou un de ses lieux, est cité (une région, un numéro de département, un surnom de région...). "${OTHER_COUNTRY}" seulement si un pays étranger est cité. "${NOT_SPECIFIED}" sans aucun lieu.
 - places : les régions, départements, provinces ou villes cités, sans le pays. N'ajoute aucun lieu. Liste vide sinon.
-- site : le site web où chercher, seulement s'il est cité. Texte vide sinon.`;
+- site : le site ou l'annuaire où chercher, s'il est cité, même sans ".com". Texte vide sinon.`;
+
+// Exemples montrés à l'IA. Ne pas reprendre ici les phrases de evals/cases.js : le test serait faussé.
+const EXAMPLES = [
+  ['je veux un grossiste en sacs poubelle dans le Finistère, sur europages', {
+    products: ['sac poubelle', 'sac à déchets'],
+    companyType: 'Grossiste',
+    country: 'France',
+    places: ['Finistère'],
+    site: 'europages'
+  }],
+  ['fabricant de vis en inox en Flandre', {
+    products: ['vis en inox', 'vis inoxydable'],
+    companyType: 'Fabricant',
+    country: 'Belgique',
+    places: ['Flandre'],
+    site: ''
+  }],
+  ['besoin de lait pour ma boulangerie', {
+    products: ['lait'],
+    companyType: NOT_SPECIFIED,
+    country: NOT_SPECIFIED,
+    places: [],
+    site: ''
+  }]
+].flatMap(([text, answer]) => [
+  { role: 'user', content: text },
+  { role: 'assistant', content: JSON.stringify(answer) }
+]);
 
 function errorForStatus(status) {
   if (status === 401) {
@@ -66,6 +97,7 @@ export async function extractCriteria(description, apiKey) {
         model: MODEL,
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
+          ...EXAMPLES,
           { role: 'user', content: description }
         ],
         temperature: 0,

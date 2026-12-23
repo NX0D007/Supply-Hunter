@@ -27,6 +27,9 @@ export const normalize = (text) => text
   .replace(/[^a-z0-9]+/g, ' ')
   .trim();
 
+// Mots entiers seulement : "KBO" n'est pas dans "stock bois"
+const hasWords = (text, words) => ` ${normalize(text)} `.includes(` ${normalize(words)} `);
+
 const compact = (text) => normalize(text).replace(/ /g, '');
 
 // "la région de Bretagne" -> "bretagne"
@@ -55,13 +58,19 @@ function findListedPlace(place, countryData) {
   return null;
 }
 
-// Pays donné par l'IA, corrigé si les lieux cités n'existent que dans l'autre pays
-function resolveCountry(country, places, currentCountry) {
-  const guess = country === NOT_SPECIFIED ? currentCountry : country;
+// Pays donné par l'IA, corrigé par les lieux et les pays écrits dans la phrase.
+// Renvoie null si le pays demandé n'est pas couvert.
+function resolveCountry(country, places, description, currentCountry) {
+  const countries = getCountryList();
   const hasListedPlace = (name) => places.some(place => findListedPlace(place, getCountryData(name)));
+  const isWritten = (name) => hasWords(description, name);
 
-  if (hasListedPlace(guess)) return guess;
-  return getCountryList().find(hasListedPlace) || guess;
+  if (countries.includes(country) && hasListedPlace(country)) return country;
+  const corrected = countries.find(hasListedPlace);
+  if (corrected) return corrected;
+
+  if (country === OTHER_COUNTRY) return countries.find(isWritten) || null;
+  return country === NOT_SPECIFIED ? currentCountry : country;
 }
 
 // Le formulaire accepte un seul type de lieu (et une seule ville) :
@@ -90,16 +99,22 @@ function resolvePlaces(places, countryData, description) {
 
 // Site connu -> option du menu, autre nom de domaine -> champ personnalisé
 function resolveSite(site, countryData, description) {
+  const labelName = (label) => label.replace(/\(.*$/, '');
+  // Un site connu écrit dans la phrase est toujours pris, même si l'IA l'a oublié
+  const written = countryData.platforms.find(({ value, label }) => value !== 'custom' && (
+    hasWords(description, labelName(label)) || hasWords(description, value)
+  ));
+  if (written) return { platform: written.value };
+
   const domain = site.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
   if (!domain) return {};
 
   const siteName = (value) => compact(value.replace(/\.[a-z]+$/i, ''));
-  const labelName = (label) => compact(label.replace(/\(.*$/, ''));
   const known = countryData.platforms.find(({ value, label }) => value !== 'custom'
-    && [siteName(value), labelName(label)].includes(siteName(domain)));
+    && [siteName(value), compact(labelName(label))].includes(siteName(domain)));
 
   // Comme pour les villes : un site absent de la phrase a été inventé par l'IA
-  const names = [siteName(domain), ...(known ? [labelName(known.label)] : [])];
+  const names = [siteName(domain), ...(known ? [compact(labelName(known.label))] : [])];
   const isInvented = !names.some(name => compact(description).includes(name));
   if (isInvented) return {};
   if (known) return { platform: known.value };
@@ -128,15 +143,15 @@ export function resolveSearch(criteria, description, current) {
   if (products.length === 0) {
     throw new Error('Je n\'ai pas trouvé de produit. Précisez ce que vous cherchez (ex : emballage carton).');
   }
-  if (criteria.country === OTHER_COUNTRY) {
-    throw new Error(`SupplyHunter cherche seulement dans ces pays : ${getCountryList().join(', ')}.`);
-  }
 
   const countryNames = getCountryList().map(normalize);
   const places = criteria.places
     .map(place => place.trim())
     .filter(place => normalize(place) && !countryNames.includes(normalizePlace(place)));
-  const country = resolveCountry(criteria.country, places, current.country);
+  const country = resolveCountry(criteria.country, places, description, current.country);
+  if (!country) {
+    throw new Error(`SupplyHunter cherche seulement dans ces pays : ${getCountryList().join(', ')}.`);
+  }
   const countryData = getCountryData(country);
 
   const { ignored: ignoredPlaces, ...location } = resolvePlaces(places, countryData, description);

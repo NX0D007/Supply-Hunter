@@ -93,12 +93,12 @@ The key is stored on your computer only. The sentence you write is sent to Groq 
 
 #### Measuring its accuracy
 
-`evals/cases.js` holds 30 French sentences with the form each one should produce: simple requests, Belgian places, typos, and requests to refuse. To score the AI on them:
+`evals/cases.js` holds 40 French sentences with the form each one should produce: simple requests, Belgian places, typos, and requests to refuse. To score the AI on them:
 1. Save your Groq key in the panel
 2. Copy the extension's ID from `chrome://extensions`
-3. Open `chrome-extension://<ID>/evals/index.html` and click **Lancer le test** (about 4 minutes)
+3. Open `chrome-extension://<ID>/evals/index.html` and click **Lancer le test** (about 6 minutes)
 
-Run it again after changing the prompt or the model to see if the results improve.
+Ten of them are control sentences, never used to tune the AI. Run the test again after changing the prompt or the model to see if the results improve.
 
 ---
 
