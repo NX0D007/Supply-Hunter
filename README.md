@@ -194,4 +194,4 @@ SupplyHunter-AI/
 - **AI features, accuracy tests, new design and search tools:** Nour, [@marnissi-nour](https://github.com/marnissi-nour)
 - **Original Supply-Hunter extension:** [N. Lakhnech](https://www.linkedin.com/in/n-lakhnech), [NX0D007/Supply-Hunter](https://github.com/NX0D007/Supply-Hunter)
 
-Suggestions are welcome: open an issue or fork the project.
+Suggestions are welcome: fork the project and open a pull request.
