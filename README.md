@@ -16,7 +16,7 @@ in France 🇫🇷 and Belgium 🇧🇪, from one sentence in French.
 ![JavaScript](https://img.shields.io/badge/Vanilla-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Groq](https://img.shields.io/badge/AI-gpt--oss--20b%20on%20Groq-F97316?style=for-the-badge)
 
-[Why it matters](#-why-it-matters) • [What I built](#-what-i-built) • [How the AI works](#-how-the-ai-works) • [Accuracy](#-accuracy) • [Install](#-installation) • [Credits](#-credits)
+[Why it matters](#-why-it-matters) • [What I built](#-what-i-built) • [How the AI works](#-how-the-ai-works) • [Accuracy](#-accuracy) • [Install](#-installation) • [License](#-license) • [Credits](#-credits)
 
 <br>
 
@@ -186,6 +186,14 @@ SupplyHunter-AI/
 
 - **France:** 34,969 communes from [@etalab/decoupage-administratif](https://github.com/datagouv/decoupage-administratif) 6.1.0, INSEE data under the [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence)
 - **Belgium:** 565 municipalities from [belgica](https://github.com/pieterjanscheir/belgica) 0.13.0, © Statbel, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only the French and Dutch names were kept.
+
+---
+
+## 📄 License
+
+The code I added is under the [MIT License](LICENSE): you can use, change and share it if you keep the copyright notice.
+
+The original Supply-Hunter code belongs to N. Lakhnech and has no license, so ask its author before reusing it. The font and the city data keep their own licenses.
 
 ---
 
