@@ -30,11 +30,34 @@ as a trap: the catalog only holds the material.
 Always answering "no match" would score 20/60 on the held-out split, so read the
 catalog and trap columns, not only the total.
 
+## Embeddings alone do not beat the rules
+
+Measured on 25 December 2026 with `paraphrase-multilingual-MiniLM-L12-v2`:
+
+| Held-out split | Overall | Catalog | Traps | Unlisted |
+|---|---|---|---|---|
+| Rules | **25/60** | 11/40 | 4/10 | 10/10 |
+| Embeddings, or both combined | 20/60 | 0/40 | 10/10 | 10/10 |
+
+The threshold chosen on the development split is 0.99, so embeddings answer
+"no match" to everything. No lower threshold gives more correct answers, for two
+reasons shown by `evaluation.v7.diagnose` on the development split:
+
+- **Traps look like products.** An olive oil press scores 0.97 for olive oil,
+  while the right product for "raw lint for spinning mill" scores 0.50.
+- **The ranking is often wrong.** The right product is first for 9 of 20 queries,
+  in the first 3 for 15 and in the first 5 for 16.
+
+`evaluation.v7.with_groq` tests the next idea: a language model chooses between
+the candidates or answers "none".
+
 ## Limits
 
 The queries and labels were generated with an AI tool and have not been reviewed
 by a person (`authorship_method: "ai_generated"`, `human_reviewed: false`). The
-set is small and does not come from real search logs.
+set is small and does not come from real search logs. The same AI tool also
+helped write the methods being compared, so a set written by real buyers would
+be a stronger test.
 
 ## Run it
 
