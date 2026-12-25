@@ -99,16 +99,22 @@ Your Groq key is stored on your computer and only used to call Groq. Without a k
 
 ## 🎯 Accuracy
 
-I wrote French sentences with the form each one should produce, then ran them through the real AI. The first version got 20 out of 30 right. I studied each mistake, then improved the instructions and the checks in the code.
+Each test sentence has a hand-checkable expected form. The sentences run through the real AI, and a request counts only if the product, supplier type, country, places and sites are **all** right.
 
-| Version | Requests fully correct | Median answer time |
-|---|---|---|
-| First prompt | 20/30 (67%) | 0.3 s |
-| Current | **40/40 (100%)**, including 10/10 control sentences | 0.4 s |
+| Test | All requests | Control requests only | Median answer time |
+|---|---|---|---|
+| Smart search, first prompt | 20/30 (67%) | none yet | 0.3 s |
+| Smart search, current | **40/40 (100%)** | 10/10 | 0.3 s |
+| Follow-up requests, first run | **26/28 (93%)** | 8/8 | 0.4 s |
 
-Measured on 23 December 2026 with `openai/gpt-oss-20b` on Groq. A request counts only if the product, supplier type, country, places and site are all right. The control sentences were never used to improve the AI, which makes them the fairest measure. It's a small test set, so expect some mistakes on real requests.
+Current scores measured on 25 December 2026 with `openai/gpt-oss-20b` on Groq.
 
-The follow-up requests have their own test of 28 requests, not measured yet.
+**How to read them:** 30 of the 40 smart search sentences were used to fix the first version, so the 10 control sentences are the fairest measure. These are small test sets, so expect some mistakes on real requests.
+
+**Known mistakes in follow-up requests:**
+
+- `ajoute les palettes en bois` adds "palette" and loses "en bois".
+- `plutôt à Lille`, when the form is set to Belgium, keeps Belgium instead of switching to France.
 
 <details>
 <summary><b>Run the tests yourself</b></summary>
