@@ -1,40 +1,35 @@
-/* ===== LIGHT THEME ===== */
-:root {
-  --background: #F8FAFC;
-  --surface: #FFFFFF;
-  --text-primary: #1F2937;
-}
-
-/* ===== DARK THEME ===== */
+/* ===== THÈME SOMBRE ===== */
+/* Les couleurs claires sont dans style.css : ici, seulement ce qui change. */
 [data-theme="dark"] {
-  --background: #111827;
-  --surface: #1F2937;
-  --text-primary: #F9FAFB;
+  color-scheme: dark;
+
+  --primary-text: #8FB4FF;
+  --primary-soft: #1D2C4D;
+
+  --background: #0D121D;
+  --surface: #161D2B;
+  --field: #1E2737;
+  --raised: #222C3E;
+  --text-primary: #EEF2F9;
+  --text-secondary: #A0ABBF;
+  --border: #303B50;
+
+  --ink: #0A0E17;
+  --ink-border: #303B50;
+
+  --danger: #FF8F85;
+  --danger-soft: #3A1D22;
+  --success-text: #6FD6A8;
+  --success-soft: #14342B;
+
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
-/* Base elements that react to theme */
-html, body {
-  font-family: sans-serif;
-  background: var(--background);
-  color: var(--text-primary);
-}
-
-/* Toggle button */
+/* Bouton lune (clair) / soleil (sombre) */
 #themeToggle {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 6px 12px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  background: var(--surface);
-  color: var(--text-primary);
-  transition: background 0.2s ease, color 0.2s ease;
+  --icon: var(--icon-moon);
 }
 
-#themeToggle:hover {
-  background: var(--primary, #2563eb); /* fallback */
-  color: #fff;
+[data-theme="dark"] #themeToggle {
+  --icon: var(--icon-sun);
 }

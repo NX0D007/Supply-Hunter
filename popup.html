@@ -3,147 +3,222 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SupplyHunter</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="modules/theme/darkmode.css">
 </head>
 
-<body>
-  <button id="themeToggle" title="Mode sombre / clair">🌙</button>
-
-  <!-- EN-TÊTE : logo + nom -->
+<body class="app">
+  <!-- EN-TÊTE : logo + nom + réglages -->
   <header class="brand">
     <img src="icons/logo.svg" alt="" class="brand-logo">
-    <h2>SupplyHunter</h2>
+    <h1>SupplyHunter</h1>
+    <button id="changeKeyBtn" class="icon-btn icon-key" type="button"
+      title="Clé Groq" aria-label="Clé Groq" aria-controls="keyPanel" aria-expanded="false"></button>
+    <button id="themeToggle" class="icon-btn" type="button"
+      title="Mode sombre / clair" aria-label="Mode sombre / clair"></button>
   </header>
-  <p class="slogan">Find suppliers faster, smarter.</p>
 
-  <div id="supplyhunter-popup">
+  <main id="supplyhunter-popup">
 
-    <!-- ===== ÉTAPE 1 : QUOI ? ===== -->
-    <div class="step-title"><span class="step-num">1</span>Que cherchez-vous ?</div>
+    <!-- ONGLETS : décrire son besoin, ou remplir le formulaire soi-même -->
+    <div class="tabs" role="tablist" aria-label="Façon de chercher">
+      <button id="tab-describe" type="button" role="tab" aria-controls="panel-describe" aria-selected="true">Décrire</button>
+      <button id="tab-form" type="button" role="tab" aria-controls="panel-form" aria-selected="false" tabindex="-1">Formulaire</button>
+      <button id="tab-history" type="button" role="tab" aria-controls="panel-history" aria-selected="false" tabindex="-1">Historique</button>
+    </div>
 
-    <label for="product">Produit</label>
-    <input type="text" id="product" placeholder="Ex : emballage, carton">
-    <p class="field-hint">Plusieurs mots ? Séparez-les par des virgules.</p>
+    <!-- ===== ONGLET 1 : RECHERCHE INTELLIGENTE (l'IA remplit le formulaire) ===== -->
+    <section id="panel-describe" class="panel" role="tabpanel" aria-labelledby="tab-describe">
+      <label for="smartInput" class="headline">Quel fournisseur <span class="nowrap">cherchez-vous ?</span></label>
+      <p class="lead">Écrivez une phrase. L'IA remplit le formulaire, vous vérifiez.</p>
 
-    <!-- ===== SUPPLYHUNTER AI : termes du catalogue ===== -->
-    <section id="aiPanel" class="ai-panel" aria-labelledby="aiTitle">
-      <div class="ai-header">
-        <span id="aiTitle" class="ai-title">SupplyHunter AI</span>
-        <span id="aiStatus" class="ai-status" role="status" data-state="checking">Vérification…</span>
-      </div>
-      <div class="ai-controls">
-        <select id="aiLanguage" aria-label="Langue du produit saisi">
-          <option value="" selected>Langue : auto</option>
-          <option value="fr">Français</option>
-          <option value="en">English</option>
-        </select>
-        <button id="aiEnrichBtn" type="button">✨ Enrichir avec l’IA</button>
-      </div>
-      <div id="aiResult" class="ai-result" aria-live="polite" hidden></div>
-      <details class="ai-settings">
-        <summary>Connexion au serveur</summary>
-        <label for="aiApiBase">Adresse du serveur</label>
-        <div class="ai-controls">
-          <input type="text" id="aiApiBase" placeholder="http://127.0.0.1:8000" spellcheck="false">
-          <button id="aiSaveApiBtn" type="button">Enregistrer</button>
+      <textarea id="smartInput" rows="4" maxlength="500"
+        placeholder="Ex : je cherche un grossiste en emballages carton près de Lyon"></textarea>
+      <button id="smartBtn" class="btn btn-primary" type="button">Remplir le formulaire</button>
+      <p id="smartStatus" class="notice" role="status"></p>
+
+      <!-- Clé Groq : affichée tant qu'aucune clé n'est enregistrée -->
+      <div id="keyPanel" class="key-card" style="display: none;">
+        <label for="keyInput">Clé Groq (gratuite)</label>
+        <div class="key-row">
+          <input type="password" id="keyInput" placeholder="gsk_..." autocomplete="off">
+          <button id="saveKeyBtn" class="btn btn-quiet" type="button">Enregistrer</button>
         </div>
-      </details>
+        <p class="field-hint">Créez-la sur <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com</a>. Elle reste sur cet ordinateur.</p>
+      </div>
+
+      <div class="examples">
+        <h2>Exemples</h2>
+        <button type="button" class="example">Grossiste en emballages carton dans le Rhône</button>
+        <button type="button" class="example">Fabricant de meubles en bois en Bretagne</button>
+        <button type="button" class="example">Importateur de café à Bruxelles</button>
+      </div>
     </section>
 
-    <label for="companyType">Type de fournisseur</label>
-    <select id="companyType">
-      <option value="Fabricant">Fabricant</option>
-      <option value="Producteur">Producteur</option>
-      <option value="Grossiste">Grossiste</option>
-      <option value="Distributeur">Distributeur</option>
-      <option value="Importateur">Importateur</option>
-      <option value="Détaillant">Détaillant</option>
-      <option value="Négociant">Négociant</option>
-    </select>
+    <!-- ===== ONGLET 2 : FORMULAIRE ===== -->
+    <section id="panel-form" class="panel" role="tabpanel" aria-labelledby="tab-form" hidden>
+      <!-- Message de l'IA après le remplissage -->
+      <p id="formNotice" class="notice" role="status"></p>
 
-    <label for="precision">Précision</label>
-    <select id="precision">
-      <option value="souple" selected>Souple : ce type seulement</option>
-      <option value="large">Large : tous les types de fournisseurs</option>
-    </select>
+      <!-- ===== ÉTAPE 1 : QUOI ? ===== -->
+      <h2 class="step-title"><span class="step-num">1</span>Que cherchez-vous ?</h2>
 
-    <!-- ===== ÉTAPE 2 : OÙ ? ===== -->
-    <div class="step-title"><span class="step-num">2</span>Où ?</div>
+      <label for="product">Produit</label>
+      <input type="text" id="product" placeholder="Ex : emballage, carton">
+      <p class="field-hint">Plusieurs mots ? Séparez-les par des virgules.</p>
 
-    <label for="country">Pays</label>
-    <select id="country">
-      <option value="France" selected>France</option>
-      <option value="Belgique">Belgique</option>
-    </select>
+      <!-- ===== SUPPLYHUNTER AI : termes du catalogue ===== -->
+      <section id="aiPanel" class="ai-panel" aria-labelledby="aiTitle">
+        <div class="ai-header">
+          <span id="aiTitle" class="ai-title">SupplyHunter AI</span>
+          <span id="aiStatus" class="ai-status" role="status" data-state="checking">Vérification…</span>
+        </div>
+        <div class="ai-controls">
+          <select id="aiLanguage" aria-label="Langue du produit saisi">
+            <option value="" selected>Langue : auto</option>
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+          <button id="aiEnrichBtn" class="btn btn-quiet" type="button">✨ Enrichir avec l’IA</button>
+        </div>
+        <div id="aiResult" class="ai-result" aria-live="polite" hidden></div>
+        <details class="ai-settings">
+          <summary>Connexion au serveur</summary>
+          <label for="aiApiBase">Adresse du serveur</label>
+          <div class="ai-controls">
+            <input type="text" id="aiApiBase" placeholder="http://127.0.0.1:8000" spellcheck="false">
+            <button id="aiSaveApiBtn" class="btn btn-quiet" type="button">Enregistrer</button>
+          </div>
+        </details>
+      </section>
 
-    <label for="locationType">Chercher par</label>
-    <select id="locationType">
-      <option value="" selected>Tout le pays</option>
-      <option value="region">Région</option>
-      <option value="department">Département</option>
-      <option value="commune">Ville / commune</option>
-    </select>
+      <label for="companyType">Type de fournisseur</label>
+      <select id="companyType">
+        <option value="Fabricant">Fabricant</option>
+        <option value="Producteur">Producteur</option>
+        <option value="Grossiste">Grossiste</option>
+        <option value="Distributeur">Distributeur</option>
+        <option value="Importateur">Importateur</option>
+        <option value="Détaillant">Détaillant</option>
+        <option value="Négociant">Négociant</option>
+      </select>
 
-    <!-- Régions (caché par défaut) -->
-    <div id="regionContainer" style="display: none;">
-      <label>Régions</label>
-      <div class="region-selector">
-        <input type="text" class="search-input" placeholder="Tapez pour chercher une région..." id="regionSearch">
-        <div id="regionCheckboxes" class="checkbox-container"></div>
+      <label for="precision">Précision</label>
+      <select id="precision">
+        <option value="souple" selected>Souple</option>
+        <option value="large">Large</option>
+      </select>
+
+      <!-- ===== ÉTAPE 2 : OÙ ? ===== -->
+      <h2 class="step-title"><span class="step-num">2</span>Où ?</h2>
+
+      <div class="field-pair">
+        <div>
+          <label for="country">Pays</label>
+          <select id="country">
+            <option value="France" selected>France</option>
+            <option value="Belgique">Belgique</option>
+          </select>
+        </div>
+        <div>
+          <label for="locationType">Chercher par</label>
+          <select id="locationType">
+            <option value="" selected>Tout le pays</option>
+            <option value="region">Région</option>
+            <option value="department">Département</option>
+            <option value="commune">Ville / commune</option>
+          </select>
+        </div>
       </div>
-    </div>
 
-    <!-- Départements / provinces (caché par défaut) -->
-    <div id="departmentContainer" style="display: none;">
-      <label>Départements</label>
-      <div class="region-selector">
-        <input type="text" class="search-input" placeholder="Tapez pour chercher un département..." id="departmentSearch">
-        <div id="departmentCheckboxes" class="checkbox-container"></div>
+      <!-- Régions (caché par défaut) -->
+      <div id="regionContainer" style="display: none;">
+        <label for="regionSearch">Régions</label>
+        <div class="region-selector">
+          <input type="text" class="search-input" placeholder="Rechercher une région..." id="regionSearch" autocomplete="off">
+          <div id="regionCheckboxes" class="checkbox-container"></div>
+        </div>
       </div>
-    </div>
 
-    <!-- Ville / commune (caché par défaut) -->
-    <div id="communeContainer" style="display: none;">
-      <label for="communeInput">Ville / commune</label>
-      <input type="text" id="communeInput" placeholder="Ex : Lyon">
-    </div>
-
-    <!-- ===== ÉTAPE 3 : SUR QUEL SITE ? ===== -->
-    <div class="step-title"><span class="step-num">3</span>Sur quel site ?</div>
-
-    <label for="platform">Plateforme</label>
-    <select id="platform">
-      <!-- Rempli selon le pays -->
-    </select>
-    <input type="text" id="customPlatform" placeholder="Entrez votre site (ex : alibaba.com)" style="display: none;">
-
-    <!-- Message d'erreur (remplace les alert) -->
-    <p id="formError" class="form-error" style="display: none;"></p>
-
-    <!-- Bouton générer -->
-    <button id="generateBtn">🔍 Générer la recherche</button>
-    <button id="resetBtn" type="button">Réinitialiser le formulaire</button>
-
-    <!-- Résultat : la recherche lisible + actions -->
-    <div id="searchUrlContainer" style="display: none; margin-top: 15px;">
-      <label for="searchUrl">Votre recherche Google</label>
-      <textarea id="searchUrl" rows="3"></textarea>
-      <p class="field-hint">Vous pouvez la modifier avant de l'ouvrir.</p>
-      <div class="search-actions">
-        <button id="copySearchBtn" type="button">Copier le lien</button>
-        <button id="openSearchBtn">Ouvrir sur Google</button>
+      <!-- Départements / provinces (caché par défaut) -->
+      <div id="departmentContainer" style="display: none;">
+        <label for="departmentSearch" id="departmentLabel">Départements</label>
+        <div class="region-selector">
+          <input type="text" class="search-input" placeholder="Rechercher un département..." id="departmentSearch" autocomplete="off">
+          <div id="departmentCheckboxes" class="checkbox-container"></div>
+        </div>
       </div>
-    </div>
+
+      <!-- Ville / commune (caché par défaut) -->
+      <div id="communeContainer" style="display: none;">
+        <label for="communeInput">Villes / communes</label>
+        <div class="region-selector">
+          <input type="text" class="search-input" placeholder="Rechercher une ville..." id="communeInput" autocomplete="off">
+          <div id="communeList" class="checkbox-container"></div>
+        </div>
+      </div>
+
+      <!-- ===== ÉTAPE 3 : SUR QUEL SITE ? ===== -->
+      <h2 class="step-title"><span class="step-num">3</span>Sur quels sites ?</h2>
+
+      <p class="field-hint">Cochez-en plusieurs pour les chercher en même temps.</p>
+      <div id="platforms" class="chip-group" role="group" aria-label="Sites">
+        <!-- Rempli selon le pays -->
+      </div>
+      <input type="text" id="customPlatform" aria-label="Votre site" placeholder="Entrez votre site (ex : alibaba.com)" style="display: none;">
+
+      <!-- Résultat : la recherche lisible + actions -->
+      <div id="searchUrlContainer" style="display: none;">
+        <div class="result-card">
+          <label for="searchUrl">Votre recherche Google</label>
+          <textarea id="searchUrl" rows="3" spellcheck="false"></textarea>
+          <p class="field-hint">Vous pouvez la modifier avant de l'ouvrir.</p>
+          <div class="search-actions">
+            <button id="copySearchBtn" class="btn" type="button">Copier le lien</button>
+            <button id="openSearchBtn" class="btn" type="button">Ouvrir sur Google</button>
+          </div>
+        </div>
+
+        <!-- Demande de suivi : l'IA change seulement ce qui est demandé -->
+        <div class="follow-up">
+          <label for="followUpInput">Changer quelque chose ?</label>
+          <div class="follow-up-row">
+            <input type="text" id="followUpInput" maxlength="300" placeholder="Ex : plutôt en Bretagne" autocomplete="off">
+            <button id="followUpBtn" class="icon-btn" type="button" title="Modifier la recherche" aria-label="Modifier la recherche"></button>
+          </div>
+          <p id="followUpStatus" class="notice" role="status"></p>
+        </div>
+      </div>
+
+      <button id="resetBtn" class="link-btn" type="button">Réinitialiser le formulaire</button>
+
+      <!-- Toujours visible en bas du panneau -->
+      <div class="action-bar">
+        <!-- Message d'erreur (remplace les alert) -->
+        <p id="formError" class="form-error" role="alert" style="display: none;"></p>
+        <button id="generateBtn" class="btn btn-primary" type="button">Générer la recherche</button>
+      </div>
+    </section>
+
+    <!-- ===== ONGLET 3 : HISTORIQUE ===== -->
+    <section id="panel-history" class="panel" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <p id="historyEmpty" class="history-empty">Vos recherches apparaîtront ici. Ajoutez une étoile à celles que vous voulez garder.</p>
+      <h2 id="favoriteTitle" class="history-title" hidden>Favoris</h2>
+      <ul id="favoriteList" class="history-list"></ul>
+      <h2 id="recentTitle" class="history-title" hidden>Récentes</h2>
+      <ul id="recentList" class="history-list"></ul>
+      <button id="clearHistoryBtn" class="link-btn" type="button" hidden>Effacer les recherches récentes</button>
+    </section>
 
     <!-- SIGNATURE N.A.L -->
-    <div class="signature">
-      <div class="signature-text">N.A.L</div>
-      <div class="signature-subtitle">SupplyHunter Creator</div>
-    </div>
-  </div>
+    <footer class="signature">
+      <p>Find suppliers faster, smarter.</p>
+      <p><strong>N.A.L</strong> SupplyHunter Creator</p>
+    </footer>
+  </main>
 
-  <link rel="stylesheet" href="modules/theme/darkmode.css">
   <script src="modules/theme/darkmode.js"></script>
   <script src="popup.js" type="module"></script>
 </body>
