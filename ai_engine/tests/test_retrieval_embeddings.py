@@ -4,6 +4,7 @@ from app.services.knowledge_base import KnowledgeBaseService
 from app.services.retrieval_embeddings import EmbeddingRetriever
 from evaluation.v7.compare import choose_threshold, compare
 from evaluation.v7.dataset import load_queries
+from evaluation.v7.diagnose import diagnose
 from evaluation.v7.evaluate import DEFAULT_DATASET
 
 
@@ -49,3 +50,18 @@ def test_compare_reports_the_three_methods(knowledge_base) -> None:
     report = compare(queries, knowledge_base, EmbeddingRetriever(knowledge_base, fake_embed))
     assert list(report["methods"]) == ["rules_v4", "embeddings", "combined"]
     assert report["methods"]["rules_v4"]["held_out"]["overall"]["correct"] == 25
+
+
+def test_ranks_every_product_once(knowledge_base) -> None:
+    ranking = EmbeddingRetriever(knowledge_base, fake_embed).rank("burlap roll")
+    assert len({match.product_id for match in ranking}) == len(ranking) == 20
+    assert ranking[0].product_id == "textiles-jute"
+
+
+def test_diagnosis_uses_only_the_development_split(knowledge_base) -> None:
+    queries = load_queries(DEFAULT_DATASET, knowledge_base)
+    rows = diagnose(queries, EmbeddingRetriever(knowledge_base, fake_embed))
+    assert {row["query"] for row in rows} == {
+        row.query for row in queries if row.split == "development"
+    }
+    assert all((row["position"] is not None) == (row["kind"] == "catalog") for row in rows)

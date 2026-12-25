@@ -56,11 +56,17 @@ class EmbeddingRetriever:
     def _encode(self, texts: list[str]) -> list[list[float]]:
         return [_unit_vector(vector) for vector in self._embed(texts)]
 
+    def rank(self, query: str) -> list[EmbeddingMatch]:
+        """Every product once, from the closest to the furthest."""
+        [query_vector] = self._encode([query])
+        best: dict[str, EmbeddingMatch] = {}
+        for (product_id, term), vector in zip(self._labels, self._vectors, strict=True):
+            # Both vectors have length 1, so their dot product is the cosine similarity
+            similarity = _dot(query_vector, vector)
+            if product_id not in best or similarity > best[product_id].similarity:
+                best[product_id] = EmbeddingMatch(product_id, term, similarity)
+        return sorted(best.values(), key=lambda match: match.similarity, reverse=True)
+
     def closest(self, query: str) -> EmbeddingMatch:
         """Best product, however weak the match is: the caller applies a threshold."""
-        [query_vector] = self._encode([query])
-        # Both vectors have length 1, so their dot product is the cosine similarity
-        similarities = [_dot(query_vector, vector) for vector in self._vectors]
-        best = max(range(len(similarities)), key=similarities.__getitem__)
-        product_id, term = self._labels[best]
-        return EmbeddingMatch(product_id, term, similarities[best])
+        return self.rank(query)[0]
