@@ -258,7 +258,7 @@ export function setupDomEvents({ buildQuery, companyKeywords, onSearch }) {
     isRestoring = true;
 
     productInput.value = saved.product || '';
-    productInput.dispatchEvent(new Event('input')); // prévient le bloc SupplyHunter AI
+    productInput.dispatchEvent(new Event('input')); // prévient le bloc "Termes du catalogue"
     setSelectValue(companyTypeSelect, saved.companyType);
     setSelectValue(precisionSelect, saved.precision);
 

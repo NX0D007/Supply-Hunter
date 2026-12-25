@@ -26,6 +26,6 @@ document.addEventListener('DOMContentLoaded', function () {
   const { clearStatus } = setupFollowUp(form);
   document.getElementById('generateBtn').addEventListener('click', clearStatus);
 
-  // SupplyHunter AI : bloc "Enrichir" sous le champ Produit
+  // Bloc "Termes du catalogue" sous le champ Produit
   setupAiPanel({ productInput: document.getElementById('product') });
 });

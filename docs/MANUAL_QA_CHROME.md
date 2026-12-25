@@ -1,6 +1,6 @@
 # SupplyHunter AI — Manual QA in Chrome
 
-Manual checks for the **SupplyHunter AI** block in the side panel (under *Produit*).
+Manual checks for the **Termes du catalogue** block in the side panel (under *Produit*).
 Every expected result below was **measured** against the backend on 2026-12-21
 (API on retrieval v4 — v3 plus hyphen, accent and longest-phrase rules; catalog of 20 products). If the catalog or retrieval rules
 change, re-measure before using these expectations.
@@ -16,7 +16,7 @@ change, re-measure before using these expectations.
    select the repository root (the folder that contains `manifest.json`).
    After any code change: click the reload icon on the SupplyHunter card.
 3. Click the SupplyHunter icon → side panel opens.
-   Badge next to *SupplyHunter AI* must read **Connecté** (green).
+   Badge next to *Termes du catalogue* must read **Connecté** (green).
 4. Debugging: right-click inside the panel → **Inspect** →
    *Console* (errors) and *Network* (look for `optimize` and `health`).
 
@@ -91,16 +91,16 @@ Pass if: fuzzy results say « approchée », and no unrelated product appears.
 
 ## Test 8 — Empty input
 
-Clear *Produit* (or type only spaces / `, ,`) → click **Enrichir**.
+Clear *Produit* (or type only spaces / `, ,`) → click **Suggérer des termes**.
 Expected: « Écrivez d'abord un produit à analyser. », focus returns to *Produit*,
 and **no `optimize` request** appears in the Network tab.
 
 ## Test 9 — Backend unavailable
 
-Stop uvicorn (Ctrl+C) → click **Enrichir** with `carton`.
+Stop uvicorn (Ctrl+C) → click **Suggérer des termes** with `carton`.
 Expected: red « Serveur SupplyHunter AI injoignable. Est-il démarré ? », badge
 **Hors ligne**, the rest of the form still works (Générer la recherche).
-Restart uvicorn → click **Enrichir** again → badge returns to **Connecté**.
+Restart uvicorn → click **Suggérer des termes** again → badge returns to **Connecté**.
 
 Optional: *Connexion au serveur* → enter `http://127.0.0.1:9999` → Enregistrer →
 badge **Hors ligne**. Put back `http://127.0.0.1:8000` → **Connecté**.
@@ -122,10 +122,10 @@ Remaining known limitations (pinned by tests): swapped letters
 
 ## Test 11 — End to end: terms into the Google search
 
-1. *Produit*: `carton` · Langue auto → **Enrichir** → keep both boxes ticked →
+1. *Produit*: `carton` · Langue auto → **Suggérer des termes** → keep both boxes ticked →
    **Ajouter les termes cochés**.
    Expected: *Produit* becomes `carton, paperboard, cardboard`; button reads « Termes ajoutés ✓ ».
-2. Click **Enrichir** again: still analyses `carton` (first term only).
+2. Click **Suggérer des termes** again: still analyses `carton` (first term only).
 3. Click **Générer la recherche**.
    Expected: the query contains `(carton OR paperboard OR cardboard)`.
 4. Close and reopen the side panel: *Produit* still contains the three terms (form memory).
