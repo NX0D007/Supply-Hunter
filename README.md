@@ -20,7 +20,9 @@ in France 🇫🇷 and Belgium 🇧🇪, from one sentence in French.
 
 <br>
 
-<img src="supplyhunter-demo-v3.gif" alt="SupplyHunter demo: a sentence fills in the form, then becomes one Google search on several sites" width="860">
+<img src="supplyhunter-demo-v4.gif" alt="SupplyHunter demo: a sentence fills in the form, then becomes one Google search on several sites" width="860">
+
+<sub>Recorded in the extension with real answers from <code>gpt-oss-20b</code>, saved beforehand and replayed at their real speed.</sub>
 
 </div>
 
