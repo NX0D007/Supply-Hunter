@@ -156,6 +156,17 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
+**Could an AI model do better than the rules?** I compared four methods on 60 searches kept aside from tuning:
+
+| Method | Correct answers |
+|---|---|
+| Embeddings alone | 20/60 |
+| Rules (used by the service today) | 25/60 |
+| Embeddings pick 5 products, then `gpt-oss-20b` chooses | 45/60 |
+| **`gpt-oss-20b` chooses from all 20 products** | **56/60** |
+
+Always answering "no match" would score 20/60. The best method still accepts 4 of 10 trap searches, which mention a product but ask for something else. The searches were written with an AI tool, not by real buyers. It isn't connected to the service yet: see [the full comparison](ai_engine/evaluation/v7/README.md).
+
 Tests: `.\.venv\Scripts\python.exe -m pytest -q` in `ai_engine`, and `npm run test:extension` in the main folder.
 
 ---

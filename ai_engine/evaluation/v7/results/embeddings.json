@@ -1,0 +1,571 @@
+{
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "fastembed_version": "0.10.0",
+  "settings": {
+    "threshold": 0.99,
+    "threshold_reduction_when_rules_agree": 0.0
+  },
+  "methods": {
+    "rules_v4": {
+      "development": {
+        "overall": {
+          "correct": 17,
+          "total": 40,
+          "rate": 0.425
+        },
+        "catalog": {
+          "correct": 5,
+          "total": 20,
+          "rate": 0.25
+        },
+        "trap": {
+          "correct": 2,
+          "total": 10,
+          "rate": 0.2
+        },
+        "unlisted": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "by_language": {
+          "fr": {
+            "correct": 8,
+            "total": 15,
+            "rate": 0.5333333333333333
+          },
+          "en": {
+            "correct": 4,
+            "total": 14,
+            "rate": 0.2857142857142857
+          },
+          "ar": {
+            "correct": 5,
+            "total": 11,
+            "rate": 0.45454545454545453
+          }
+        }
+      },
+      "held_out": {
+        "overall": {
+          "correct": 25,
+          "total": 60,
+          "rate": 0.4166666666666667
+        },
+        "catalog": {
+          "correct": 11,
+          "total": 40,
+          "rate": 0.275
+        },
+        "trap": {
+          "correct": 4,
+          "total": 10,
+          "rate": 0.4
+        },
+        "unlisted": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "by_language": {
+          "fr": {
+            "correct": 7,
+            "total": 20,
+            "rate": 0.35
+          },
+          "en": {
+            "correct": 8,
+            "total": 21,
+            "rate": 0.38095238095238093
+          },
+          "ar": {
+            "correct": 10,
+            "total": 19,
+            "rate": 0.5263157894736842
+          }
+        }
+      },
+      "development_mistakes": [
+        {
+          "query": "bicarbonate alimentaire en sac de 25 kg",
+          "expected": "chemicals-sodium-bicarbonate",
+          "found": null
+        },
+        {
+          "query": "citric acd anhydrous 25kg",
+          "expected": "chemicals-citric-acid",
+          "found": null
+        },
+        {
+          "query": "ملح طعام بالجملة",
+          "expected": "chemicals-sodium-chloride",
+          "found": null
+        },
+        {
+          "query": "alcool à 96 degrés pour laboratoire",
+          "expected": "chemicals-ethanol",
+          "found": null
+        },
+        {
+          "query": "plant food for greenhouse tomatoes",
+          "expected": "chemicals-fertilizers",
+          "found": null
+        },
+        {
+          "query": "حبيبات البولي إيثيلين",
+          "expected": "chemicals-polyethylene",
+          "found": null
+        },
+        {
+          "query": "cartes électroniques nues 4 couches",
+          "expected": "electronics-printed-circuit-board",
+          "found": null
+        },
+        {
+          "query": "durum grain for milling",
+          "expected": "food-agriculture-wheat",
+          "found": null
+        },
+        {
+          "query": "زيت زيتون بكر ممتاز",
+          "expected": "food-agriculture-olive-oil",
+          "found": null
+        },
+        {
+          "query": "deglet nour en branche",
+          "expected": "food-agriculture-dates",
+          "found": null
+        },
+        {
+          "query": "all-purpose flour for pizzeria",
+          "expected": "food-agriculture-wheat-flour",
+          "found": null
+        },
+        {
+          "query": "impeller pump for water transfer",
+          "expected": "industrial-equipment-centrifugal-pump",
+          "found": null
+        },
+        {
+          "query": "كرتون مقوى للتغليف",
+          "expected": "packaging-paperboard",
+          "found": null
+        },
+        {
+          "query": "raw lint for spinning mill",
+          "expected": "textiles-cotton",
+          "found": null
+        },
+        {
+          "query": "linen fibre for weaving",
+          "expected": "textiles-flax",
+          "found": null
+        },
+        {
+          "query": "betterave à sucre en vrac",
+          "expected": null,
+          "found": "food-agriculture-sugar"
+        },
+        {
+          "query": "pot en verre pour miel",
+          "expected": null,
+          "found": "food-agriculture-honey"
+        },
+        {
+          "query": "cutter à carton",
+          "expected": null,
+          "found": "packaging-paperboard"
+        },
+        {
+          "query": "wooden honey dipper",
+          "expected": null,
+          "found": "food-agriculture-honey"
+        },
+        {
+          "query": "cotton candy machine",
+          "expected": null,
+          "found": "textiles-cotton"
+        },
+        {
+          "query": "palette knife for painting",
+          "expected": null,
+          "found": "packaging-pallets"
+        },
+        {
+          "query": "مكبس زيت الزيتون",
+          "expected": null,
+          "found": "food-agriculture-olive-oil"
+        },
+        {
+          "query": "مناشف قطن للفنادق",
+          "expected": null,
+          "found": "textiles-cotton"
+        }
+      ]
+    },
+    "embeddings": {
+      "development": {
+        "overall": {
+          "correct": 20,
+          "total": 40,
+          "rate": 0.5
+        },
+        "catalog": {
+          "correct": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "trap": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "unlisted": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "by_language": {
+          "fr": {
+            "correct": 8,
+            "total": 15,
+            "rate": 0.5333333333333333
+          },
+          "en": {
+            "correct": 7,
+            "total": 14,
+            "rate": 0.5
+          },
+          "ar": {
+            "correct": 5,
+            "total": 11,
+            "rate": 0.45454545454545453
+          }
+        }
+      },
+      "held_out": {
+        "overall": {
+          "correct": 20,
+          "total": 60,
+          "rate": 0.3333333333333333
+        },
+        "catalog": {
+          "correct": 0,
+          "total": 40,
+          "rate": 0.0
+        },
+        "trap": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "unlisted": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "by_language": {
+          "fr": {
+            "correct": 7,
+            "total": 20,
+            "rate": 0.35
+          },
+          "en": {
+            "correct": 8,
+            "total": 21,
+            "rate": 0.38095238095238093
+          },
+          "ar": {
+            "correct": 5,
+            "total": 19,
+            "rate": 0.2631578947368421
+          }
+        }
+      },
+      "development_mistakes": [
+        {
+          "query": "bicarbonate alimentaire en sac de 25 kg",
+          "expected": "chemicals-sodium-bicarbonate",
+          "found": null
+        },
+        {
+          "query": "citric acd anhydrous 25kg",
+          "expected": "chemicals-citric-acid",
+          "found": null
+        },
+        {
+          "query": "ملح طعام بالجملة",
+          "expected": "chemicals-sodium-chloride",
+          "found": null
+        },
+        {
+          "query": "alcool à 96 degrés pour laboratoire",
+          "expected": "chemicals-ethanol",
+          "found": null
+        },
+        {
+          "query": "plant food for greenhouse tomatoes",
+          "expected": "chemicals-fertilizers",
+          "found": null
+        },
+        {
+          "query": "حبيبات البولي إيثيلين",
+          "expected": "chemicals-polyethylene",
+          "found": null
+        },
+        {
+          "query": "cartes électroniques nues 4 couches",
+          "expected": "electronics-printed-circuit-board",
+          "found": null
+        },
+        {
+          "query": "durum grain for milling",
+          "expected": "food-agriculture-wheat",
+          "found": null
+        },
+        {
+          "query": "زيت زيتون بكر ممتاز",
+          "expected": "food-agriculture-olive-oil",
+          "found": null
+        },
+        {
+          "query": "deglet nour en branche",
+          "expected": "food-agriculture-dates",
+          "found": null
+        },
+        {
+          "query": "all-purpose flour for pizzeria",
+          "expected": "food-agriculture-wheat-flour",
+          "found": null
+        },
+        {
+          "query": "سكر أبيض ناعم بالجملة",
+          "expected": "food-agriculture-sugar",
+          "found": null
+        },
+        {
+          "query": "miel de thym artisanal",
+          "expected": "food-agriculture-honey",
+          "found": null
+        },
+        {
+          "query": "impeller pump for water transfer",
+          "expected": "industrial-equipment-centrifugal-pump",
+          "found": null
+        },
+        {
+          "query": "كرتون مقوى للتغليف",
+          "expected": "packaging-paperboard",
+          "found": null
+        },
+        {
+          "query": "palettes Europe 80x120 d'occasion",
+          "expected": "packaging-pallets",
+          "found": null
+        },
+        {
+          "query": "raw lint for spinning mill",
+          "expected": "textiles-cotton",
+          "found": null
+        },
+        {
+          "query": "صوف أغنام خام",
+          "expected": "textiles-wool",
+          "found": null
+        },
+        {
+          "query": "toile de jute au mètre",
+          "expected": "textiles-jute",
+          "found": null
+        },
+        {
+          "query": "linen fibre for weaving",
+          "expected": "textiles-flax",
+          "found": null
+        }
+      ]
+    },
+    "combined": {
+      "development": {
+        "overall": {
+          "correct": 20,
+          "total": 40,
+          "rate": 0.5
+        },
+        "catalog": {
+          "correct": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "trap": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "unlisted": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "by_language": {
+          "fr": {
+            "correct": 8,
+            "total": 15,
+            "rate": 0.5333333333333333
+          },
+          "en": {
+            "correct": 7,
+            "total": 14,
+            "rate": 0.5
+          },
+          "ar": {
+            "correct": 5,
+            "total": 11,
+            "rate": 0.45454545454545453
+          }
+        }
+      },
+      "held_out": {
+        "overall": {
+          "correct": 20,
+          "total": 60,
+          "rate": 0.3333333333333333
+        },
+        "catalog": {
+          "correct": 0,
+          "total": 40,
+          "rate": 0.0
+        },
+        "trap": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "unlisted": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "by_language": {
+          "fr": {
+            "correct": 7,
+            "total": 20,
+            "rate": 0.35
+          },
+          "en": {
+            "correct": 8,
+            "total": 21,
+            "rate": 0.38095238095238093
+          },
+          "ar": {
+            "correct": 5,
+            "total": 19,
+            "rate": 0.2631578947368421
+          }
+        }
+      },
+      "development_mistakes": [
+        {
+          "query": "bicarbonate alimentaire en sac de 25 kg",
+          "expected": "chemicals-sodium-bicarbonate",
+          "found": null
+        },
+        {
+          "query": "citric acd anhydrous 25kg",
+          "expected": "chemicals-citric-acid",
+          "found": null
+        },
+        {
+          "query": "ملح طعام بالجملة",
+          "expected": "chemicals-sodium-chloride",
+          "found": null
+        },
+        {
+          "query": "alcool à 96 degrés pour laboratoire",
+          "expected": "chemicals-ethanol",
+          "found": null
+        },
+        {
+          "query": "plant food for greenhouse tomatoes",
+          "expected": "chemicals-fertilizers",
+          "found": null
+        },
+        {
+          "query": "حبيبات البولي إيثيلين",
+          "expected": "chemicals-polyethylene",
+          "found": null
+        },
+        {
+          "query": "cartes électroniques nues 4 couches",
+          "expected": "electronics-printed-circuit-board",
+          "found": null
+        },
+        {
+          "query": "durum grain for milling",
+          "expected": "food-agriculture-wheat",
+          "found": null
+        },
+        {
+          "query": "زيت زيتون بكر ممتاز",
+          "expected": "food-agriculture-olive-oil",
+          "found": null
+        },
+        {
+          "query": "deglet nour en branche",
+          "expected": "food-agriculture-dates",
+          "found": null
+        },
+        {
+          "query": "all-purpose flour for pizzeria",
+          "expected": "food-agriculture-wheat-flour",
+          "found": null
+        },
+        {
+          "query": "سكر أبيض ناعم بالجملة",
+          "expected": "food-agriculture-sugar",
+          "found": null
+        },
+        {
+          "query": "miel de thym artisanal",
+          "expected": "food-agriculture-honey",
+          "found": null
+        },
+        {
+          "query": "impeller pump for water transfer",
+          "expected": "industrial-equipment-centrifugal-pump",
+          "found": null
+        },
+        {
+          "query": "كرتون مقوى للتغليف",
+          "expected": "packaging-paperboard",
+          "found": null
+        },
+        {
+          "query": "palettes Europe 80x120 d'occasion",
+          "expected": "packaging-pallets",
+          "found": null
+        },
+        {
+          "query": "raw lint for spinning mill",
+          "expected": "textiles-cotton",
+          "found": null
+        },
+        {
+          "query": "صوف أغنام خام",
+          "expected": "textiles-wool",
+          "found": null
+        },
+        {
+          "query": "toile de jute au mètre",
+          "expected": "textiles-jute",
+          "found": null
+        },
+        {
+          "query": "linen fibre for weaving",
+          "expected": "textiles-flax",
+          "found": null
+        }
+      ]
+    }
+  }
+}

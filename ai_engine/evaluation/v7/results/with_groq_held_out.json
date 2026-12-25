@@ -1,0 +1,85 @@
+{
+  "split": "held_out",
+  "groq_model": "openai/gpt-oss-20b",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "methods": {
+    "all_products": {
+      "overall": {
+        "correct": 56,
+        "total": 60,
+        "rate": 0.9333333333333333
+      },
+      "catalog": {
+        "correct": 40,
+        "total": 40,
+        "rate": 1.0
+      },
+      "trap": {
+        "correct": 6,
+        "total": 10,
+        "rate": 0.6
+      },
+      "unlisted": {
+        "correct": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "by_language": {
+        "fr": {
+          "correct": 17,
+          "total": 20,
+          "rate": 0.85
+        },
+        "en": {
+          "correct": 21,
+          "total": 21,
+          "rate": 1.0
+        },
+        "ar": {
+          "correct": 18,
+          "total": 19,
+          "rate": 0.9473684210526315
+        }
+      }
+    },
+    "embeddings_first": {
+      "overall": {
+        "correct": 45,
+        "total": 60,
+        "rate": 0.75
+      },
+      "catalog": {
+        "correct": 25,
+        "total": 40,
+        "rate": 0.625
+      },
+      "trap": {
+        "correct": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "unlisted": {
+        "correct": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "by_language": {
+        "fr": {
+          "correct": 15,
+          "total": 20,
+          "rate": 0.75
+        },
+        "en": {
+          "correct": 16,
+          "total": 21,
+          "rate": 0.7619047619047619
+        },
+        "ar": {
+          "correct": 14,
+          "total": 19,
+          "rate": 0.7368421052631579
+        }
+      }
+    }
+  }
+}

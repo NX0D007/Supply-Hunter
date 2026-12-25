@@ -48,8 +48,28 @@ reasons shown by `evaluation.v7.diagnose` on the development split:
 - **The ranking is often wrong.** The right product is first for 9 of 20 queries,
   in the first 3 for 15 and in the first 5 for 16.
 
-`evaluation.v7.with_groq` tests the next idea: a language model chooses between
-the candidates or answers "none".
+## A language model choosing from the whole catalog wins
+
+Measured on 25 December 2026 with `openai/gpt-oss-20b` on Groq. The model picks
+one of the candidates or answers "none" (`evaluation.v7.with_groq`).
+
+| Held-out split | Overall | Catalog | Traps | Unlisted |
+|---|---|---|---|---|
+| Rules | 25/60 | 11/40 | 4/10 | 10/10 |
+| Embeddings pick 5, then the model | 45/60 | 25/40 | **10/10** | 10/10 |
+| **Model sees all 20 products** | **56/60** | **40/40** | 6/10 | 10/10 |
+
+On the development split, the two methods scored 35/40 and 38/40. Seeing all the
+products was chosen from that result, before the held-out run.
+
+- **Choosing 5 products first loses good answers.** On the development split, the
+  4 missed products were exactly those that embeddings had left out. A first
+  selection only becomes necessary when a catalog is too large for one request.
+- **Traps are the weak point.** The model still accepts 4 of 10 articles that only
+  mention a product. The catalog score alone would hide this.
+
+Held-out scores come from a single run, with 10 queries per request. The FastAPI
+service still uses the rules: this method is tested but not connected to it.
 
 ## Limits
 
@@ -63,6 +83,11 @@ be a stronger test.
 
 ```powershell
 .\.venv\Scripts\python.exe -m evaluation.v7.evaluate
+
+# Embeddings and Groq (set GROQ_API_KEY for the last one)
+.\.venv\Scripts\python.exe -m pip install -r requirements-embeddings.txt
+.\.venv\Scripts\python.exe -m evaluation.v7.compare
+.\.venv\Scripts\python.exe -m evaluation.v7.with_groq
 ```
 
 To score another method, pass `evaluate()` a function that takes a query and its
