@@ -1,0 +1,13 @@
+# Evaluation reports store SHA-256 hashes of these files, so their bytes must be
+# the same on every machine, whatever core.autocrlf is set to.
+
+# Hashed with Windows line endings
+ai_engine/evaluation/data/*.jsonl text eol=crlf
+ai_engine/evaluation/fixtures/v2_catalog_snapshot/*.json text eol=crlf
+ai_engine/evaluation/reviewed_v1/data/*.jsonl text eol=crlf
+ai_engine/evaluation/v2/results/baseline_results.json text eol=crlf
+ai_engine/evaluation/v3/results/retrieval_comparison.json text eol=crlf
+ai_engine/evaluation/v4/results/quality_validation.json text eol=crlf
+
+# Hashed with Unix line endings
+ai_engine/evaluation/reviewed_v2/**/*.jsonl text eol=lf

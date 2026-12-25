@@ -1,0 +1,172 @@
+{
+  "evaluation": {
+    "evaluation_version": "6",
+    "purpose": "retrieval_v4_vs_v3_regression_and_probe_comparison",
+    "dataset_sha256": "448a966fff34f39e5290aa8d683165de2a411e7d641f318fffe94efb110c96fd",
+    "note": "Benchmark labels are not human-reviewed; this report shows behaviour changes, not real-world quality."
+  },
+  "benchmark": {
+    "v2_catalog_snapshot": {
+      "catalog_sha256": "63fa6a356047ee250331d65dda9be44aa167d5ff70e3bf7924e89f41c6a0de02",
+      "product_count": 6,
+      "expected_product_matches": {
+        "v3": 99,
+        "v4": 99,
+        "total": 100
+      },
+      "changed_examples": []
+    },
+    "live_catalog": {
+      "catalog_sha256": "a53e009c09f5a993267055700fb9a308a447e9ac79868c84ec003b8ad18a2a43",
+      "product_count": 20,
+      "expected_product_matches": {
+        "v3": 94,
+        "v4": 94,
+        "total": 100
+      },
+      "changed_examples": []
+    }
+  },
+  "probes": [
+    {
+      "query": "Pompe-Centrifuge!",
+      "language": "fr",
+      "v3": {
+        "status": "no_candidate",
+        "product_id": null
+      },
+      "v4": {
+        "status": "accepted",
+        "product_id": "industrial-equipment-centrifugal-pump"
+      },
+      "query_variant": "hyphen_split",
+      "subsumption_resolved": false
+    },
+    {
+      "query": "acide-citrique",
+      "language": "fr",
+      "v3": {
+        "status": "no_candidate",
+        "product_id": null
+      },
+      "v4": {
+        "status": "accepted",
+        "product_id": "chemicals-citric-acid"
+      },
+      "query_variant": "hyphen_split",
+      "subsumption_resolved": false
+    },
+    {
+      "query": "Printed-circuit BOARD",
+      "language": "en",
+      "v3": {
+        "status": "no_candidate",
+        "product_id": null
+      },
+      "v4": {
+        "status": "accepted",
+        "product_id": "electronics-printed-circuit-board"
+      },
+      "query_variant": "hyphen_split",
+      "subsumption_resolved": false
+    },
+    {
+      "query": "ble",
+      "language": "fr",
+      "v3": {
+        "status": "no_candidate",
+        "product_id": null
+      },
+      "v4": {
+        "status": "accepted",
+        "product_id": "food-agriculture-wheat"
+      },
+      "query_variant": "accent_folded",
+      "subsumption_resolved": false
+    },
+    {
+      "query": "farine de ble",
+      "language": "fr",
+      "v3": {
+        "status": "no_candidate",
+        "product_id": null
+      },
+      "v4": {
+        "status": "accepted",
+        "product_id": "food-agriculture-wheat-flour"
+      },
+      "query_variant": "accent_folded",
+      "subsumption_resolved": false
+    },
+    {
+      "query": "organic wheat flour",
+      "language": "en",
+      "v3": {
+        "status": "ambiguous",
+        "product_id": null
+      },
+      "v4": {
+        "status": "accepted",
+        "product_id": "food-agriculture-wheat-flour"
+      },
+      "query_variant": "original",
+      "subsumption_resolved": true
+    },
+    {
+      "query": "coton carton",
+      "language": null,
+      "v3": {
+        "status": "ambiguous",
+        "product_id": null
+      },
+      "v4": {
+        "status": "ambiguous",
+        "product_id": null
+      },
+      "query_variant": "original",
+      "subsumption_resolved": false
+    },
+    {
+      "query": "centrifugal pmup",
+      "language": "en",
+      "v3": {
+        "status": "no_candidate",
+        "product_id": null
+      },
+      "v4": {
+        "status": "no_candidate",
+        "product_id": null
+      },
+      "query_variant": "original",
+      "subsumption_resolved": false
+    },
+    {
+      "query": "canne à sucre",
+      "language": "fr",
+      "v3": {
+        "status": "accepted",
+        "product_id": "food-agriculture-sugar"
+      },
+      "v4": {
+        "status": "accepted",
+        "product_id": "food-agriculture-sugar"
+      },
+      "query_variant": "original",
+      "subsumption_resolved": false
+    },
+    {
+      "query": "laptop",
+      "language": null,
+      "v3": {
+        "status": "no_candidate",
+        "product_id": null
+      },
+      "v4": {
+        "status": "no_candidate",
+        "product_id": null
+      },
+      "query_variant": "original",
+      "subsumption_resolved": false
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SupplyHunter blind review</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17212b; }
+    body { margin: 0 auto; max-width: 980px; padding: 1.5rem; background: #f5f7fa; }
+    fieldset, section, article { background: white; border: 1px solid #cbd4df; border-radius: 8px; margin: 1rem 0; padding: 1rem; }
+    label { display: block; font-weight: 600; margin: .65rem 0 .25rem; }
+    input, select, textarea, button { font: inherit; max-width: 100%; padding: .5rem; }
+    input[type="checkbox"] { margin-right: .4rem; }
+    textarea, input[type="text"], select { box-sizing: border-box; width: 100%; }
+    textarea { min-height: 5rem; }
+    button { cursor: pointer; margin: .4rem .4rem .4rem 0; }
+    .term-row { border-top: 1px solid #e1e6ec; margin-top: .75rem; padding-top: .75rem; }
+    .card-grid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .card { border: 1px solid #d5dce5; border-radius: 6px; padding: .75rem; }
+    .muted { color: #526170; }
+    .error { color: #a32121; font-weight: 600; }
+    .row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+    .row > * { flex: 1; }
+  </style>
+</head>
+<body>
+  <h1>Blind product relevance review</h1>
+  <p>Work independently. This packet intentionally contains no seed labels or retrieval predictions. The tool has no network calls.</p>
+  <section>
+    <label for="packet-file">Open assigned reviewer packet (JSON)</label>
+    <input id="packet-file" type="file" accept=".json,application/json">
+    <label for="draft-file">Resume from a saved working draft (optional)</label>
+    <input id="draft-file" type="file" accept=".json,application/json">
+    <p id="packet-status" class="muted">No packet loaded.</p>
+  </section>
+  <main id="review-app" hidden>
+    <fieldset>
+      <legend>Reviewer profile</legend>
+      <p id="assignment"></p>
+      <label for="expertise">Relevant domain expertise</label>
+      <input id="expertise" type="text" autocomplete="off">
+      <p>Languages you can judge confidently:</p>
+      <label><input id="language-en" type="checkbox">English</label>
+      <label><input id="language-fr" type="checkbox">French</label>
+    </fieldset>
+    <section>
+      <h2>Review rubric</h2>
+      <div id="rubric-rules"></div>
+    </section>
+    <section>
+      <div class="row">
+        <button id="previous" type="button">Previous</button>
+        <p id="progress" aria-live="polite"></p>
+        <button id="next" type="button">Next</button>
+      </div>
+      <article>
+        <h2>Query</h2>
+        <p id="query-language" class="muted"></p>
+        <p id="query-text"></p>
+        <section id="prior-reviews" hidden>
+          <h3>Independent reviewer judgments</h3>
+          <div id="prior-review-list"></div>
+        </section>
+        <h3>Catalog product cards</h3>
+        <p class="muted">Cards describe catalog concepts; they are not suggested matches.</p>
+        <div id="product-cards" class="card-grid"></div>
+      </article>
+      <fieldset>
+        <legend>Your independent judgment</legend>
+        <label for="product-choice">Requested product</label>
+        <select id="product-choice"></select>
+        <label for="category-choice">Category, if identifiable</label>
+        <select id="category-choice"></select>
+        <label>
+          <input id="reviewed-product" type="checkbox">
+          I reviewed product identity and selected a match or no reliable match.
+        </label>
+        <label>
+          <input id="reviewed-category" type="checkbox">
+          I reviewed the category, including when it is unknown.
+        </label>
+        <label>
+          <input id="reviewed-terms" type="checkbox">
+          I reviewed term relevance and entered my complete independent term judgments (including none, if applicable).
+        </label>
+        <h3>Terms you independently identify</h3>
+        <div id="terms"></div>
+        <button id="add-term" type="button">Add term</button>
+        <label for="rationale">Reasoning</label>
+        <textarea id="rationale"></textarea>
+        <label for="evidence">Evidence references (one per line)</label>
+        <textarea id="evidence"></textarea>
+      </fieldset>
+      <p id="form-error" class="error" role="alert"></p>
+      <button id="save-draft" type="button">Download working draft</button>
+      <button id="download" type="button">Validate and download submission</button>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const fileInput = document.getElementById("packet-file");
+    const app = document.getElementById("review-app");
+    const status = document.getElementById("packet-status");
+    let packet = null;
+    let index = 0;
+    let drafts = [];
+    let termRows = [];
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function addOption(select, value, text) {
+      const option = element("option", text);
+      option.value = value;
+      select.appendChild(option);
+    }
+
+    function createEventId() {
+      const bytes = crypto.getRandomValues(new Uint8Array(12));
+      return `evt-${Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("")}`;
+    }
+
+    function capture() {
+      if (!packet) return;
+      const state = drafts[index];
+      state.productId = document.getElementById("product-choice").value;
+      state.category = document.getElementById("category-choice").value;
+      state.reviewedProduct = document.getElementById("reviewed-product").checked;
+      state.reviewedCategory = document.getElementById("reviewed-category").checked;
+      state.reviewedTerms = document.getElementById("reviewed-terms").checked;
+      state.rationale = document.getElementById("rationale").value;
+      state.evidence = document.getElementById("evidence").value;
+      state.terms = termRows.map(row => ({
+        term: row.querySelector(".term-value").value,
+        language: row.querySelector(".term-language").value,
+        relevance: row.querySelector(".term-relevance").value,
+        rationale: row.querySelector(".term-rationale").value
+      }));
+    }
+
+    function renderTerms(state) {
+      const container = document.getElementById("terms");
+      container.replaceChildren();
+      termRows = [];
+      state.terms.forEach((term, termIndex) => {
+        const row = element("div", undefined, "term-row");
+        const value = element("input");
+        value.type = "text";
+        value.className = "term-value";
+        value.placeholder = "Term";
+        value.value = term.term || "";
+        value.setAttribute("aria-label", "Term");
+        const language = element("select");
+        language.className = "term-language";
+        addOption(language, "en", "English");
+        addOption(language, "fr", "French");
+        language.value = term.language || packet.examples[index].language;
+        const relevance = element("select");
+        relevance.className = "term-relevance";
+        addOption(relevance, "relevant", "Relevant");
+        addOption(relevance, "irrelevant", "Irrelevant");
+        if (packet.metadata.packet_mode === "first_pass") {
+          addOption(relevance, "uncertain", "Uncertain");
+        }
+        relevance.value = term.relevance || "relevant";
+        const rationale = element("input");
+        rationale.type = "text";
+        rationale.className = "term-rationale";
+        rationale.placeholder = "Why?";
+        rationale.value = term.rationale || "";
+        rationale.setAttribute("aria-label", "Term judgment rationale");
+        const remove = element("button", "Remove");
+        remove.type = "button";
+        remove.addEventListener("click", () => {
+          capture();
+          drafts[index].terms.splice(termIndex, 1);
+          render();
+        });
+        row.append(value, language, relevance, rationale, remove);
+        container.appendChild(row);
+        termRows.push(row);
+      });
+    }
+
+    function render() {
+      const example = packet.examples[index];
+      const state = drafts[index];
+      document.getElementById("progress").textContent =
+        `Example ${index + 1} of ${packet.examples.length} · ${example.id}`;
+      document.getElementById("query-language").textContent =
+        `${example.language.toUpperCase()}${example.locale ? ` · ${example.locale}` : ""}`;
+      document.getElementById("query-text").textContent = example.product_description;
+      const priorReviews = document.getElementById("prior-reviews");
+      const priorReviewList = document.getElementById("prior-review-list");
+      priorReviewList.replaceChildren();
+      priorReviews.hidden = packet.metadata.packet_mode !== "adjudication";
+      for (const judgment of example.prior_judgments || []) {
+        const prior = element("article");
+        prior.appendChild(element("strong", `Reviewer ${judgment.reviewer_id}`));
+        prior.appendChild(element(
+          "p",
+          `Product: ${judgment.expected_product_id || "no reliable match"} · Category: ${judgment.expected_category || "unknown"}`
+        ));
+        prior.appendChild(element(
+          "p",
+          `Terms: ${(judgment.term_judgments || []).map(item => `${item.term} (${item.language}: ${item.relevance})`).join("; ") || "none entered"}`
+        ));
+        prior.appendChild(element("p", `Reasoning: ${judgment.rationale}`));
+        prior.appendChild(element(
+          "p",
+          `Evidence: ${(judgment.evidence_references || []).join(", ")}`
+        ));
+        priorReviewList.appendChild(prior);
+      }
+      document.getElementById("product-cards").replaceChildren();
+      for (const product of packet.product_cards) {
+        const card = element("div", undefined, "card");
+        card.appendChild(element("strong", `${product.canonical_name} · ${product.category}`));
+        card.appendChild(element("p", `ID: ${product.product_id}`));
+        card.appendChild(element("p", `English terms: ${(product.terminology.en || []).join(", ")}`));
+        card.appendChild(element("p", `French terms: ${(product.terminology.fr || []).join(", ")}`));
+        card.appendChild(element("p", `Industry terms (EN): ${(product.industry_terms.en || []).join(", ")}`));
+        card.appendChild(element("p", `Industry terms (FR): ${(product.industry_terms.fr || []).join(", ")}`));
+        card.appendChild(element("p", `Catalog note: ${product.review_notes}`));
+        card.appendChild(element("p", `Terminology status: ${product.verification_status}`));
+        for (const reference of product.source_references) {
+          card.appendChild(element(
+            "p",
+            `Source: ${reference.name} · supports ${reference.supports.join(", ")} · ${reference.url}`
+          ));
+        }
+        document.getElementById("product-cards").appendChild(card);
+      }
+
+      const productChoice = document.getElementById("product-choice");
+      productChoice.replaceChildren();
+      addOption(productChoice, "", "No reliable product match / abstain");
+      for (const product of packet.product_cards) {
+        addOption(productChoice, product.product_id, `${product.canonical_name} (${product.product_id})`);
+      }
+      productChoice.value = state.productId || "";
+
+      const categoryChoice = document.getElementById("category-choice");
+      categoryChoice.replaceChildren();
+      addOption(categoryChoice, "", "Unknown / not identifiable");
+      for (const category of [...new Set(packet.product_cards.map(item => item.category))]) {
+        addOption(categoryChoice, category, category);
+      }
+      categoryChoice.value = state.category || "";
+      document.getElementById("reviewed-product").checked = Boolean(state.reviewedProduct);
+      document.getElementById("reviewed-category").checked = Boolean(state.reviewedCategory);
+      document.getElementById("reviewed-terms").checked = Boolean(state.reviewedTerms);
+      document.getElementById("rationale").value = state.rationale || "";
+      document.getElementById("evidence").value = state.evidence || "";
+      document.getElementById("form-error").textContent = "";
+      renderTerms(state);
+    }
+
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      try {
+        const loaded = JSON.parse(await file.text());
+        if (!loaded.metadata || !["first_pass", "adjudication"].includes(loaded.metadata.packet_mode) ||
+            !Array.isArray(loaded.examples) || !Array.isArray(loaded.product_cards) ||
+            loaded.examples.length === 0) {
+          throw new Error("This is not a valid first-pass packet.");
+        }
+        packet = loaded;
+        drafts = packet.examples.map(() => ({
+          productId: "", category: "", terms: [], reviewedProduct: false,
+          reviewedCategory: false, reviewedTerms: false, rationale: "", evidence: ""
+        }));
+        document.getElementById("assignment").textContent =
+          `${packet.metadata.packet_mode === "first_pass" ? "Assigned reviewer" : "Assigned adjudicator"}: ${packet.metadata.reviewer_id} · Batch ${packet.metadata.batch_id} v${packet.metadata.batch_version} · Rubric ${packet.metadata.rubric_version}`;
+        const rubricRules = document.getElementById("rubric-rules");
+        rubricRules.replaceChildren();
+        rubricRules.appendChild(element("p", packet.rubric.purpose));
+        rubricRules.appendChild(element("h3", "Product identity"));
+        rubricRules.appendChild(element("p", `Match: ${packet.rubric.product_identity.match}`));
+        rubricRules.appendChild(element("p", `No match: ${packet.rubric.product_identity.no_match}`));
+        rubricRules.appendChild(element("p", `Abstain: ${packet.rubric.product_identity.abstain}`));
+        rubricRules.appendChild(element("p", `Representation: ${packet.rubric.product_identity.representation}`));
+        rubricRules.appendChild(element("h3", "Term relevance"));
+        for (const [label, definition] of Object.entries(packet.rubric.term_relevance)) {
+          rubricRules.appendChild(element("p", `${label}: ${definition}`));
+        }
+        for (const instruction of packet.rubric.instructions) {
+          rubricRules.appendChild(element("p", instruction));
+        }
+        app.hidden = false;
+        status.textContent = `Loaded ${packet.examples.length} blinded examples.`;
+        render();
+      } catch (error) {
+        status.textContent = error.message || "Unable to load packet.";
+      }
+    });
+
+    document.getElementById("draft-file").addEventListener("change", async event => {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !packet) return;
+      try {
+        const draft = JSON.parse(await file.text());
+        if (draft.packet_id !== packet.metadata.packet_id ||
+            draft.reviewer_id !== packet.metadata.reviewer_id ||
+            !Array.isArray(draft.drafts) || draft.drafts.length !== packet.examples.length) {
+          throw new Error("This draft does not match the loaded packet and reviewer.");
+        }
+        drafts = draft.drafts;
+        document.getElementById("expertise").value = draft.expertise || "";
+        document.getElementById("language-en").checked = Boolean(draft.languages && draft.languages.includes("en"));
+        document.getElementById("language-fr").checked = Boolean(draft.languages && draft.languages.includes("fr"));
+        index = 0;
+        render();
+        status.textContent = "Working draft restored. It is not a review submission.";
+      } catch (error) {
+        status.textContent = error.message || "Unable to load working draft.";
+      }
+    });
+
+    document.getElementById("previous").addEventListener("click", () => {
+      capture();
+      index = Math.max(0, index - 1);
+      render();
+    });
+    document.getElementById("next").addEventListener("click", () => {
+      capture();
+      index = Math.min(packet.examples.length - 1, index + 1);
+      render();
+    });
+    document.getElementById("add-term").addEventListener("click", () => {
+      capture();
+      drafts[index].terms.push({});
+      render();
+    });
+    for (const id of ["product-choice", "category-choice", "reviewed-product",
+      "reviewed-category", "reviewed-terms", "rationale", "evidence"]) {
+      document.getElementById(id).addEventListener("change", capture);
+      document.getElementById(id).addEventListener("input", capture);
+    }
+    document.getElementById("download").addEventListener("click", () => {
+      capture();
+      const error = document.getElementById("form-error");
+      const reviewerId = packet.metadata.reviewer_id;
+      const expertise = document.getElementById("expertise").value.trim();
+      const reviewerLanguages = [];
+      if (document.getElementById("language-en").checked) reviewerLanguages.push("en");
+      if (document.getElementById("language-fr").checked) reviewerLanguages.push("fr");
+      if (!expertise || reviewerLanguages.length === 0) {
+        error.textContent = "Enter domain expertise and select your review languages.";
+        return;
+      }
+      const events = [];
+      for (let i = 0; i < packet.examples.length; i++) {
+        const example = packet.examples[i];
+        const state = drafts[i];
+        const terms = [];
+        for (const term of state.terms) {
+          if (!term.term.trim() || !term.rationale.trim() || !reviewerLanguages.includes(term.language)) {
+            error.textContent = `Complete every term, rationale, and term language for ${example.id}.`;
+            return;
+          }
+          terms.push({
+            term: term.term,
+            language: term.language,
+            relevance: term.relevance,
+            rationale: term.rationale
+          });
+        }
+        if (!reviewerLanguages.includes(example.language) ||
+            !state.reviewedProduct || !state.reviewedCategory || !state.reviewedTerms ||
+            state.rationale.trim().length < 10 || !state.evidence.trim()) {
+          error.textContent = `Complete all review fields, language coverage, rationale, and evidence for ${example.id}.`;
+          return;
+        }
+        const reviewedAt = new Date().toISOString();
+        const eventId = createEventId();
+        events.push({
+          event_id: eventId,
+          example_id: example.id,
+          occurred_at: reviewedAt,
+          actor_id: reviewerId,
+          batch_id: packet.metadata.batch_id,
+          batch_version: packet.metadata.batch_version,
+          packet_id: packet.metadata.packet_id,
+          packet_sha256: packet.metadata.packet_sha256,
+          event_type: packet.metadata.packet_mode === "first_pass"
+            ? "judgment_submitted"
+            : "adjudication_submitted",
+          judgment: {
+            reviewer_id: reviewerId,
+            reviewed_at: reviewedAt,
+            reviewer_languages: reviewerLanguages,
+            domain_expertise: expertise,
+            reviewed_fields: ["product_identity", "category", "term_relevance"],
+            expected_product_id: state.productId || null,
+            expected_category: state.category || null,
+            should_abstain: !state.productId,
+            term_judgments: terms,
+            rationale: state.rationale.trim(),
+            evidence_references: state.evidence.split(/\r?\n/).map(value => value.trim()).filter(Boolean)
+          }
+        });
+      }
+      const submission = {
+        metadata: {
+          packet_id: packet.metadata.packet_id,
+          packet_mode: packet.metadata.packet_mode,
+          reviewer_id: reviewerId,
+          batch_id: packet.metadata.batch_id,
+          batch_version: packet.metadata.batch_version,
+          batch_sha256: packet.metadata.batch_sha256,
+          packet_sha256: packet.metadata.packet_sha256,
+          catalog_sha256: packet.metadata.catalog_sha256,
+          rubric_sha256: packet.metadata.rubric_sha256,
+          rubric_version: packet.metadata.rubric_version,
+          submitted_at: new Date().toISOString()
+        },
+        events
+      };
+      const blob = new Blob([JSON.stringify(submission, null, 2)], { type: "application/json" });
+      const anchor = document.createElement("a");
+      anchor.href = URL.createObjectURL(blob);
+      anchor.download = `${packet.metadata.packet_id}.submission.json`;
+      anchor.click();
+      URL.revokeObjectURL(anchor.href);
+      error.textContent = "Submission downloaded. Send it to the campaign coordinator for validation and import.";
+      error.className = "muted";
+    });
+    document.getElementById("save-draft").addEventListener("click", () => {
+      if (!packet) return;
+      capture();
+      const languages = [];
+      if (document.getElementById("language-en").checked) languages.push("en");
+      if (document.getElementById("language-fr").checked) languages.push("fr");
+      const draft = {
+        packet_id: packet.metadata.packet_id,
+        reviewer_id: packet.metadata.reviewer_id,
+        expertise: document.getElementById("expertise").value,
+        languages,
+        drafts
+      };
+      const blob = new Blob([JSON.stringify(draft, null, 2)], { type: "application/json" });
+      const anchor = document.createElement("a");
+      anchor.href = URL.createObjectURL(blob);
+      anchor.download = `${packet.metadata.packet_id}.working-draft.json`;
+      anchor.click();
+      URL.revokeObjectURL(anchor.href);
+    });
+  </script>
+</body>
+</html>

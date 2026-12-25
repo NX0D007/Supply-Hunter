@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>SupplyHunter : test de l'IA</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../modules/theme/darkmode.css">
+  <link rel="stylesheet" href="evals.css">
+</head>
+
+<body>
+  <main>
+    <h2>Test de l'IA</h2>
+    <p id="evalIntro"></p>
+    <div class="eval-actions">
+      <button id="runSearchBtn" class="btn btn-primary" type="button">Tester la recherche</button>
+      <button id="runFollowUpBtn" class="btn btn-primary" type="button">Tester les demandes de suivi</button>
+    </div>
+    <p id="evalStatus" role="status"></p>
+
+    <section id="evalReport" style="display: none;">
+      <table id="evalScores"></table>
+      <button id="copyReportBtn" class="btn btn-quiet" type="button">Copier le résultat</button>
+      <h3>Détail</h3>
+      <table id="evalDetails"></table>
+    </section>
+  </main>
+
+  <script src="../modules/theme/darkmode.js"></script>
+  <script src="evals.js" type="module"></script>
+</body>
+
+</html>

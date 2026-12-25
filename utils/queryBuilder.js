@@ -1,21 +1,22 @@
 export function buildQuery({
   product,
   companyType,
-  platform,
+  platforms,
   customPlatform,
   precision,
   country,
-  commune,
   selectedLocations,
   currentLocationType,
   companyKeywords,
   cleanDepartmentName
 }) {
   if (!product) throw new Error("Produit obligatoire");
-  const finalPlatform = platform === 'custom' ? customPlatform : platform;
-  if (platform === 'custom' && !finalPlatform) throw new Error("Plateforme obligatoire");
+  const sites = platforms.map(platform => platform === 'custom' ? customPlatform : platform);
+  if (sites.length === 0 || sites.includes('')) throw new Error("Site obligatoire");
 
-  let queryParts = [`site:${finalPlatform}`];
+  // Plusieurs sites = (site:a OR site:b) : une seule recherche Google les couvre tous
+  const siteParts = sites.map(site => `site:${site}`);
+  let queryParts = [siteParts.length > 1 ? `(${siteParts.join(' OR ')})` : siteParts[0]];
   
   // DICTIONNAIRE DE SECOURS
   const backupKeywords = {
@@ -53,15 +54,14 @@ export function buildQuery({
   // PRODUIT (+ synonymes séparés par des virgules)
   queryParts.push(buildProductPart(product));
 
-  // LOCALISATION - Gérer les 3 cas
-  if (currentLocationType === 'commune') {
-    // Utiliser la commune tapée
-    if (commune) queryParts.push(commune);
-  } else if (selectedLocations.size > 0) {
-    // Utiliser régions/départements sélectionnés
+  // LOCALISATION
+  if (selectedLocations.size > 0) {
+    // Utiliser les régions, départements ou villes sélectionnés
     const locations = Array.from(selectedLocations).map(location => {
-      const clean = currentLocationType === 'department' ? cleanDepartmentName(location) : location;
-      return `"${clean}"`;
+      // "Rhône (69)" -> "Rhône", "Lyon (69)" -> "Lyon"
+      const hasCode = ['department', 'commune'].includes(currentLocationType);
+      const clean = hasCode ? cleanDepartmentName(location) : location;
+      return `"${clean.replace(/"/g, '')}"`;
     });
     // Plusieurs lieux = "A" OR "B" (sinon Google exige tous les lieux en même temps)
     queryParts.push(locations.length > 1 ? `(${locations.join(' OR ')})` : locations[0]);

@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "category": "Chemicals",
+  "products": [
+    {
+      "product_id": "chemicals-sodium-bicarbonate",
+      "canonical_name": "sodium bicarbonate",
+      "category": "Chemicals",
+      "terminology": {
+        "fr": ["bicarbonate de sodium"],
+        "en": ["sodium bicarbonate"],
+        "ar": ["بيكربونات الصوديوم"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": ["baking soda", "bicarbonate of soda"],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, sodium bicarbonate (c_26825)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_26825",
+          "supports": ["terminology.en", "terminology.fr", "synonyms.en"]
+        },
+        {
+          "name": "Reverso French-Arabic dictionary, bicarbonate de sodium",
+          "url": "https://dictionnaire.reverso.net/francais-arabe/bicarbonate+de+sodium",
+          "supports": ["terminology.ar"]
+        },
+        {
+          "name": "OQLF Grand dictionnaire terminologique, bicarbonate de sodium",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/26542600/bicarbonate-de-sodium",
+          "supports": ["terminology.fr"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "English aliases are listed by AGROVOC. French bicarbonate de soude is intentionally omitted because OQLF cautions that it can be confused with sodium hydroxide."
+    },
+    {
+      "product_id": "chemicals-citric-acid",
+      "canonical_name": "citric acid",
+      "category": "Chemicals",
+      "terminology": {
+        "fr": ["acide citrique"],
+        "en": ["citric acid"],
+        "ar": ["حمض الستريك"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, citric acid (c_1631)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_1631",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels, retrieved 2026-12-21. No grade (food, technical) is implied. Validate against supplier search results before treating it as procurement terminology."
+    },
+    {
+      "product_id": "chemicals-sodium-chloride",
+      "canonical_name": "sodium chloride",
+      "category": "Chemicals",
+      "terminology": {
+        "fr": ["chlorure de sodium"],
+        "en": ["sodium chloride"],
+        "ar": ["كلوريد الصوديوم"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, sodium chloride (c_7146)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_7146",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels, retrieved 2026-12-21. Everyday 'salt'/'sel' is not added: AGROVOC models it separately and it is ambiguous with other salts. Validate against supplier search results before treating it as procurement terminology."
+    },
+    {
+      "product_id": "chemicals-ethanol",
+      "canonical_name": "ethanol",
+      "category": "Chemicals",
+      "terminology": {
+        "fr": ["éthanol"],
+        "en": ["ethanol"],
+        "ar": ["إيثانول"]
+      },
+      "synonyms": {
+        "fr": ["alcool éthylique"],
+        "en": ["ethyl alcohol"],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, ethanol (c_10677)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_10677",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar", "synonyms.fr", "synonyms.en"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels and alternative labels, retrieved 2026-12-21. No denaturation or purity grade is implied. Validate against supplier search results before treating it as procurement terminology."
+    },
+    {
+      "product_id": "chemicals-fertilizers",
+      "canonical_name": "fertilizers",
+      "category": "Chemicals",
+      "terminology": {
+        "fr": ["engrais"],
+        "en": ["fertilizers"],
+        "ar": ["أسمدة"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": ["fertilisers"],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, fertilizers (c_2867)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_2867",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar", "synonyms.en"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels and the British spelling alternative, retrieved 2026-12-21. Broad concept: no fertilizer type (NPK, organic) is implied. Validate against supplier search results before treating it as procurement terminology."
+    },
+    {
+      "product_id": "chemicals-polyethylene",
+      "canonical_name": "polyethylene",
+      "category": "Chemicals",
+      "terminology": {
+        "fr": ["polyéthylène"],
+        "en": ["polyethylene"],
+        "ar": ["متعدد الاثيلين"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, polyethylene (c_28510)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_28510",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "needs_native_review",
+      "review_notes": "AGROVOC labels, retrieved 2026-12-21. Raw polymer concept; no film, density grade (HDPE/LDPE) or packaging form is implied. Validate against supplier search results before treating it as procurement terminology."
+    }
+  ]
+}

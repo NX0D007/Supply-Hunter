@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2026 Nour (https://github.com/marnissi-nour)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+What this license covers
+
+"The Software" above means the code and documentation that Nour added to this
+repository after commit 38d3044.
+
+It does not cover:
+
+- The original Supply-Hunter code (https://github.com/NX0D007/Supply-Hunter),
+  which belongs to its author, N. Lakhnech, and was published without a
+  license. Ask its author before reusing it.
+- The Lexend font, under the SIL Open Font License 1.1 (fonts/LICENSE.txt).
+- The French city data, from INSEE, under the Licence Ouverte.
+- The Belgian city data, (c) Statbel, under CC BY 4.0.

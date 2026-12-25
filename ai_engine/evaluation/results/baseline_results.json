@@ -1,0 +1,346 @@
+{
+  "evaluation": {
+    "baseline": "exact_match_plus_curated_synonym_retrieval",
+    "top_k": 5,
+    "dataset_example_count": 100,
+    "language_counts": {
+      "en": 50,
+      "fr": 50
+    },
+    "category_counts": {
+      "Chemicals": 15,
+      "Electronics": 15,
+      "Food and agriculture": 15,
+      "Industrial equipment": 15,
+      "Packaging": 15,
+      "Textiles": 15,
+      "outside_seed_taxonomy": 10
+    },
+    "authorship_counts": {
+      "manually_authored": 100
+    },
+    "known_irrelevant_suggestion_count": 0
+  },
+  "overall": {
+    "example_count": 100,
+    "excluded_empty_relevant_term_examples": 85,
+    "precision_at_5": 0.4,
+    "recall_at_5": 0.4,
+    "mean_reciprocal_rank": 0.4,
+    "term_metric_example_count": 15,
+    "product_matching_coverage": {
+      "matched_expected_products": 17,
+      "known_product_examples": 60,
+      "rate": 0.2833333333333333
+    },
+    "unknown_product_handling": {
+      "correctly_rejected_unknown_products": 40,
+      "unknown_product_examples": 40,
+      "rate": 1.0
+    }
+  },
+  "by_language": {
+    "en": {
+      "example_count": 50,
+      "excluded_empty_relevant_term_examples": 35,
+      "precision_at_5": 0.4,
+      "recall_at_5": 0.4,
+      "mean_reciprocal_rank": 0.4,
+      "term_metric_example_count": 15,
+      "product_matching_coverage": {
+        "matched_expected_products": 11,
+        "known_product_examples": 30,
+        "rate": 0.36666666666666664
+      },
+      "unknown_product_handling": {
+        "correctly_rejected_unknown_products": 20,
+        "unknown_product_examples": 20,
+        "rate": 1.0
+      }
+    },
+    "fr": {
+      "example_count": 50,
+      "excluded_empty_relevant_term_examples": 50,
+      "precision_at_5": null,
+      "recall_at_5": null,
+      "mean_reciprocal_rank": null,
+      "term_metric_example_count": 0,
+      "product_matching_coverage": {
+        "matched_expected_products": 6,
+        "known_product_examples": 30,
+        "rate": 0.2
+      },
+      "unknown_product_handling": {
+        "correctly_rejected_unknown_products": 20,
+        "unknown_product_examples": 20,
+        "rate": 1.0
+      }
+    }
+  },
+  "by_category": {
+    "Chemicals": {
+      "example_count": 15,
+      "excluded_empty_relevant_term_examples": 10,
+      "precision_at_5": 0.6,
+      "recall_at_5": 0.6,
+      "mean_reciprocal_rank": 0.6,
+      "term_metric_example_count": 5,
+      "product_matching_coverage": {
+        "matched_expected_products": 4,
+        "known_product_examples": 10,
+        "rate": 0.4
+      },
+      "unknown_product_handling": {
+        "correctly_rejected_unknown_products": 5,
+        "unknown_product_examples": 5,
+        "rate": 1.0
+      }
+    },
+    "Electronics": {
+      "example_count": 15,
+      "excluded_empty_relevant_term_examples": 12,
+      "precision_at_5": 0.3333333333333333,
+      "recall_at_5": 0.3333333333333333,
+      "mean_reciprocal_rank": 0.3333333333333333,
+      "term_metric_example_count": 3,
+      "product_matching_coverage": {
+        "matched_expected_products": 3,
+        "known_product_examples": 10,
+        "rate": 0.3
+      },
+      "unknown_product_handling": {
+        "correctly_rejected_unknown_products": 5,
+        "unknown_product_examples": 5,
+        "rate": 1.0
+      }
+    },
+    "Food and agriculture": {
+      "example_count": 15,
+      "excluded_empty_relevant_term_examples": 15,
+      "precision_at_5": null,
+      "recall_at_5": null,
+      "mean_reciprocal_rank": null,
+      "term_metric_example_count": 0,
+      "product_matching_coverage": {
+        "matched_expected_products": 2,
+        "known_product_examples": 10,
+        "rate": 0.2
+      },
+      "unknown_product_handling": {
+        "correctly_rejected_unknown_products": 5,
+        "unknown_product_examples": 5,
+        "rate": 1.0
+      }
+    },
+    "Industrial equipment": {
+      "example_count": 15,
+      "excluded_empty_relevant_term_examples": 15,
+      "precision_at_5": null,
+      "recall_at_5": null,
+      "mean_reciprocal_rank": null,
+      "term_metric_example_count": 0,
+      "product_matching_coverage": {
+        "matched_expected_products": 2,
+        "known_product_examples": 10,
+        "rate": 0.2
+      },
+      "unknown_product_handling": {
+        "correctly_rejected_unknown_products": 5,
+        "unknown_product_examples": 5,
+        "rate": 1.0
+      }
+    },
+    "Packaging": {
+      "example_count": 15,
+      "excluded_empty_relevant_term_examples": 12,
+      "precision_at_5": 0.3333333333333333,
+      "recall_at_5": 0.3333333333333333,
+      "mean_reciprocal_rank": 0.3333333333333333,
+      "term_metric_example_count": 3,
+      "product_matching_coverage": {
+        "matched_expected_products": 3,
+        "known_product_examples": 10,
+        "rate": 0.3
+      },
+      "unknown_product_handling": {
+        "correctly_rejected_unknown_products": 5,
+        "unknown_product_examples": 5,
+        "rate": 1.0
+      }
+    },
+    "Textiles": {
+      "example_count": 15,
+      "excluded_empty_relevant_term_examples": 11,
+      "precision_at_5": 0.25,
+      "recall_at_5": 0.25,
+      "mean_reciprocal_rank": 0.25,
+      "term_metric_example_count": 4,
+      "product_matching_coverage": {
+        "matched_expected_products": 3,
+        "known_product_examples": 10,
+        "rate": 0.3
+      },
+      "unknown_product_handling": {
+        "correctly_rejected_unknown_products": 5,
+        "unknown_product_examples": 5,
+        "rate": 1.0
+      }
+    },
+    "outside_seed_taxonomy": {
+      "example_count": 10,
+      "excluded_empty_relevant_term_examples": 10,
+      "precision_at_5": null,
+      "recall_at_5": null,
+      "mean_reciprocal_rank": null,
+      "term_metric_example_count": 0,
+      "product_matching_coverage": {
+        "matched_expected_products": 0,
+        "known_product_examples": 0,
+        "rate": null
+      },
+      "unknown_product_handling": {
+        "correctly_rejected_unknown_products": 10,
+        "unknown_product_examples": 10,
+        "rate": 1.0
+      }
+    }
+  },
+  "examples": {
+    "successful_retrieval": [
+      {
+        "id": "textiles-en-01",
+        "product_description": "cotton",
+        "language": "en",
+        "expected_category": "Textiles",
+        "expected_product_id": "textiles-cotton",
+        "expected_relevant_terms": [
+          "lint (cotton)"
+        ],
+        "predicted_terms": [
+          "lint (cotton)"
+        ],
+        "matched_product_id": "textiles-cotton"
+      },
+      {
+        "id": "electronics-en-01",
+        "product_description": "printed circuit board",
+        "language": "en",
+        "expected_category": "Electronics",
+        "expected_product_id": "electronics-printed-circuit-board",
+        "expected_relevant_terms": [
+          "PCB"
+        ],
+        "predicted_terms": [
+          "PCB"
+        ],
+        "matched_product_id": "electronics-printed-circuit-board"
+      },
+      {
+        "id": "packaging-en-01",
+        "product_description": "paperboard",
+        "language": "en",
+        "expected_category": "Packaging",
+        "expected_product_id": "packaging-paperboard",
+        "expected_relevant_terms": [
+          "cardboard"
+        ],
+        "predicted_terms": [
+          "cardboard"
+        ],
+        "matched_product_id": "packaging-paperboard"
+      },
+      {
+        "id": "chemicals-en-01",
+        "product_description": "sodium bicarbonate",
+        "language": "en",
+        "expected_category": "Chemicals",
+        "expected_product_id": "chemicals-sodium-bicarbonate",
+        "expected_relevant_terms": [
+          "baking soda",
+          "bicarbonate of soda"
+        ],
+        "predicted_terms": [
+          "baking soda",
+          "bicarbonate of soda"
+        ],
+        "matched_product_id": "chemicals-sodium-bicarbonate"
+      },
+      {
+        "id": "chemicals-en-02",
+        "product_description": "baking soda",
+        "language": "en",
+        "expected_category": "Chemicals",
+        "expected_product_id": "chemicals-sodium-bicarbonate",
+        "expected_relevant_terms": [
+          "bicarbonate of soda"
+        ],
+        "predicted_terms": [
+          "bicarbonate of soda"
+        ],
+        "matched_product_id": "chemicals-sodium-bicarbonate"
+      }
+    ],
+    "failed_retrieval": [
+      {
+        "id": "textiles-en-02",
+        "product_description": "cotton supplier",
+        "language": "en",
+        "expected_category": "Textiles",
+        "expected_product_id": "textiles-cotton",
+        "expected_relevant_terms": [
+          "lint (cotton)"
+        ],
+        "predicted_terms": [],
+        "matched_product_id": null
+      },
+      {
+        "id": "textiles-en-04",
+        "product_description": "cotton fiber supplier",
+        "language": "en",
+        "expected_category": "Textiles",
+        "expected_product_id": "textiles-cotton",
+        "expected_relevant_terms": [
+          "lint (cotton)"
+        ],
+        "predicted_terms": [],
+        "matched_product_id": null
+      },
+      {
+        "id": "textiles-en-05",
+        "product_description": "raw cotton for textile spinning",
+        "language": "en",
+        "expected_category": "Textiles",
+        "expected_product_id": "textiles-cotton",
+        "expected_relevant_terms": [
+          "lint (cotton)"
+        ],
+        "predicted_terms": [],
+        "matched_product_id": null
+      },
+      {
+        "id": "electronics-en-03",
+        "product_description": "printed circuit board supplier",
+        "language": "en",
+        "expected_category": "Electronics",
+        "expected_product_id": "electronics-printed-circuit-board",
+        "expected_relevant_terms": [
+          "PCB"
+        ],
+        "predicted_terms": [],
+        "matched_product_id": null
+      },
+      {
+        "id": "electronics-en-04",
+        "product_description": "printed circuit boards for industrial control",
+        "language": "en",
+        "expected_category": "Electronics",
+        "expected_product_id": "electronics-printed-circuit-board",
+        "expected_relevant_terms": [
+          "PCB"
+        ],
+        "predicted_terms": [],
+        "matched_product_id": null
+      }
+    ]
+  }
+}

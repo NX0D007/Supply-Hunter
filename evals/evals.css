@@ -1,0 +1,62 @@
+/* Page de test : reprend les couleurs de style.css */
+main {
+  max-width: 900px;
+  margin: 16px auto;
+  padding: 28px;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+main h2 {
+  margin-bottom: 8px;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+main h3 {
+  margin: 28px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.eval-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.eval-actions .btn {
+  width: auto;
+  padding: 0 24px;
+  --icon: var(--icon-search);
+}
+
+.eval-actions .btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+table {
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.eval-wrong {
+  color: var(--danger);
+}

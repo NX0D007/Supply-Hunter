@@ -1,0 +1,8 @@
+{
+  "schema_version": 2,
+  "dataset_sha256": "a2de036c4fdb67ee7ec5affd2d1ab9af79554d890ed0a5242d299db1a79beb1b",
+  "catalog_snapshot_sha256": "5dcf20519745e82e8c0721ed1dc796ecce4f92478019bdc29a988700aa8cf1a1",
+  "seed_queue_sha256": "8d971d02138409bd2e4911624a01e31b42ed00ccce2ac902293d7f9bea2d9093",
+  "record_count": 100,
+  "event_log": "review_batch_001.events.jsonl"
+}

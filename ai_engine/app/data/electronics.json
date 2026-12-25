@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "category": "Electronics",
+  "products": [
+    {
+      "product_id": "electronics-printed-circuit-board",
+      "canonical_name": "printed circuit board",
+      "category": "Electronics",
+      "terminology": {
+        "fr": ["circuit imprimé"],
+        "en": ["printed circuit board"],
+        "ar": ["لوحة الدوائر المطبوعة"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": ["PCB"],
+        "ar": ["دائرة مطبوعة"]
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "OQLF Grand dictionnaire terminologique, circuit imprimé nu",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/26535686/circuit-imprime-nu",
+          "supports": ["terminology.fr", "terminology.en", "synonyms.en"]
+        },
+        {
+          "name": "Reverso French-Arabic dictionary, circuit imprimé",
+          "url": "https://dictionnaire.reverso.net/francais-arabe/circuit+imprim%C3%A9",
+          "supports": ["terminology.ar", "synonyms.ar"]
+        }
+      ],
+      "verification_status": "needs_native_review",
+      "review_notes": "French and English terminology is supported by OQLF. Arabic labels come from a secondary dictionary and need review by an Arabic-speaking electronics sourcing specialist."
+    }
+  ]
+}

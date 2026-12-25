@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "category": "Chemicals",
+  "products": [
+    {
+      "product_id": "chemicals-sodium-bicarbonate",
+      "canonical_name": "sodium bicarbonate",
+      "category": "Chemicals",
+      "terminology": {
+        "fr": ["bicarbonate de sodium"],
+        "en": ["sodium bicarbonate"],
+        "ar": ["بيكربونات الصوديوم"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": ["baking soda", "bicarbonate of soda"],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, sodium bicarbonate (c_26825)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_26825",
+          "supports": ["terminology.en", "terminology.fr", "synonyms.en"]
+        },
+        {
+          "name": "Reverso French-Arabic dictionary, bicarbonate de sodium",
+          "url": "https://dictionnaire.reverso.net/francais-arabe/bicarbonate+de+sodium",
+          "supports": ["terminology.ar"]
+        },
+        {
+          "name": "OQLF Grand dictionnaire terminologique, bicarbonate de sodium",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/26542600/bicarbonate-de-sodium",
+          "supports": ["terminology.fr"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "English aliases are listed by AGROVOC. French bicarbonate de soude is intentionally omitted because OQLF cautions that it can be confused with sodium hydroxide."
+    }
+  ]
+}

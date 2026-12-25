@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "category": "Textiles",
+  "products": [
+    {
+      "product_id": "textiles-cotton",
+      "canonical_name": "cotton",
+      "category": "Textiles",
+      "terminology": {
+        "fr": ["coton"],
+        "en": ["cotton"],
+        "ar": ["قطن"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": ["lint (cotton)"],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, cotton (c_1926)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_1926",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar", "synonyms.en"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels and the English technical label are source-checked. Validate the alias against textile supplier search results."
+    },
+    {
+      "product_id": "textiles-wool",
+      "canonical_name": "wool",
+      "category": "Textiles",
+      "terminology": {
+        "fr": ["laine"],
+        "en": ["wool"],
+        "ar": ["صوف"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, wool (c_8436)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_8436",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels, retrieved 2026-12-21. AGROVOC alternative labels fleece, staple (wool) and toison are intentionally omitted: 'fleece' commonly means a synthetic fabric in textile sourcing. Validate against supplier search results before treating it as procurement terminology."
+    },
+    {
+      "product_id": "textiles-jute",
+      "canonical_name": "jute",
+      "category": "Textiles",
+      "terminology": {
+        "fr": ["jute"],
+        "en": ["jute"],
+        "ar": ["جوت"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, jute (c_4065)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_4065",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "source_checked",
+      "review_notes": "AGROVOC labels, retrieved 2026-12-21. Identical fr/en spelling. Validate against supplier search results before treating it as procurement terminology."
+    },
+    {
+      "product_id": "textiles-flax",
+      "canonical_name": "flax",
+      "category": "Textiles",
+      "terminology": {
+        "fr": ["lin"],
+        "en": ["flax"],
+        "ar": ["كتان"]
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "industry_terms": {
+        "fr": [],
+        "en": [],
+        "ar": []
+      },
+      "source_references": [
+        {
+          "name": "FAO AGROVOC, flax (c_2970)",
+          "url": "https://agrovoc.fao.org/browse/agrovoc/en/page/c_2970",
+          "supports": ["terminology.fr", "terminology.en", "terminology.ar"]
+        }
+      ],
+      "verification_status": "needs_native_review",
+      "review_notes": "AGROVOC labels, retrieved 2026-12-21. The concept is the flax plant/fibre; French 'lin' is also used for linen fabric and linseed, so linen-fabric queries will match this entry. AGROVOC has no separate linen concept. Validate against supplier search results before treating it as procurement terminology."
+    }
+  ]
+}
