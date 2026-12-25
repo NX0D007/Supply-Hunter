@@ -32,6 +32,7 @@ export function setupAiPanel({ productInput }) {
   if (!enrichBtn || !resultBox || !productInput) return;
 
   let apiBase;
+  let analyzedProduct = null; // produit auquel correspond le résultat affiché
 
   const setStatus = (state, text) => {
     statusBadge.dataset.state = state;
@@ -42,6 +43,12 @@ export function setupAiPanel({ productInput }) {
     resultBox.replaceChildren(el('p', { className: `ai-message ai-${tone}`, text }));
     resultBox.hidden = false;
   };
+
+  // Les termes d'un ancien produit ne doivent pas être ajoutés au nouveau.
+  const isOutdated = () => analyzedProduct !== null && primaryTerm(productInput.value) !== analyzedProduct;
+  productInput.addEventListener('input', () => {
+    if (isOutdated()) resultBox.hidden = true;
+  });
 
   const refreshHealth = async () => {
     setStatus('checking', 'Vérification…');
@@ -134,12 +141,13 @@ export function setupAiPanel({ productInput }) {
       productInput.focus();
       return;
     }
+    analyzedProduct = product;
     enrichBtn.disabled = true;
     enrichBtn.textContent = 'Analyse…';
     try {
       const data = await optimizeProduct(apiBase, product, languageSelect.value || null);
       setStatus('online', 'Connecté');
-      render(toViewModel(data));
+      if (!isOutdated()) render(toViewModel(data));
     } catch (error) {
       if (error instanceof AiClientError && (error.kind === 'network' || error.kind === 'timeout')) {
         setStatus('offline', 'Hors ligne');
