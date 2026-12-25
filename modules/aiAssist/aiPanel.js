@@ -1,4 +1,4 @@
-// ===== SUPPLYHUNTER AI : BLOC "ENRICHIR" DU PANNEAU =====
+// ===== BLOC "TERMES DU CATALOGUE" DU PANNEAU (règles du service Python, pas d’IA) =====
 // Affiche l'analyse du backend sous le champ Produit.
 // Tout le texte venant de l'API passe par textContent (jamais innerHTML).
 
@@ -156,7 +156,7 @@ export function setupAiPanel({ productInput }) {
       console.error('[SupplyHunter AI]', error);
     } finally {
       enrichBtn.disabled = false;
-      enrichBtn.textContent = '✨ Enrichir avec l’IA';
+      enrichBtn.textContent = 'Suggérer des termes';
     }
   });
 

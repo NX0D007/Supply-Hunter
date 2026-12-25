@@ -147,7 +147,7 @@ To use the AI, create a free key on [console.groq.com/keys](https://console.groq
 
 ## 🐍 Python service (optional)
 
-`ai_engine/` is a FastAPI service that recognises a product in a small catalogue and suggests equivalent terms in French and English, from the **SupplyHunter AI** block of the form. The rest of the extension works without it.
+`ai_engine/` is a FastAPI service that recognises a product in a small catalogue and suggests equivalent terms in French and English, from the **Termes du catalogue** block of the form. The rest of the extension works without it.
 
 It uses **rules, not a trained model**: exact names, phrases, word order and small typos. The catalogue has 20 products, and its evaluation labels haven't been reviewed independently, so the results in [`ai_engine/evaluation`](ai_engine/evaluation/README.md) don't measure real sourcing quality.
 
@@ -205,7 +205,7 @@ SupplyHunter-AI/
 │   └── keywords/            # Company type keywords
 ├── ai_engine/               # Python service: catalogue, matching rules, evaluation
 ├── modules/
-│   ├── aiAssist/            # "SupplyHunter AI" block: terms from the Python service
+│   ├── aiAssist/            # "Termes du catalogue" block: terms from the Python service
 │   ├── LocationSelector/    # Search, dropdown & tags for locations
 │   ├── followUp/            # Follow-up request → AI → changes in the form
 │   ├── history/             # Past searches and favourites
