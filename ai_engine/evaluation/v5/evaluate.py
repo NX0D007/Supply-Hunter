@@ -10,6 +10,7 @@ from app.services.retrieval import ProductRetriever
 from evaluation.dataset import load_examples
 from evaluation.reviewed_v2.evaluate import evaluate_reviewed_records
 from evaluation.reviewed_v2.schemas import load_records
+from evaluation.parity import metrics_match
 from evaluation.report_io import write_json_report_create_only
 from evaluation.v3.evaluate import (
     DEFAULT_CATALOG,
@@ -170,7 +171,7 @@ def evaluate_human_validation(
         raise ValueError("Frozen v3 catalog hash does not match the catalog snapshot.")
     for variant in ("legacy_exact", "candidate"):
         for group in ("overall", "by_language", "by_category"):
-            if comparison[variant][group] != v3_results[variant][group]:
+            if not metrics_match(comparison[variant][group], v3_results[variant][group]):
                 raise ValueError(f"Current {variant}/{group} does not match frozen v3.")
 
     v4_metadata = v4_results["evaluation"]

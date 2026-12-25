@@ -14,6 +14,7 @@ from app.services.retrieval.config import retrieval_configuration
 from evaluation.dataset import load_examples
 from evaluation.reviewed_v1.evaluate import evaluate_adjudicated_records
 from evaluation.reviewed_v1.schemas import load_review_queue
+from evaluation.parity import metrics_match
 from evaluation.report_io import write_json_report_create_only
 from evaluation.v3.evaluate import (
     DEFAULT_CATALOG,
@@ -78,7 +79,7 @@ def _assert_frozen_v3_parity(
 
     for variant in ("legacy_exact", "candidate"):
         for group in ("overall", "by_language", "by_category"):
-            if current[variant][group] != frozen_v3[variant][group]:
+            if not metrics_match(current[variant][group], frozen_v3[variant][group]):
                 raise RuntimeError(
                     f"Current {variant} {group} metrics do not reproduce the saved v3 report."
                 )

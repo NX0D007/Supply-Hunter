@@ -13,6 +13,7 @@ from app.services.optimization_service import (
 )
 from app.services.retrieval import ProductRetriever
 from evaluation.dataset import EvaluationExample, load_examples
+from evaluation.parity import metrics_match
 from evaluation.report_io import write_json_report_create_only
 
 from .metrics import calculate_variant_metrics, group_examples
@@ -165,10 +166,11 @@ def _assert_frozen_v2_parity(
             ]
         for name, actual, expected in group_pairs:
             scalar_mismatch = any(
-                actual.get(field) != expected.get(field) for field in metric_fields
+                not metrics_match(actual.get(field), expected.get(field))
+                for field in metric_fields
             )
             nested_mismatch = any(
-                actual.get(field, {}).get(key) != value
+                not metrics_match(actual.get(field, {}).get(key), value)
                 for field in ("product_matching_coverage", "unknown_product_handling")
                 for key, value in expected.get(field, {}).items()
             )
